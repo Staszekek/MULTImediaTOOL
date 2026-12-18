@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – scarica video e musica, converti in MP3, trascrivi la voce in testo
+1|Programma gratuito e open source per Windows e Mac: scarica video e musica da centinaia di siti, converte in MP3 con copertina e testo, trascrive le registrazioni (voce in testo).
+2|Scarica video e musica, converti in MP3, trascrivi le registrazioni in testo. Gratuito e open source.
+3|>Funzioni</a>
+4|>Estensione</a>
+5|>Scarica</a>
+6|>Caffè</a>
+7|Novità: un pulsante «Scarica MP4» nel browser »
+8|Video e musica dal&nbsp;web – <em>con un clic</em>
+9|Un programma gratuito per Windows e Mac. Scarica video da centinaia di siti, crea MP3 con copertina e testo, trasforma le playlist in file MP3 e <strong>trascrive le registrazioni</strong> – dalla voce al testo.
+10|Scarica per Windows
+11|<span>Gratis</span>
+12|<span>Open source</span>
+13|<span>Niente pubblicità né account</span>
+14|<span>Funziona sul tuo computer</span>
+15|<span>12 lingue</span>
+16|Finestra di MULTImediaTOOL: un campo per il link, la scelta tra Video, Audio o Testo e un pulsante Avvia
+17|Tutto ciò che serve in&nbsp;una finestra
+18|Incolla un link o scrivi il titolo di una canzone, scegli cosa vuoi e fai clic su Avvia. Al resto pensa il programma.
+19|Video in MP4
+20|Centinaia di siti video. 720p, 1080p o la migliore qualità, con sottotitoli. Scarica in 8 parti insieme – più veloce.
+21|Musica in MP3
+22|Qualità migliore e volume uniforme. Copertina, artista, album e testo scritti nel file.
+23|Playlist musicali
+24|Playlist e album dai servizi musicali trasformati in file MP3 – 3 brani alla volta.
+25|Ricerca per titolo
+26|Niente link? Scrivi i titoli delle canzoni, uno per riga: il programma mostra le copertine trovate prima di scaricare.
+27|Compilation in brani
+28|Album completi e mix divisi in brani separati e numerati. Oppure scarica solo un frammento.
+29|Trascrizione: voce in testo
+30|Lezioni, interviste, note vocali: le scrive l’IA Whisper. Molto più veloce con una scheda grafica NVIDIA, AMD o Intel Arc.
+31|Libreria con lettore
+32|Tutto ciò che hai scaricato in un unico posto, con le copertine degli album: riproduci, cerca, ordina, apri la cartella.
+33|Anche sul telefono
+34|Attiva l’accesso dal telefono nelle Impostazioni, scansiona il codice QR e usa tutto il programma sul telefono con il Wi-Fi di casa.
+35|Funziona in background
+36|Chiudi la finestra durante un download: il programma si nasconde accanto all’orologio e ti avvisa quando ha finito. Modalità chiara e scura.
+37|> Estensione del browser</span>
+38|Passa il mouse su un video. Fai clic su «Scarica MP4». Fatto.
+39|L’estensione per Chrome, Edge, Brave e Opera aggiunge un pulsante di download a ogni video, senza copiare link. Il video finisce direttamente in MULTImediaTOOL.
+40|Nel programma fai clic su <b>Mostrami come</b> nella scheda dell’estensione (o Impostazioni → Estensione del browser) e poi su <b>Apri la cartella dell’estensione</b>.
+41|Nel browser apri <code>chrome://extensions</code> (o <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) e attiva la <b>Modalità sviluppatore</b>.
+42|Fai clic su <b>Carica estensione non pacchettizzata</b> e scegli la cartella <b>extension</b>. Fatto!
+43|</svg>Scarica MP4
+44|Il pulsante appare passando il mouse su un video in un sito.
+45|Scarica MULTImediaTOOL
+46|Il programma di installazione aggiorna da solo una versione precedente: file e impostazioni restano. Il programma ti avvisa quando esce una nuova versione.
+47|<th>Sistema</th><th>File</th><th>Dimensione</th>
+48|64 bit, tutto incluso: niente altro da installare
+49|programma di installazione .exe
+50|Apple Silicon e Intel. Un pacchetto piccolo: l’installazione scarica Python e ffmpeg sul Mac
+51|pacchetto .zip
+52|<span class="os">Estensione</span>
+53|Chrome, Edge, Brave, Opera; inclusa anche nel programma di installazione
+54|Ultima versione:
+55|vedi GitHub
+56|tutte le versioni e le novità
+57|Aperto e gratuito, per sempre
+58|Il codice è pubblico con licenza GPL v3. Non viene inviato nulla a nessun server: i tuoi file restano sul tuo computer.
+59|nessuna versione a pagamento
+60|siti supportati
+61|pubblicità e account
+62|codice aperto
+63|Prova MULTImediaTOOL
+64|L’installazione richiede un minuto. E se il programma ti è utile, offrimi un caffè: così gli aggiornamenti continuano.
+65|Offrimi un caffè
+66|Codice sorgente
+67|Segnala un problema
+68|Licenza GPL v3
+69|>Offrimi un caffè</a>
+70|© 2026 MULTImediaTOOL · scarica solo contenuti di cui hai i diritti
+71|Domande e risposte
+72|È legale?
+73|Il programma funziona come un browser: scarica solo ciò che gli indichi e non aggira protezioni DRM – i contenuti protetti da DRM non vengono scaricati. Sei tu responsabile di ciò che scarichi: scarica solo contenuti di cui hai i diritti (registrazioni tue, licenze libere o con il permesso dell’autore) e rispetta le regole dei siti che usi. Il programma è fornito «così com’è», senza alcuna garanzia (licenza GPL v3).
+74|È sicuro? Ha virus?
+75|Tutto il codice è pubblico su GitHub, quindi chiunque può controllare cosa fa il programma. Niente pubblicità, account o tracciamento: i tuoi file e dati non vengono inviati da nessuna parte. Scaricalo solo dalla pagina Releases su GitHub.
+76|Perché Windows dice «Windows ha protetto il PC»?
+77|Windows lo mostra per i programmi di piccoli autori senza un certificato di firma a pagamento. Avvisa di un editore sconosciuto, non di un virus. Fai clic su <b>Ulteriori informazioni</b> → <b>Esegui comunque</b>. Vuoi che sparisca? Sostieni il progetto su <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a>: i soldi andranno in un certificato di firma del codice.
+78|Costa qualcosa?
+79|No. È tutto gratuito, senza versione a pagamento e senza limiti. Se vuoi sostenere lo sviluppo, puoi offrirmi un caffè.
+80|Funziona su Mac?
+81|Sì – Apple Silicon e Intel. Scarica il pacchetto per Mac; il programma di installazione al suo interno scarica tutto il necessario.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Un pacchetto piccolo: Python e ffmpeg li scarica l’installer da solo
+83|Funziona su Linux?
+84|Sì: Ubuntu, Debian, Mint, Fedora, Arch e openSUSE. Scarica il pacchetto per Linux, estrailo ed esegui <code>bash install.sh</code> nel terminale.

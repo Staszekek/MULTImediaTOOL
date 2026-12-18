@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – téléchargez vidéos et musique, convertissez en MP3, transcrivez la parole en texte
+1|Logiciel gratuit et open source pour Windows et Mac : télécharge vidéos et musique depuis des centaines de sites, convertit en MP3 avec pochette et paroles, transcrit les enregistrements (parole en texte).
+2|Téléchargez vidéos et musique, convertissez en MP3, transcrivez vos enregistrements en texte. Gratuit et open source.
+3|>Fonctions</a>
+4|>Extension</a>
+5|>Télécharger</a>
+6|>Café</a>
+7|Nouveau : un bouton « Télécharger MP4 » dans votre navigateur »
+8|Vidéos et musique du&nbsp;web – <em>en un clic</em>
+9|Un logiciel gratuit pour Windows et Mac. Il télécharge des vidéos depuis des centaines de sites, crée des MP3 avec pochette et paroles, transforme les playlists en fichiers MP3 et <strong>transcrit les enregistrements</strong> – la parole devient du texte.
+10|Télécharger pour Windows
+11|<span>Gratuit</span>
+12|<span>Open source</span>
+13|<span>Sans pub ni compte</span>
+14|<span>Fonctionne sur votre ordinateur</span>
+15|<span>12 langues</span>
+16|Fenêtre de MULTImediaTOOL : un champ pour le lien, le choix Vidéo, Audio ou Texte et un bouton Démarrer
+17|Tout ce qu’il vous faut dans&nbsp;une fenêtre
+18|Collez un lien ou tapez un titre de chanson, choisissez ce que vous voulez et cliquez sur Démarrer. Le programme fait le reste.
+19|Vidéos en MP4
+20|Des centaines de sites vidéo. 720p, 1080p ou meilleure qualité, avec sous-titres. Télécharge en 8 morceaux à la fois – plus rapide.
+21|Musique en MP3
+22|Meilleure qualité et volume égalisé. Pochette, artiste, album et paroles écrits dans le fichier.
+23|Playlists musicales
+24|Playlists et albums des services de musique transformés en fichiers MP3 – 3 chansons à la fois.
+25|Recherche par titre
+26|Pas de lien ? Tapez des titres de chansons, un par ligne – le programme affiche les pochettes trouvées avant de télécharger.
+27|Compilations en morceaux
+28|Albums complets et mixes découpés en chansons séparées et numérotées. Ou télécharge juste un extrait.
+29|Transcription – la parole en texte
+30|Cours, interviews, messages vocaux – écrits par l’IA Whisper. Plusieurs fois plus rapide avec une carte graphique NVIDIA, AMD ou Intel Arc.
+31|Bibliothèque avec lecteur
+32|Tout ce que vous avez téléchargé au même endroit, avec les pochettes : lire, chercher, trier, ouvrir le dossier.
+33|Aussi sur le téléphone
+34|Activez l’accès depuis le téléphone dans les Réglages, scannez le code QR et utilisez tout le programme sur votre téléphone via le Wi-Fi de la maison.
+35|Fonctionne en arrière-plan
+36|Fermez la fenêtre pendant un téléchargement – le programme se cache près de l’horloge et vous prévient quand c’est fini. Mode clair et sombre.
+37|> Extension de navigateur</span>
+38|Survolez une vidéo. Cliquez sur « Télécharger MP4 ». C’est fait.
+39|L’extension pour Chrome, Edge, Brave et Opera ajoute un bouton de téléchargement sur chaque vidéo – sans copier de lien. La vidéo va directement dans MULTImediaTOOL.
+40|Dans le programme, cliquez sur <b>Montrez-moi comment</b> sur la carte de l’extension (ou Réglages → Extension de navigateur), puis sur <b>Ouvrir le dossier de l’extension</b>.
+41|Dans le navigateur, ouvrez <code>chrome://extensions</code> (ou <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) et activez le <b>Mode développeur</b>.
+42|Cliquez sur <b>Charger l’extension non empaquetée</b> et choisissez le dossier <b>extension</b>. C’est tout !
+43|</svg>Télécharger MP4
+44|Le bouton apparaît quand tu survoles une vidéo sur un site.
+45|Télécharger MULTImediaTOOL
+46|Le programme d’installation met à jour une ancienne version tout seul – vos fichiers et réglages restent. Le programme vous prévient quand une nouvelle version sort.
+47|<th>Système</th><th>Fichier</th><th>Taille</th>
+48|64 bits, tout est inclus – rien d’autre à installer
+49|installateur .exe
+50|Apple Silicon et Intel. Un petit paquet – l’installateur télécharge Python et ffmpeg sur le Mac
+51|archive .zip
+52|<span class="os">Extension</span>
+53|Chrome, Edge, Brave, Opera – aussi incluse dans l’installateur
+54|Dernière version :
+55|voir GitHub
+56|toutes les versions et nouveautés
+57|Ouvert et gratuit – pour toujours
+58|Le code est public sous licence GPL v3. Rien n’est envoyé à un serveur – vos fichiers restent sur votre ordinateur.
+59|aucune version payante
+60|sites pris en charge
+61|pubs et comptes
+62|code ouvert
+63|Essayez MULTImediaTOOL
+64|L’installation prend une minute. Et si le programme vous aide – offrez-moi un café, ça fait vivre les mises à jour.
+65|Offrez-moi un café
+66|Code source
+67|Signaler un problème
+68|Licence GPL v3
+69|>Offrez-moi un café</a>
+70|© 2026 MULTImediaTOOL · téléchargez uniquement des contenus dont vous avez les droits
+71|Questions et réponses
+72|Est-ce légal ?
+73|Le logiciel fonctionne comme un navigateur : il ne télécharge que ce que tu lui indiques et ne contourne aucune protection DRM – les contenus protégés par DRM ne sont pas téléchargés. Tu es responsable de ce que tu télécharges : télécharge uniquement des contenus dont tu as les droits (tes enregistrements, licences libres ou avec l’accord de l’auteur) et respecte les règles des sites que tu utilises. Le logiciel est fourni « tel quel », sans aucune garantie (licence GPL v3).
+74|Est-ce sûr ? Y a-t-il des virus ?
+75|Tout le code est public sur GitHub, chacun peut donc vérifier ce que fait le programme. Pas de pub, pas de compte, pas de pistage : vos fichiers et données ne sont envoyés nulle part. Téléchargez-le uniquement depuis la page Releases sur GitHub.
+76|Pourquoi Windows affiche « Windows a protégé votre ordinateur » ?
+77|Windows l’affiche pour les programmes de petits auteurs sans certificat de signature payant. C’est un avertissement sur un éditeur inconnu, pas sur un virus. Cliquez sur <b>Informations complémentaires</b> → <b>Exécuter quand même</b>. Vous voulez qu’il disparaisse ? Soutenez le projet sur <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> – l’argent servira à acheter un certificat de signature de code.
+78|Est-ce payant ?
+79|Non. Tout est gratuit, sans version payante et sans limites. Si vous voulez soutenir le développement, vous pouvez m’offrir un café.
+80|Est-ce que ça marche sur Mac ?
+81|Oui – Apple Silicon et Intel. Téléchargez le paquet pour Mac ; l’installateur inclus récupère tout ce qu’il faut.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Un petit paquet – l’installateur récupère lui-même Python et ffmpeg
+83|Est-ce que ça marche sous Linux ?
+84|Oui – Ubuntu, Debian, Mint, Fedora, Arch et openSUSE. Téléchargez le paquet Linux, décompressez-le et lancez <code>bash install.sh</code> dans un terminal.

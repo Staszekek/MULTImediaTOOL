@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MULTImediaTOOL</title>
+<style>
+  :root { color-scheme:dark; --bg:#0b0c10; --card:#15171e; --line:#252935; --fg:#f1f2f6; --muted:#9ca1b0; --acc:#ef6b80; --acc-soft:rgba(239,107,128,.14); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px circle at 0 0,rgba(176,16,44,.25),transparent 60%),var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; min-height:100vh; }
+  main { max-width:680px; margin:0 auto; padding:32px 20px 48px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  h1 { font-size:22px; margin:0; letter-spacing:-.01em; } h1 em { font-style:normal; color:var(--acc); }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 20px; margin-bottom:14px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row.col { flex-direction:column; align-items:stretch; }
+  .t { font-weight:650; } small { display:block; color:var(--muted); font-weight:400; font-size:13px; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .seg label { cursor:pointer; } .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg span { display:block; padding:7px 14px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.03); font-weight:600; }
+  .seg input:checked + span { background:var(--acc-soft); border-color:var(--acc); color:var(--acc); }
+  .seg input:focus-visible + span { outline:2px solid var(--acc); outline-offset:2px; }
+  select, textarea { font:inherit; color:var(--fg); background:#0f1116; border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  textarea { width:100%; min-height:96px; margin-top:10px; resize:vertical; }
+  .switch { position:relative; width:46px; height:26px; flex:none; }
+  .switch input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; z-index:1; }
+  .switch i { position:absolute; inset:0; border-radius:99px; background:#3a3e4a; transition:background .15s; }
+  .switch i::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s; }
+  .switch input:checked + i { background:var(--acc); } .switch input:checked + i::after { transform:translateX(20px); }
+  .switch input:focus-visible + i { outline:2px solid var(--acc); outline-offset:2px; }
+  .status { display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#6b7080; flex:none; }
+  .dot.on { background:#34d399; box-shadow:0 0 0 4px rgba(52,211,153,.18); } .dot.off { background:#f87171; }
+  button { font:inherit; font-weight:600; color:var(--fg); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:7px 14px; cursor:pointer; }
+  /* reakcja na wciśnięcie (lekko się zmniejsza) */
+  button { transition:transform .1s; } button:active { transform:scale(.96); }
+  @media (prefers-reduced-motion: reduce) { button { transition:none; } }
+  button:hover { border-color:var(--acc); }
+  .saved { color:var(--muted); font-size:13px; text-align:center; margin-top:16px; transition:color .2s; }
+  .saved.flash { color:#34d399; }
+  .dim { opacity:.45; pointer-events:none; }
+  .seg .pv { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-right:8px; padding:3px 9px; border-radius:6px; background:#880015; color:#fff; font:600 12px system-ui,sans-serif; }
+  .seg .pv.icon { width:24px; height:24px; padding:0; border-radius:50%; font-size:13px; }
+  .seg em { font-style:normal; vertical-align:middle; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon128.png" alt=""><div><h1>MULTI<em>media</em>TOOL</h1><p data-i18n="optionsTitle"></p></div></header>
+
+  <div class="card">
+    <div class="row">
+      <div class="status"><span class="dot" id="dot"></span><span id="status"></span></div>
+      <button type="button" id="check" data-i18n="optCheck"></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label class="t" for="enabled"><span data-i18n="optEnabled"></span><small data-i18n="optEnabledHint"></small></label>
+      <span class="switch"><input type="checkbox" id="enabled"><i></i></span>
+    </div>
+  </div>
+
+  <div class="card" id="more">
+    <div class="row col">
+      <span class="t" data-i18n="optFormat"></span>
+      <div class="seg">
+        <label><input type="radio" name="format" value="video"><span data-i18n="fmtVideo"></span></label>
+        <label><input type="radio" name="format" value="audio"><span data-i18n="fmtAudio"></span></label>
+        <label><input type="radio" name="format" value="text"><span data-i18n="fmtText"></span></label>
+      </div>
+    </div>
+    <div class="row col">
+      <span class="t" data-i18n="optStyle"></span>
+      <div class="seg">
+        <label><input type="radio" name="style" value="full"><span><i class="pv" data-style="full"></i><em data-i18n="styleFull"></em></span></label>
+        <label><input type="radio" name="style" value="icon"><span><i class="pv icon" data-style="icon"></i><em data-i18n="styleIcon"></em></span></label>
+        <label><input type="radio" name="style" value="text"><span><i class="pv" data-style="text"></i><em data-i18n="styleText"></em></span></label>
+      </div>
+    </div>
+    <div class="row" id="qrow">
+      <label class="t" for="quality" data-i18n="optQuality"></label>
+      <select id="quality"><option value="720">720p</option><option value="1080">1080p</option><option value="best" data-i18n="qBest"></option></select>
+    </div>
+    <div class="row">
+      <label class="t" for="corner" data-i18n="optCorner"></label>
+      <select id="corner">
+        <option value="tl" data-i18n="cornerTL"></option><option value="tr" data-i18n="cornerTR"></option>
+        <option value="bl" data-i18n="cornerBL"></option><option value="br" data-i18n="cornerBR"></option>
+      </select>
+    </div>
+    <div class="row col">
+      <label class="t" for="off"><span data-i18n="optSites"></span><small data-i18n="optSitesHint"></small></label>
+      <textarea id="off" spellcheck="false" placeholder="youtube.com&#10;instagram.com"></textarea>
+    </div>
+  </div>
+
+  <p class="saved" id="saved" data-i18n="optSaved"></p>
+</main>
+<script src="settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

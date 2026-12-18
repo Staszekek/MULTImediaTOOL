@@ -1,0 +1,43 @@
+MULTImediaTOOL - licencje użytych programów i bibliotek
+=======================================================
+
+MULTImediaTOOL (c) 2026, licencja GNU GPL v3 - pełny tekst w pliku LICENSE.
+Kod źródłowy: https://github.com/Staszekek/MULTImediaTOOL
+
+Program korzysta z poniższych projektów. Każdy zachowuje swoją licencję.
+
+FFmpeg (ffmpeg.exe, ffprobe.exe w folderze ffmpeg\bin)
+  Licencja: GNU GPL v3 - pełny tekst w ffmpeg\LICENSE.txt
+  Wersja: build "essentials" z https://www.gyan.dev/ffmpeg/builds/
+  Kod źródłowy: https://ffmpeg.org/download.html oraz https://github.com/FFmpeg/FFmpeg
+  Na życzenie udostępnię dokładnie ten kod źródłowy, z którego zbudowano dołączoną wersję
+  (kontakt: zgłoszenie na https://github.com/Staszekek/MULTImediaTOOL/issues).
+
+yt-dlp (pobieranie ze stron internetowych)
+  Licencja: Unlicense (domena publiczna) - https://github.com/yt-dlp/yt-dlp
+
+whisper.cpp z ggml (folder whisper - transkrypcja na kartach AMD, Intel i NVIDIA przez Vulkan)
+  Licencja: MIT - pełny tekst w whisper\LICENSE.txt
+  Kod źródłowy: https://github.com/ggml-org/whisper.cpp (wersja v1.9.6, zbudowana z GGML_VULKAN=ON)
+
+Deno (deno.exe obok yt-dlp, potrzebny do części filmów)
+  Licencja: MIT - https://github.com/denoland/deno
+
+Python (folder python)
+  Licencja: Python Software Foundation License - python\LICENSE.txt
+
+Biblioteki Pythona (folder python\Lib\site-packages, licencje w folderach *.dist-info):
+  Flask, Werkzeug, Jinja2 ........ BSD-3-Clause
+  pywebview ...................... BSD-3-Clause
+  pystray ........................ LGPL v3
+  Pillow ......................... MIT-CMU (HPND)
+  mutagen ........................ GPL v2 lub nowsza
+  segno .......................... BSD (kod QR)
+  faster-whisper ................. MIT
+  CTranslate2 .................... MIT
+  pozostałe zależności ........... licencje w swoich folderach *.dist-info
+
+Modele mowy Whisper (pobierane przy pierwszej transkrypcji): MIT, OpenAI.
+
+Dane z zewnętrznych serwisów (nic nie jest dołączone do programu):
+  teksty piosenek - LRCLIB (https://lrclib.net), okładki i albumy - Deezer API.

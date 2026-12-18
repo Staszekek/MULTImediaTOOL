@@ -1,0 +1,21 @@
+# Twoje pliki (pobrane filmy, MP3, transkrypcje) i logi - zostają tylko na dysku
+video/
+audio/
+transcribed/
+log.txt
+# zbudowane paczki i instalatory - są w Releases na GitHubie
+dist/
+# cudze programy (ffmpeg, yt-dlp, deno) - build.py bierze je z dysku
+ffmpeg-*/
+# whisper.cpp z Vulkanem (karty AMD/Intel): źródła i zbudowany program - instrukcja w README
+whisper-src/
+whisper-vulkan/
+*.exe
+# generowane przy budowaniu
+__pycache__/
+history.json
+history.tmp
+settings.json
+settings.tmp
+# notatki z audytów - tylko lokalnie
+plans/

@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – завантажити відео"
+ },
+ "description": {
+  "message": "Кнопка «Завантажити MP4» на кожному відео – MULTImediaTOOL на цьому комп’ютері завантажить його."
+ },
+ "button": {
+  "message": "Завантажити MP4"
+ },
+ "added": {
+  "message": "✓ Додано до завантажень"
+ },
+ "error": {
+  "message": "Помилка"
+ },
+ "notRunning": {
+  "message": "Запустіть програму MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Завантажити MP3"
+ },
+ "buttonText": {
+  "message": "У текст"
+ },
+ "optionsTitle": {
+  "message": "Налаштування розширення браузера"
+ },
+ "optCheck": {
+  "message": "Перевірити"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL працює – можна завантажувати"
+ },
+ "optEnabled": {
+  "message": "Кнопка завантаження на відео"
+ },
+ "optEnabledHint": {
+  "message": "Показує кнопку, коли наводите мишу на відео"
+ },
+ "optFormat": {
+  "message": "Що завантажує кнопка"
+ },
+ "fmtVideo": {
+  "message": "Відео (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Аудіо (MP3)"
+ },
+ "fmtText": {
+  "message": "Текст (транскрипція)"
+ },
+ "optQuality": {
+  "message": "Якість відео"
+ },
+ "qBest": {
+  "message": "Найкраща"
+ },
+ "optCorner": {
+  "message": "Розташування кнопки"
+ },
+ "cornerTL": {
+  "message": "Угорі ліворуч"
+ },
+ "cornerTR": {
+  "message": "Угорі праворуч"
+ },
+ "cornerBL": {
+  "message": "Унизу ліворуч"
+ },
+ "cornerBR": {
+  "message": "Унизу праворуч"
+ },
+ "optSites": {
+  "message": "Вимкнено на цих сайтах"
+ },
+ "optSitesHint": {
+  "message": "Один сайт у рядку, напр. youtube.com – там кнопки не буде"
+ },
+ "optSaved": {
+  "message": "Зміни зберігаються автоматично"
+ },
+ "optStyle": {
+  "message": "Вигляд кнопки"
+ },
+ "styleFull": {
+  "message": "Червона смуга зі значком"
+ },
+ "styleIcon": {
+  "message": "Лише значок"
+ },
+ "styleText": {
+  "message": "Лише текст"
+ }
+}

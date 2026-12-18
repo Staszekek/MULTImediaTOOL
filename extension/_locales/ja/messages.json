@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – 動画をダウンロード"
+ },
+ "description": {
+  "message": "すべての動画に「MP4をダウンロード」ボタン – このパソコンの MULTImediaTOOL がダウンロードします。"
+ },
+ "button": {
+  "message": "MP4をダウンロード"
+ },
+ "added": {
+  "message": "✓ ダウンロードに追加しました"
+ },
+ "error": {
+  "message": "エラー"
+ },
+ "notRunning": {
+  "message": "MULTImediaTOOL を起動してください"
+ },
+ "buttonAudio": {
+  "message": "MP3 をダウンロード"
+ },
+ "buttonText": {
+  "message": "テキストに"
+ },
+ "optionsTitle": {
+  "message": "ブラウザー拡張機能の設定"
+ },
+ "optCheck": {
+  "message": "確認"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL は起動中 – ダウンロードできます"
+ },
+ "optEnabled": {
+  "message": "動画のダウンロードボタン"
+ },
+ "optEnabledHint": {
+  "message": "動画にマウスを重ねるとボタンを表示します"
+ },
+ "optFormat": {
+  "message": "ボタンでダウンロードするもの"
+ },
+ "fmtVideo": {
+  "message": "動画 (MP4)"
+ },
+ "fmtAudio": {
+  "message": "音声 (MP3)"
+ },
+ "fmtText": {
+  "message": "テキスト (文字起こし)"
+ },
+ "optQuality": {
+  "message": "動画の画質"
+ },
+ "qBest": {
+  "message": "最高"
+ },
+ "optCorner": {
+  "message": "ボタンの位置"
+ },
+ "cornerTL": {
+  "message": "左上"
+ },
+ "cornerTR": {
+  "message": "右上"
+ },
+ "cornerBL": {
+  "message": "左下"
+ },
+ "cornerBR": {
+  "message": "右下"
+ },
+ "optSites": {
+  "message": "このサイトではオフ"
+ },
+ "optSitesHint": {
+  "message": "1 行に 1 サイト（例: youtube.com）– そこではボタンを表示しません"
+ },
+ "optSaved": {
+  "message": "変更は自動で保存されます"
+ },
+ "optStyle": {
+  "message": "ボタンの見た目"
+ },
+ "styleFull": {
+  "message": "アイコン付きの赤いバー"
+ },
+ "styleIcon": {
+  "message": "アイコンのみ"
+ },
+ "styleText": {
+  "message": "テキストのみ"
+ }
+}

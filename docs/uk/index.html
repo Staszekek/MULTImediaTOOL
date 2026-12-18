@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MULTImediaTOOL – завантажуйте відео й музику, конвертуйте в MP3, перетворюйте мовлення на текст</title>
+<meta name="description" content="Безкоштовна програма з відкритим кодом для Windows і Mac: завантажує відео й музику із сотень сайтів, перетворює на MP3 з обкладинкою і текстом пісні, транскрибує записи (мова в текст).">
+<meta property="og:title" content="MULTImediaTOOL">
+<meta property="og:description" content="Завантажуйте відео й музику, конвертуйте в MP3, перетворюйте записи на текст. Безкоштовно й з відкритим кодом.">
+<meta property="og:image" content="https://staszekek.github.io/MULTImediaTOOL/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="../logo.svg">
+<link rel="alternate" hreflang="en" href="https://staszekek.github.io/MULTImediaTOOL/">
+<link rel="alternate" hreflang="pl" href="https://staszekek.github.io/MULTImediaTOOL/pl/">
+<link rel="alternate" hreflang="de" href="https://staszekek.github.io/MULTImediaTOOL/de/">
+<link rel="alternate" hreflang="es" href="https://staszekek.github.io/MULTImediaTOOL/es/">
+<link rel="alternate" hreflang="fr" href="https://staszekek.github.io/MULTImediaTOOL/fr/">
+<link rel="alternate" hreflang="it" href="https://staszekek.github.io/MULTImediaTOOL/it/">
+<link rel="alternate" hreflang="pt" href="https://staszekek.github.io/MULTImediaTOOL/pt/">
+<link rel="alternate" hreflang="uk" href="https://staszekek.github.io/MULTImediaTOOL/uk/">
+<link rel="alternate" hreflang="cs" href="https://staszekek.github.io/MULTImediaTOOL/cs/">
+<link rel="alternate" hreflang="nl" href="https://staszekek.github.io/MULTImediaTOOL/nl/">
+<link rel="alternate" hreflang="tr" href="https://staszekek.github.io/MULTImediaTOOL/tr/">
+<link rel="alternate" hreflang="ja" href="https://staszekek.github.io/MULTImediaTOOL/ja/">
+<link rel="alternate" hreflang="x-default" href="https://staszekek.github.io/MULTImediaTOOL/">
+<link rel="canonical" href="https://staszekek.github.io/MULTImediaTOOL/uk/">
+<style>
+  :root { --bg:#0b0c10; --bg2:#111319; --card:#15171e; --card2:#1b1e27; --line:#252935; --fg:#f1f2f6; --muted:#9ca1b0;
+          --acc:#ef6b80; --acc2:#b0102c; --acc-soft:rgba(239,107,128,.12);
+          --grad:linear-gradient(90deg,#ef6b80,#ff9aa9);  /* jak --grad-text w programie (web/index.html) */ }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-x:clip; }
+  ::selection { background:rgba(239,107,128,.35); }
+  a { color:inherit; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+  em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* tło: kolorowa zorza za nagłówkiem + delikatna siatka kropek */
+  .aurora { position:absolute; inset:0 0 auto; height:1000px; overflow:hidden; pointer-events:none; z-index:-1; }
+  .aurora::after { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px); background-size:26px 26px;
+                   mask-image:linear-gradient(#000,transparent 85%); -webkit-mask-image:linear-gradient(#000,transparent 85%); }
+  .aurora i { position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; animation:drift 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { width:620px; height:620px; left:-160px; top:-220px; background:#b0102c; }
+  .aurora i:nth-child(2) { width:520px; height:520px; right:-120px; top:40px; background:#880015; opacity:.35; animation-duration:28s; }
+  .aurora i:nth-child(3) { width:420px; height:420px; left:38%; top:320px; background:#ef6b80; opacity:.16; animation-duration:34s; }
+  @keyframes drift { to { transform:translate(80px,60px) scale(1.15); } }
+
+  nav { position:sticky; top:0; z-index:5; background:rgba(11,12,16,.55); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border-bottom:1px solid rgba(255,255,255,.06); }
+  nav .wrap { display:flex; align-items:center; gap:24px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; text-decoration:none; letter-spacing:-.01em; }
+  .brand img { width:34px; height:34px; filter:drop-shadow(0 4px 14px rgba(200,23,58,.5)); }
+  nav .links { display:flex; gap:22px; margin-left:auto; font-size:15px; color:var(--muted); align-items:center; }
+  nav .links > * { white-space:nowrap; }
+  nav .links a { text-decoration:none; transition:color .15s; } nav .links a:hover { color:var(--fg); }
+  .stars:not(:empty) { margin-left:6px; padding:1px 8px; border-radius:99px; background:rgba(255,255,255,.08); font-size:12px; font-weight:700; color:var(--fg); }
+  .stars:not(:empty)::before { content:"★ "; color:#fbbf24; }
+  @media (max-width:760px) { nav .links a:not(.keep) { display:none; } nav .links { gap:14px; } nav .wrap { gap:12px; } }
+
+  .btn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:12px; font-weight:700; text-decoration:none;
+         border:1px solid var(--line); background:rgba(255,255,255,.04); transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-2px); border-color:rgba(239,107,128,.6); }
+  .btn.solid { background:linear-gradient(135deg,#e0244a,#9b0b25); border-color:transparent; color:#fff; box-shadow:0 10px 34px -6px rgba(224,36,74,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn.solid:hover { box-shadow:0 16px 44px -6px rgba(224,36,74,.75), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn.solid::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%); transform:translateX(-120%); }
+  .btn.solid:hover::after { transform:translateX(120%); transition:transform .7s; }
+  /* reakcja na wciśnięcie (lekko się zmniejsza) */
+  .btn:active { transform:scale(.96); }
+  .btn small { font-weight:500; opacity:.75; font-size:13px; }
+  .btn svg { width:20px; height:20px; fill:currentColor; flex:none; }
+  /* ikony obrysowe z tego samego zestawu co i-* (kawa, język) */
+  svg.ic-line { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; margin-right:6px; }
+  .btn svg.ic-line { margin-right:0; }
+
+  .hero { padding:80px 20px 56px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } }
+  .hero > *, .split > * { min-width:0; }
+  .pill { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border-radius:99px; background:var(--acc-soft); border:1px solid rgba(239,107,128,.25); color:var(--acc); font-size:14px; font-weight:600; text-decoration:none; transition:background .15s; }
+  a.pill:hover { background:rgba(239,107,128,.2); }
+  h1 { font-size:clamp(38px,5.8vw,64px); line-height:1.04; letter-spacing:-.02em; -webkit-font-smoothing:antialiased; margin:20px 0; font-weight:850; }
+  .lead { color:var(--muted); font-size:19px; max-width:560px; margin:0 0 30px; } .lead strong { color:var(--fg); }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .ticks { display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; color:var(--muted); font-size:14px; }
+  .ticks span { padding:5px 12px; border-radius:99px; border:1px solid var(--line); background:rgba(255,255,255,.025); }
+  .ticks span::before { content:"✓ "; color:var(--acc); font-weight:800; }
+
+  .shot { position:relative; perspective:1400px; }
+  .shot::before { content:""; position:absolute; inset:8% -6% -4%; background:radial-gradient(closest-side,rgba(224,36,74,.45),transparent); filter:blur(40px); z-index:-1; }
+  .window { position:relative; border-radius:18px; background:var(--bg2); overflow:hidden; box-shadow:0 40px 100px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);
+            transform:rotateY(-7deg) rotateX(3deg); transition:transform .4s ease-out; }
+  .window .bar { height:34px; display:flex; align-items:center; gap:7px; padding:0 14px; border-bottom:1px solid var(--line); background:#0f1116; }
+  .window .bar i { width:11px; height:11px; border-radius:50%; background:#3a3e4a; }
+  .window .bar i:nth-child(1) { background:#ff5f57; } .window .bar i:nth-child(2) { background:#febc2e; } .window .bar i:nth-child(3) { background:#28c840; }
+  .window img { display:block; width:100%; height:auto; }
+  /* pasek okna jak w systemie odwiedzającego: Windows (– □ ✕ po prawej) albo Mac (kolorowe kropki po lewej) */
+  .win .window .bar { justify-content:flex-end; gap:0; padding:0; }
+  .win .window .bar i { position:relative; width:44px; height:34px; border-radius:0; background:none !important; }
+  .win .window .bar i::before, .win .window .bar i::after { content:""; position:absolute; inset:0; margin:auto; background:#c9ccd4; }
+  .win .window .bar i:nth-child(1)::before { width:10px; height:1px; } .win .window .bar i:nth-child(1)::after { display:none; }
+  .win .window .bar i:nth-child(2)::before { width:9px; height:9px; background:none; border:1px solid #c9ccd4; } .win .window .bar i:nth-child(2)::after { display:none; }
+  .win .window .bar i:nth-child(3)::before, .win .window .bar i:nth-child(3)::after { width:13px; height:1px; transform:rotate(45deg); }
+  .win .window .bar i:nth-child(3)::after { transform:rotate(-45deg); }
+  .chip { position:absolute; z-index:2; display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:14px; font-weight:800; font-size:14px; letter-spacing:.02em;
+          background:rgba(21,23,30,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.1); box-shadow:0 14px 40px rgba(0,0,0,.45);
+          animation:float 6s ease-in-out infinite; }
+  .chip svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .chip.c1 { left:-26px; top:16%; color:#ff8a5c; } .chip.c2 { right:-22px; top:46%; color:#ef6b80; animation-delay:-2s; } .chip.c3 { left:-14px; bottom:12%; color:#ff9aa9; animation-delay:-4s; }
+  @keyframes float { 50% { transform:translateY(-10px); } }
+  @media (max-width:560px) { .chip { display:none; } }
+
+
+  section { padding:96px 0; position:relative; }
+  .alt { background:linear-gradient(180deg,var(--bg2),var(--bg)); border-top:1px solid var(--line); }
+  h2 { font-size:clamp(30px,4vw,46px); letter-spacing:-.015em; -webkit-font-smoothing:antialiased; line-height:1.1; margin:0 0 14px; font-weight:850; }
+  .sub { color:var(--muted); margin:0 0 40px; max-width:640px; font-size:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+  .feat { position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; overflow:hidden; transition:transform .2s, border-color .2s; }
+  .feat::before { content:""; position:absolute; inset:0; background:radial-gradient(380px circle at var(--x,50%) var(--y,-40%),rgba(239,107,128,.14),transparent 60%); opacity:0; transition:opacity .3s; }
+  .feat:hover { transform:translateY(-3px); border-color:rgba(239,107,128,.35); } .feat:hover::before { opacity:1; }
+  .feat .ic { position:relative; width:48px; height:48px; border-radius:14px; display:grid; place-items:center; margin-bottom:16px;
+              background:var(--acc-soft); border:1px solid rgba(255,255,255,.08); color:#ff9aa9; }
+  .feat .ic svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .feat h3 { position:relative; margin:0 0 6px; font-size:18px; letter-spacing:-.01em; }
+  .feat p { position:relative; margin:0; color:var(--muted); font-size:15px; }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:900px) { .split { grid-template-columns:1fr; } }
+  .demo { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 30px 80px -30px rgba(0,0,0,.7); }
+  .video { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+           background:radial-gradient(circle at 25% 30%,#ff8a5c55,transparent 45%),radial-gradient(circle at 75% 70%,#88001566,transparent 50%),linear-gradient(135deg,#2a1530,#15283d); }
+  .video .play { position:absolute; inset:0; margin:auto; width:68px; height:68px; border-radius:50%; background:rgba(255,255,255,.16); backdrop-filter:blur(6px); display:grid; place-items:center; }
+  .video .play::after { content:""; border:12px solid transparent; border-left:20px solid #fff; margin-left:10px; }
+  .video .dl { position:absolute; top:12px; right:12px; background:linear-gradient(135deg,#e0244a,#9b0b25); color:#fff; font-weight:700; font-size:14px; padding:8px 14px; border-radius:10px;
+               box-shadow:0 8px 24px rgba(0,0,0,.45); animation:btnIn 5s ease-in-out infinite; }
+  .video .cursor { position:absolute; width:26px; height:26px; left:40%; top:70%; filter:drop-shadow(0 3px 6px rgba(0,0,0,.6)); animation:cur 5s ease-in-out infinite; }
+  @keyframes cur { 0%,10% { left:40%; top:72%; } 45%,70% { left:calc(100% - 70px); top:30px; } 55% { transform:scale(.8); } 60% { transform:scale(1); } 100% { left:40%; top:72%; } }
+  @keyframes btnIn { 0%,18% { opacity:0; transform:translateY(-6px) scale(.9); } 26%,85% { opacity:1; transform:none; } 55% { box-shadow:0 0 0 0 rgba(239,107,128,.7); } 65% { box-shadow:0 0 0 14px rgba(239,107,128,0); } 100% { opacity:0; } }
+  .demo p { margin:14px 2px 2px; color:var(--muted); font-size:14px; }
+  ol.steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:16px; }
+  ol.steps li { counter-increment:s; display:flex; gap:14px; align-items:flex-start; }
+  ol.steps li::before { content:counter(s); flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--grad); color:#1a0b10; font-weight:900; }
+  code { background:var(--card2); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.9em; }
+
+  table { width:100%; border-collapse:separate; border-spacing:0; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  th, td { text-align:left; padding:20px 22px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); background:rgba(255,255,255,.02); }
+  tbody tr { transition:background .15s; } tbody tr:hover { background:rgba(239,107,128,.05); }
+  tr:last-child td { border-bottom:0; }
+  td .os { font-weight:800; font-size:18px; } td small { display:block; color:var(--muted); }
+  td .btn { padding:10px 18px; font-size:15px; }
+  .size { color:var(--muted); }
+  @media (max-width:640px) { th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { display:none; } th, td { padding:16px; } }
+  .ver { color:var(--muted); font-size:15px; margin-top:16px; }
+
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; text-align:center; }
+  .numbers div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 18px; }
+  .numbers b { display:block; font-size:42px; line-height:1.1; letter-spacing:-.015em; margin-bottom:6px; color:var(--fg); font-variant-numeric:tabular-nums; }
+  .numbers span { color:var(--muted); font-size:15px; }
+
+  .faq { display:grid; gap:10px; max-width:860px; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; transition:border-color .2s; }
+  .faq details[open] { border-color:rgba(239,107,128,.4); }
+  .faq summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  .faq summary::-webkit-details-marker { display:none; }
+  /* plus z dwóch kresek (znak "+" z czcionki nigdy nie siedzi idealnie na środku kółka); po otwarciu obraca się w ✕ */
+  .faq summary::after { content:""; flex:none; width:28px; height:28px; border-radius:50%; transition:transform .25s;
+    background:linear-gradient(var(--acc),var(--acc)) center/12px 2px no-repeat, linear-gradient(var(--acc),var(--acc)) center/2px 12px no-repeat, var(--acc-soft); }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq p { color:var(--muted); margin:12px 0 0; }
+
+  .final { text-align:center; }
+  .final .wrap { position:relative; padding:64px 24px; border-radius:28px; overflow:hidden; border:1px solid rgba(239,107,128,.3);
+                 background:radial-gradient(600px circle at 50% 0%,rgba(224,36,74,.35),transparent 70%),radial-gradient(500px circle at 90% 100%,rgba(136,0,21,.35),transparent 70%),var(--card); }
+  .final .cta { justify-content:center; }
+  footer { border-top:1px solid var(--line); padding:32px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; align-items:center; }
+  footer nav { all:unset; display:flex; gap:18px; flex-wrap:wrap; }
+  footer a { text-decoration:none; } footer nav a:hover { color:var(--fg); }
+
+  details.lang { position:relative; }
+  details.lang summary { list-style:none; cursor:pointer; } details.lang summary::-webkit-details-marker { display:none; }
+  details.lang summary:hover { color:var(--fg); }
+  details.lang div { position:absolute; right:0; top:34px; display:grid; min-width:170px; padding:6px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 16px 40px rgba(0,0,0,.5); }
+  details.lang div a { padding:7px 12px; border-radius:8px; color:var(--fg); }
+  details.lang div a:hover, details.lang div a[aria-current] { background:var(--acc-soft); color:var(--acc); }
+
+  /* wjazd przy przewijaniu (klasę dodaje skrypt, więc bez JS wszystko jest widoczne) */
+  .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .js .reveal { opacity:1; transform:none; } .window { transform:none; }
+  }
+</style>
+<script>document.documentElement.classList.add(/Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent) ? 'mac' : 'win'); if (/Linux|X11|CrOS/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) document.documentElement.classList.add('linux');</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zm0 13 7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2v7.1H21V3z"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.6c-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.5zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 6h12M3 12h12M3 18h7"/><path d="M19 9v9"/><circle cx="17" cy="18" r="2"/><path d="M19 9l3-1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+<symbol id="linux" viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 4v10h16V8zm2.3 2.3 1.4-1.4 3.6 3.6-3.6 3.6-1.4-1.4 2.2-2.2zM12 15h5v2h-5z"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></symbol>
+</svg>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="../logo.svg" alt=""><span>MULTI<em>media</em>TOOL</span></a>
+  <div class="links">
+    <a href="#features">Можливості</a><a href="#extension">Розширення</a><a href="#download">Завантажити</a>
+    <a href="https://github.com/Staszekek/MULTImediaTOOL">GitHub<span class="stars"></span></a><a href="https://buymeacoffee.com/sts_it"><svg class="ic-line"><use href="#i-coffee"/></svg>Кава</a><details class="lang keep"><summary><svg class="ic-line"><use href="#i-globe"/></svg>UK</summary><div><a class="keep" href="../" hreflang="en" lang="en">English</a><a class="keep" href="../pl/" hreflang="pl" lang="pl">Polski</a><a class="keep" href="../de/" hreflang="de" lang="de">Deutsch</a><a class="keep" href="../es/" hreflang="es" lang="es">Español</a><a class="keep" href="../fr/" hreflang="fr" lang="fr">Français</a><a class="keep" href="../it/" hreflang="it" lang="it">Italiano</a><a class="keep" href="../pt/" hreflang="pt" lang="pt">Português</a><a class="keep" href="../uk/" hreflang="uk" lang="uk" aria-current="page">Українська</a><a class="keep" href="../cs/" hreflang="cs" lang="cs">Čeština</a><a class="keep" href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a class="keep" href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a class="keep" href="../ja/" hreflang="ja" lang="ja">日本語</a></div></details>
+  </div>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <a class="pill" href="#extension">Нове: кнопка «Завантажити MP4» у браузері »</a>
+    <h1>Відео й музика з&nbsp;інтернету – <em>в один клік</em></h1>
+    <p class="lead">Безкоштовна програма для Windows і Mac. Завантажує відео із сотень сайтів, робить MP3 з обкладинкою і текстом пісні, перетворює плейлисти на файли MP3 і <strong>транскрибує записи</strong> – перетворює мову на текст.</p>
+    <div class="cta">
+      <a class="btn solid dl-win" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#win"/></svg>Завантажити для Windows <small class="v"></small></a>
+      <a class="btn dl-mac" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#mac"/></svg>Mac</a>
+      <a class="btn dl-linux" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#linux"/></svg>Linux</a>
+    </div>
+    <div class="ticks"><span>Безкоштовно</span><span>Відкритий код</span><span>Без реклами й облікових записів</span><span>Працює на вашому комп’ютері</span><span>12 мов</span></div>
+  </div>
+  <div class="shot"><span class="chip c1"><svg><use href="#i-film"/></svg>MP4</span><span class="chip c2"><svg><use href="#i-music"/></svg>MP3</span><span class="chip c3"><svg><use href="#i-text"/></svg>TXT</span><div class="window"><div class="bar"><i></i><i></i><i></i></div>
+    <picture><source srcset="../screenshot.webp" media="(prefers-reduced-motion: reduce)"><img src="../demo-en.webp" width="760" height="825" alt="Вікно MULTImediaTOOL: поле для посилання, вибір Відео, Аудіо або Текст і кнопка Почати"></picture></div></div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Усе потрібне в&nbsp;одному вікні</h2>
+    <p class="sub">Вставте посилання або введіть назву пісні, виберіть, що хочете отримати, і натисніть Почати. Решту зробить програма.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic"><svg><use href="#i-film"/></svg></div><h3>Відео в MP4</h3><p>Сотні відеосайтів. 720p, 1080p або найкраща якість, із субтитрами. Завантажує 8 частинами одночасно – швидше.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-music"/></svg></div><h3>Музика в MP3</h3><p>Найкраща якість і однакова гучність. Обкладинка, виконавець, альбом і текст пісні – у файлі.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-list"/></svg></div><h3>Музичні плейлисти</h3><p>Плейлисти й альбоми з музичних сервісів перетворюються на файли MP3 – по 3 пісні одночасно.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-search"/></svg></div><h3>Пошук за назвою</h3><p>Немає посилання? Введіть назви пісень, кожну з нового рядка – програма покаже знайдені обкладинки ще до завантаження.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-cut"/></svg></div><h3>Збірки на окремі пісні</h3><p>Повні альбоми й мікси діляться на окремі пронумеровані пісні. Або завантаж лише фрагмент.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-text"/></svg></div><h3>Транскрипція – мовлення в текст</h3><p>Лекції, інтерв’ю, голосові повідомлення – записує штучний інтелект Whisper. У кілька разів швидше з відеокартою NVIDIA, AMD або Intel Arc.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-play"/></svg></div><h3>Бібліотека з програвачем</h3><p>Усе завантажене в одному місці, з обкладинками альбомів: відтворюйте, шукайте, сортуйте, відкривайте папку.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-phone"/></svg></div><h3>І на телефоні</h3><p>Увімкніть у Налаштуваннях доступ із телефона, відскануйте QR-код і користуйтеся всією програмою на телефоні через домашній Wi-Fi.</p></div>
+      <div class="feat"><div class="ic"><svg><use href="#i-moon"/></svg></div><h3>Працює у фоні</h3><p>Закрийте вікно під час завантаження – програма сховається біля годинника й повідомить, коли закінчить. Світлий і темний режим.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="extension" class="alt">
+  <div class="wrap split">
+    <div>
+      <span class="pill"><svg width="16" height="16" fill="currentColor"><use href="#puzzle"/></svg> Розширення для браузера</span>
+      <h2 style="margin-top:16px">Наведіть курсор на відео. Натисніть «Завантажити MP4». Готово.</h2>
+      <p class="sub">Розширення для Chrome, Edge, Brave та Opera додає кнопку завантаження до кожного відео – без копіювання посилань. Відео потрапляє просто в MULTImediaTOOL.</p>
+      <ol class="steps">
+        <li><div>У програмі натисніть <b>Показати як</b> на картці розширення (або Налаштування → Розширення для браузера), а потім <b>Відкрити папку розширення</b>.</div></li>
+        <li><div>У браузері відкрийте <code>chrome://extensions</code> (або <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) і ввімкніть <b>Режим розробника</b>.</div></li>
+        <li><div>Натисніть <b>Завантажити розпаковане</b> і виберіть папку <b>extension</b>. Готово!</div></li>
+      </ol>
+    </div>
+    <div class="demo">
+      <div class="video"><div class="play"></div><svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg><div class="dl"><svg class="ic-line" viewBox="0 0 24 24" style="stroke-width:2.4;width:16px;height:16px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Завантажити MP4</div></div>
+      <p>Кнопка з’являється, коли наводиш мишу на відео на сайті.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Завантажити MULTImediaTOOL</h2>
+    <p class="sub">Інсталятор сам оновлює старішу версію – ваші файли й налаштування залишаються. Програма повідомить, коли вийде нова версія.</p>
+    <table>
+      <thead><tr><th>Система</th><th>Файл</th><th>Розмір</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span class="os">Windows 10 / 11</span><small>64-біт, усе включено – більше нічого встановлювати не треба</small></td><td>інсталятор .exe</td><td class="size" data-asset="Setup"></td>
+          <td><a class="btn solid dl-win" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#win"/></svg>Завантажити</a></td></tr>
+        <tr><td><span class="os">macOS</span><small>Apple Silicon та Intel. Невеликий пакет – інсталятор сам завантажить Python і ffmpeg на Mac</small></td><td>архів .zip</td><td class="size" data-asset="mac"></td>
+          <td><a class="btn dl-mac" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#mac"/></svg>Завантажити</a></td></tr>
+        <tr><td><span class="os">Linux</span><small>Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Невеликий пакет – Python і ffmpeg інсталятор завантажить сам</small></td><td>архів .zip</td><td class="size" data-asset="linux"></td>
+          <td><a class="btn dl-linux" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#linux"/></svg>Завантажити</a></td></tr>
+        <tr><td><span class="os">Розширення</span><small>Chrome, Edge, Brave, Opera – також є в інсталяторі</small></td><td>архів .zip</td><td class="size" data-asset="extension"></td>
+          <td><a class="btn dl-ext" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#puzzle"/></svg>Завантажити</a></td></tr>
+      </tbody>
+    </table>
+    <p class="ver">Остання версія: <b id="ver">див. GitHub</b> · <a href="https://github.com/Staszekek/MULTImediaTOOL/releases">усі версії та зміни</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Відкрито й безкоштовно – назавжди</h2>
+    <p class="sub">Код відкритий за ліцензією GPL v3. Нічого не надсилається на сервер – ваші файли залишаються на вашому комп’ютері.</p>
+    <div class="numbers">
+      <div><b>$0</b><span>без платних версій</span></div>
+      <div><b>1000+</b><span>підтримуваних сайтів</span></div>
+      <div><b>0</b><span>реклами й облікових записів</span></div>
+      <div><b>GPL v3</b><span>відкритий код</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Запитання та відповіді</h2>
+    <div class="faq">
+      <details><summary>Це законно?</summary><p>Програма працює як браузер: завантажує лише те, що ти вкажеш, і не обходить захист DRM – вміст, захищений DRM, не завантажується. За те, що завантажуєш, відповідаєш ти: завантажуй лише вміст, на який маєш права (власні записи, вільні ліцензії або з дозволу автора), і дотримуйся правил сайтів, якими користуєшся. Програма надається «як є», без жодних гарантій (ліцензія GPL v3).</p></details>
+      <details><summary>Це безпечно? Чи немає вірусів?</summary><p>Увесь код відкритий на GitHub, тож будь-хто може перевірити, що робить програма. Без реклами, облікових записів і стеження: ваші файли й дані нікуди не надсилаються. Завантажуйте програму лише зі сторінки Releases на GitHub.</p></details>
+      <details><summary>Чому Windows пише «Windows захистив ваш ПК»?</summary><p>Windows показує це для програм невеликих авторів без платного сертифіката підпису. Це попередження про невідомого видавця, а не про вірус. Натисніть <b>Докладніше</b> → <b>Усе одно запустити</b>. Хочете, щоб воно зникло? Підтримайте проєкт на <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> – гроші підуть на сертифікат для підпису програми.</p></details>
+      <details><summary>Це щось коштує?</summary><p>Ні. Усе безкоштовно, без платної версії й без обмежень. Якщо хочете підтримати розробку, можете пригостити мене кавою.</p></details>
+      <details><summary>Чи працює на Mac?</summary><p>Так – Apple Silicon та Intel. Завантажте пакет для Mac; інсталятор усередині сам завантажить усе потрібне.</p></details>
+      <details><summary>Чи працює на Linux?</summary><p>Так – Ubuntu, Debian, Mint, Fedora, Arch і openSUSE. Завантажте пакет для Linux, розпакуйте його й виконайте в терміналі <code>bash install.sh</code>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Спробуйте MULTImediaTOOL</h2>
+    <p class="sub" style="margin-inline:auto">Встановлення займає хвилину. А якщо програма вам допомагає – пригостіть мене кавою, це підтримує оновлення.</p>
+    <div class="cta">
+      <a class="btn solid dl-win" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#win"/></svg>Завантажити для Windows</a>
+      <a class="btn" href="https://buymeacoffee.com/sts_it"><svg class="ic-line"><use href="#i-coffee"/></svg> Пригостити кавою</a>
+      <a class="btn" href="https://github.com/Staszekek/MULTImediaTOOL"><svg><use href="#gh"/></svg>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <a class="brand" href="#"><img src="../logo.svg" alt=""><span>MULTI<em>media</em>TOOL</span></a>
+  <nav>
+    <a href="https://github.com/Staszekek/MULTImediaTOOL">Вихідний код</a>
+    <a href="https://github.com/Staszekek/MULTImediaTOOL/issues">Повідомити про проблему</a>
+    <a href="https://github.com/Staszekek/MULTImediaTOOL/blob/main/LICENSE">Ліцензія GPL v3</a>
+    <a href="https://buymeacoffee.com/sts_it">Пригостити кавою</a>
+  </nav>
+  <span>© 2026 MULTImediaTOOL · завантажуйте лише вміст, на який маєте права</span>
+</div></footer>
+
+<script>
+// linki prosto do plików najnowszej wersji (nazwy plików mają numer wersji, więc pytamy GitHuba)
+fetch('https://api.github.com/repos/Staszekek/MULTImediaTOOL/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(rel => {
+  const find = part => rel.assets.find(a => a.name.includes(part));
+  const set = (sel, a) => a && document.querySelectorAll(sel).forEach(el => el.href = a.browser_download_url);
+  set('.dl-win', find('Setup')); set('.dl-mac', find('mac')); set('.dl-linux', find('linux')); set('.dl-ext', find('extension') || find('rozszerzenie'));
+  document.querySelectorAll('.size').forEach(td => { const a = find(td.dataset.asset) || (td.dataset.asset == 'extension' && find('rozszerzenie')); if (a) td.textContent = a.size > 1e6 ? Math.round(a.size / 1e6) + ' MB' : Math.round(a.size / 1e3) + ' kB'; });
+  document.getElementById('ver').textContent = rel.tag_name;
+  document.querySelector('.hero .v').textContent = rel.tag_name;
+}).catch(() => {});
+</script>
+<script>
+// system odwiedzającego: wyróżniony przycisk pobierania (Windows, Mac albo Linux)
+(() => { const h = document.documentElement.classList, os = h.contains('mac') ? 'mac' : h.contains('linux') ? 'linux' : 'win';
+  if (os != 'win') { document.querySelectorAll('.dl-win').forEach(e => e.classList.remove('solid')); document.querySelectorAll('.dl-' + os).forEach(e => { e.classList.add('solid'); if (e.parentNode.matches('.cta')) e.parentNode.prepend(e); }); } })();
+</script>
+<script>
+// wybrany ręcznie język zostaje (strona główna nie przekieruje już według języka przeglądarki)
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('siteLang', a.hreflang); } catch {} }));
+</script>
+<script>
+// wygląd: wjazd sekcji przy przewijaniu, poświata pod myszką na kartach, przechył okna, gwiazdki z GitHuba, licznik
+document.documentElement.classList.add('js');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
+document.querySelectorAll('section h2, section .sub, .feat, .demo, table, .numbers div, .faq details, ol.steps li').forEach((el, i) => {
+  el.classList.add('reveal'); el.style.transitionDelay = (el.matches('.feat, .numbers div, .faq details, ol.steps li') ? (i % 3) * 80 : 0) + 'ms'; io.observe(el);
+});
+document.querySelectorAll('.feat').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px');
+}));
+const shot = document.querySelector('.shot'), win = shot && shot.querySelector('.window');
+if (win && !still && matchMedia('(hover: hover)').matches) {
+  shot.addEventListener('pointermove', e => { const r = shot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    win.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`; });
+  shot.addEventListener('pointerleave', () => win.style.transform = '');
+}
+fetch('https://api.github.com/repos/Staszekek/MULTImediaTOOL').then(r => r.ok ? r.json() : Promise.reject()).then(repo => {
+  document.querySelectorAll('.stars').forEach(s => s.textContent = repo.stargazers_count || '');
+}).catch(() => {});
+document.querySelectorAll('.numbers b').forEach(b => {
+  const m = b.textContent.match(/^(\d+)(\+?)$/); if (!m || still) return;
+  const end = +m[1]; let t0;
+  const cio = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; cio.disconnect();
+    const step = t => { t0 ??= t; const p = Math.min(1, (t - t0) / 1400); b.textContent = Math.round(end * (1 - (1 - p) ** 3)) + m[2]; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
+  cio.observe(b);
+});
+</script>
+</body>
+</html>

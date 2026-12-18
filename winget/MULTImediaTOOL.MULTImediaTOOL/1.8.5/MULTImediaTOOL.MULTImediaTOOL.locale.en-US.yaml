@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: MULTImediaTOOL.MULTImediaTOOL
+PackageVersion: 1.8.5
+PackageLocale: en-US
+Publisher: MULTImediaTOOL
+PackageName: MULTImediaTOOL
+PackageUrl: https://staszekek.github.io/MULTImediaTOOL/
+License: GPL-3.0
+LicenseUrl: https://github.com/Staszekek/MULTImediaTOOL/blob/main/LICENSE
+ShortDescription: Download videos and music, convert to MP3 and transcribe speech to text – free and offline.
+Description: |-
+  MULTImediaTOOL downloads videos (MP4) and music (MP3) from hundreds of websites, turns playlists into MP3 files
+  with album art and lyrics, and transcribes speech to text with AI Whisper on your own computer (faster on NVIDIA,
+  AMD and Intel Arc graphics cards). Includes a browser extension that adds a "Download MP4" button to videos.
+  It does not break DRM protection. No ads, no accounts, nothing sent to servers.
+Tags:
+- downloader
+- mp3
+- mp4
+- transcription
+- whisper
+- yt-dlp
+ReleaseNotesUrl: https://github.com/Staszekek/MULTImediaTOOL/releases/tag/v1.8.5
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

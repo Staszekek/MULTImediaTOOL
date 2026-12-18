@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – descargar vídeo"
+ },
+ "description": {
+  "message": "Un botón «Descargar MP4» en cada vídeo: MULTImediaTOOL lo descarga en este ordenador."
+ },
+ "button": {
+  "message": "Descargar MP4"
+ },
+ "added": {
+  "message": "✓ Añadido a las descargas"
+ },
+ "error": {
+  "message": "Error"
+ },
+ "notRunning": {
+  "message": "Abre el programa MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Descargar MP3"
+ },
+ "buttonText": {
+  "message": "A texto"
+ },
+ "optionsTitle": {
+  "message": "Ajustes de la extensión del navegador"
+ },
+ "optCheck": {
+  "message": "Comprobar"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL está en marcha – listo para descargar"
+ },
+ "optEnabled": {
+  "message": "Botón de descarga en los vídeos"
+ },
+ "optEnabledHint": {
+  "message": "Muestra un botón al pasar el ratón por un vídeo"
+ },
+ "optFormat": {
+  "message": "Qué descarga el botón"
+ },
+ "fmtVideo": {
+  "message": "Vídeo (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Texto (transcripción)"
+ },
+ "optQuality": {
+  "message": "Calidad de vídeo"
+ },
+ "qBest": {
+  "message": "La mejor"
+ },
+ "optCorner": {
+  "message": "Posición del botón"
+ },
+ "cornerTL": {
+  "message": "Arriba a la izquierda"
+ },
+ "cornerTR": {
+  "message": "Arriba a la derecha"
+ },
+ "cornerBL": {
+  "message": "Abajo a la izquierda"
+ },
+ "cornerBR": {
+  "message": "Abajo a la derecha"
+ },
+ "optSites": {
+  "message": "Desactivado en estos sitios"
+ },
+ "optSitesHint": {
+  "message": "Un sitio por línea, p. ej. youtube.com – allí no aparecerá el botón"
+ },
+ "optSaved": {
+  "message": "Los cambios se guardan solos"
+ },
+ "optStyle": {
+  "message": "Aspecto del botón"
+ },
+ "styleFull": {
+  "message": "Barra roja con icono"
+ },
+ "styleIcon": {
+  "message": "Solo icono"
+ },
+ "styleText": {
+  "message": "Solo texto"
+ }
+}

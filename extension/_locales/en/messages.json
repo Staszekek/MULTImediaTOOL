@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – download video"
+ },
+ "description": {
+  "message": "A “Download MP4” button on every video – MULTImediaTOOL on this computer downloads it."
+ },
+ "button": {
+  "message": "Download MP4"
+ },
+ "added": {
+  "message": "✓ Added to downloads"
+ },
+ "error": {
+  "message": "Error"
+ },
+ "notRunning": {
+  "message": "Start the MULTImediaTOOL app"
+ },
+ "buttonAudio": {
+  "message": "Download MP3"
+ },
+ "buttonText": {
+  "message": "To text"
+ },
+ "optionsTitle": {
+  "message": "Browser extension settings"
+ },
+ "optCheck": {
+  "message": "Check"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL is running – ready to download"
+ },
+ "optEnabled": {
+  "message": "Download button on videos"
+ },
+ "optEnabledHint": {
+  "message": "Shows a button when you hover over a video"
+ },
+ "optFormat": {
+  "message": "What the button downloads"
+ },
+ "fmtVideo": {
+  "message": "Video (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Text (transcript)"
+ },
+ "optQuality": {
+  "message": "Video quality"
+ },
+ "qBest": {
+  "message": "Best"
+ },
+ "optCorner": {
+  "message": "Button position"
+ },
+ "cornerTL": {
+  "message": "Top left"
+ },
+ "cornerTR": {
+  "message": "Top right"
+ },
+ "cornerBL": {
+  "message": "Bottom left"
+ },
+ "cornerBR": {
+  "message": "Bottom right"
+ },
+ "optSites": {
+  "message": "Turned off on these sites"
+ },
+ "optSitesHint": {
+  "message": "One site per line, e.g. youtube.com – the button won’t show there"
+ },
+ "optSaved": {
+  "message": "Changes are saved automatically"
+ },
+ "optStyle": {
+  "message": "Button look"
+ },
+ "styleFull": {
+  "message": "Red bar with icon"
+ },
+ "styleIcon": {
+  "message": "Icon only"
+ },
+ "styleText": {
+  "message": "Text only"
+ }
+}

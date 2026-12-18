@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – scarica video"
+ },
+ "description": {
+  "message": "Un pulsante «Scarica MP4» su ogni video: MULTImediaTOOL lo scarica su questo computer."
+ },
+ "button": {
+  "message": "Scarica MP4"
+ },
+ "added": {
+  "message": "✓ Aggiunto ai download"
+ },
+ "error": {
+  "message": "Errore"
+ },
+ "notRunning": {
+  "message": "Avvia il programma MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Scarica MP3"
+ },
+ "buttonText": {
+  "message": "In testo"
+ },
+ "optionsTitle": {
+  "message": "Impostazioni dell’estensione del browser"
+ },
+ "optCheck": {
+  "message": "Verifica"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL è attivo – pronto a scaricare"
+ },
+ "optEnabled": {
+  "message": "Pulsante di download sui video"
+ },
+ "optEnabledHint": {
+  "message": "Mostra un pulsante quando passi il mouse su un video"
+ },
+ "optFormat": {
+  "message": "Cosa scarica il pulsante"
+ },
+ "fmtVideo": {
+  "message": "Video (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Testo (trascrizione)"
+ },
+ "optQuality": {
+  "message": "Qualità video"
+ },
+ "qBest": {
+  "message": "Migliore"
+ },
+ "optCorner": {
+  "message": "Posizione del pulsante"
+ },
+ "cornerTL": {
+  "message": "In alto a sinistra"
+ },
+ "cornerTR": {
+  "message": "In alto a destra"
+ },
+ "cornerBL": {
+  "message": "In basso a sinistra"
+ },
+ "cornerBR": {
+  "message": "In basso a destra"
+ },
+ "optSites": {
+  "message": "Disattivato su questi siti"
+ },
+ "optSitesHint": {
+  "message": "Un sito per riga, ad es. youtube.com – lì il pulsante non comparirà"
+ },
+ "optSaved": {
+  "message": "Le modifiche si salvano da sole"
+ },
+ "optStyle": {
+  "message": "Aspetto del pulsante"
+ },
+ "styleFull": {
+  "message": "Barra rossa con icona"
+ },
+ "styleIcon": {
+  "message": "Solo icona"
+ },
+ "styleText": {
+  "message": "Solo testo"
+ }
+}

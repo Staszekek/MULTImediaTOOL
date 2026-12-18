@@ -1,0 +1,10 @@
+flask
+pywebview; sys_platform == "win32"  # własne okno programu zamiast przeglądarki
+pystray; sys_platform == "win32"  # ikona przy zegarku (praca w tle)
+pillow; sys_platform == "win32"
+mutagen  # tagi, okładki i teksty piosenek w MP3/M4A
+segno  # kod QR dla "Dostęp z telefonu"
+-r ../transcription/requirements.txt
+
+# Tylko na komputerze z kartą NVIDIA (transkrypcja kilka-kilkanaście razy szybciej):
+#   pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"

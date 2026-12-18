@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – video ve müzik indirin, MP3'e dönüştürün, konuşmayı metne çevirin
+1|Windows ve Mac için ücretsiz, açık kaynaklı uygulama: yüzlerce siteden video ve müzik indirir, kapak ve şarkı sözleriyle MP3’e dönüştürür, kayıtları yazıya döker (konuşmadan metne).
+2|Video ve müzik indirin, MP3'e dönüştürün, kayıtları metne çevirin. Ücretsiz ve açık kaynaklı.
+3|>Özellikler</a>
+4|>Uzantı</a>
+5|>İndir</a>
+6|>Kahve</a>
+7|Yeni: tarayıcınızda "MP4 indir" düğmesi »
+8|İnternetten video ve müzik – <em>tek tıkla</em>
+9|Windows ve Mac için ücretsiz bir uygulama. Yüzlerce siteden video indirir, kapak ve şarkı sözleriyle MP3 yapar, çalma listelerini MP3 dosyalarına çevirir ve <strong>kayıtları yazıya döker</strong> – konuşmayı metne çevirir.
+10|Windows için indir
+11|<span>Ücretsiz</span>
+12|<span>Açık kaynak</span>
+13|<span>Reklam ve hesap yok</span>
+14|<span>Kendi bilgisayarınızda çalışır</span>
+15|<span>12 dil</span>
+16|MULTImediaTOOL penceresi: bağlantı alanı, Video, Ses veya Metin seçimi ve Başlat düğmesi
+17|İhtiyacınız olan her şey&nbsp;tek pencerede
+18|Bir bağlantı yapıştırın veya şarkı adı yazın, ne istediğinizi seçin ve Başlat'a tıklayın. Gerisini program halleder.
+19|MP4 olarak videolar
+20|Yüzlerce video sitesi. 720p, 1080p veya en iyi kalite, altyazılı. Aynı anda 8 parça halinde indirir – daha hızlı.
+21|MP3 olarak müzik
+22|En iyi kalite ve eşit ses seviyesi. Kapak, sanatçı, albüm ve şarkı sözleri dosyanın içinde.
+23|Müzik çalma listeleri
+24|Müzik servislerinden çalma listeleri ve albümler MP3 dosyalarına dönüştürülür – aynı anda 3 şarkı.
+25|Ada göre arama
+26|Bağlantı yok mu? Şarkı adlarını her satıra bir tane olacak şekilde yazın – program indirmeden önce bulduğu kapakları gösterir.
+27|Derlemeleri parçalara ayırma
+28|Tam albümler ve mix’ler ayrı, numaralı şarkılara bölünür. Ya da sadece bir bölümü indir.
+29|Döküm – konuşmadan metne
+30|Dersler, röportajlar, sesli notlar – Whisper yapay zekâsı yazıya döker. NVIDIA, AMD veya Intel Arc ekran kartıyla birkaç kat daha hızlı.
+31|Oynatıcılı kitaplık
+32|İndirdiğiniz her şey tek yerde, albüm kapaklarıyla: oynatın, arayın, sıralayın, klasörü açın.
+33|Telefonda da
+34|Ayarlar'dan telefondan erişimi açın, QR kodunu tarayın ve evdeki Wi-Fi üzerinden programın tamamını telefonda kullanın.
+35|Arka planda çalışır
+36|İndirme sırasında pencereyi kapatın – program saatin yanına gizlenir ve bitince haber verir. Açık ve koyu mod.
+37|> Tarayıcı uzantısı</span>
+38|Bir videonun üzerine gelin. "MP4 indir"e tıklayın. Bitti.
+39|Chrome, Edge, Brave ve Opera uzantısı her videoya bir indirme düğmesi ekler – bağlantı kopyalamadan. Video doğrudan MULTImediaTOOL'a gider.
+40|Programda uzantı kartındaki <b>Nasıl yapılacağını göster</b>'e (veya Ayarlar → Tarayıcı uzantısı) ve ardından <b>Uzantı klasörünü aç</b>'a tıklayın.
+41|Tarayıcıda <code>chrome://extensions</code> sayfasını açın (veya <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) ve <b>Geliştirici modu</b>nu açın.
+42|<b>Paketlenmemiş öğe yükle</b>'ye tıklayın ve <b>extension</b> klasörünü seçin. Hepsi bu!
+43|</svg>MP4 indir
+44|Düğme, bir web sitesindeki videonun üzerine geldiğinde görünür.
+45|MULTImediaTOOL'u indirin
+46|Yükleyici eski bir sürümü kendisi günceller – dosyalarınız ve ayarlarınız korunur. Yeni bir sürüm çıktığında program size haber verir.
+47|<th>Sistem</th><th>Dosya</th><th>Boyut</th>
+48|64 bit, her şey dahil – başka bir şey kurmanız gerekmez
+49|.exe yükleyici
+50|Apple Silicon ve Intel. Küçük bir paket – yükleyici Python ve ffmpeg'i Mac'e indirir
+51|.zip paketi
+52|<span class="os">Uzantı</span>
+53|Chrome, Edge, Brave, Opera – yükleyicide de var
+54|En son sürüm:
+55|GitHub'a bakın
+56|tüm sürümler ve değişiklikler
+57|Açık ve ücretsiz – sonsuza dek
+58|Kod, GPL v3 lisansıyla herkese açık. Hiçbir sunucuya bir şey gönderilmez – dosyalarınız bilgisayarınızda kalır.
+59|ücretli sürüm yok
+60|desteklenen site
+61|reklam ve hesap
+62|açık kod
+63|MULTImediaTOOL'u deneyin
+64|Kurulum bir dakika sürer. Program işinize yararsa – bana bir kahve ısmarlayın, güncellemeler böyle devam ediyor.
+65|Bana bir kahve ısmarla
+66|Kaynak kod
+67|Sorun bildir
+68|GPL v3 lisansı
+69|>Bana bir kahve ısmarla</a>
+70|© 2026 MULTImediaTOOL · yalnızca haklarına sahip olduğunuz içerikleri indirin
+71|Sorular ve yanıtlar
+72|Yasal mı?
+73|Uygulama bir tarayıcı gibi çalışır: yalnızca senin gösterdiğini indirir ve DRM korumasını aşmaz – DRM korumalı içerik indirilmez. İndirdiklerinden sen sorumlusun: yalnızca haklarına sahip olduğun içerikleri indir (kendi kayıtların, özgür lisanslar veya yazarın izniyle) ve kullandığın sitelerin kurallarına uy. Uygulama “olduğu gibi”, hiçbir garanti olmadan sunulur (GPL v3 lisansı).
+74|Güvenli mi? Virüs var mı?
+75|Kodun tamamı GitHub'da herkese açık, yani programın ne yaptığını herkes kontrol edebilir. Reklam, hesap ve takip yok: dosyalarınız ve verileriniz hiçbir yere gönderilmez. Programı yalnızca GitHub'daki Releases sayfasından indirin.
+76|Windows neden "Windows bilgisayarınızı korudu" diyor?
+77|Windows bunu, ücretli imza sertifikası olmayan küçük geliştiricilerin programlarında gösterir. Bu bir virüs uyarısı değil, bilinmeyen yayıncı uyarısıdır. <b>Ek bilgi</b> → <b>Yine de çalıştır</b>'a tıklayın. Kaybolmasını mı istiyorsunuz? Projeyi <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> üzerinden destekleyin – para bir kod imzalama sertifikasına gidecek.
+78|Ücretli mi?
+79|Hayır. Her şey ücretsiz; ücretli sürüm ve sınır yok. Geliştirmeyi desteklemek isterseniz bana bir kahve ısmarlayabilirsiniz.
+80|Mac'te çalışıyor mu?
+81|Evet – Apple Silicon ve Intel. Mac paketini indirin; içindeki yükleyici gereken her şeyi kendisi indirir.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Küçük bir paket – Python ve ffmpeg’i kurulum programı kendisi indirir
+83|Linux’ta çalışıyor mu?
+84|Evet – Ubuntu, Debian, Mint, Fedora, Arch ve openSUSE. Linux paketini indirin, açın ve terminalde <code>bash install.sh</code> komutunu çalıştırın.

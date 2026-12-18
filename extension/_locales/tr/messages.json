@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – video indir"
+ },
+ "description": {
+  "message": "Her videoda bir \"MP4 indir\" düğmesi – bu bilgisayardaki MULTImediaTOOL onu indirir."
+ },
+ "button": {
+  "message": "MP4 indir"
+ },
+ "added": {
+  "message": "✓ İndirmelere eklendi"
+ },
+ "error": {
+  "message": "Hata"
+ },
+ "notRunning": {
+  "message": "MULTImediaTOOL programını başlatın"
+ },
+ "buttonAudio": {
+  "message": "MP3 indir"
+ },
+ "buttonText": {
+  "message": "Metne çevir"
+ },
+ "optionsTitle": {
+  "message": "Tarayıcı uzantısı ayarları"
+ },
+ "optCheck": {
+  "message": "Kontrol et"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL çalışıyor – indirmeye hazır"
+ },
+ "optEnabled": {
+  "message": "Videolarda indirme düğmesi"
+ },
+ "optEnabledHint": {
+  "message": "Fareyle bir videonun üzerine geldiğinizde düğme gösterir"
+ },
+ "optFormat": {
+  "message": "Düğme neyi indirir"
+ },
+ "fmtVideo": {
+  "message": "Video (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Ses (MP3)"
+ },
+ "fmtText": {
+  "message": "Metin (döküm)"
+ },
+ "optQuality": {
+  "message": "Video kalitesi"
+ },
+ "qBest": {
+  "message": "En iyi"
+ },
+ "optCorner": {
+  "message": "Düğmenin konumu"
+ },
+ "cornerTL": {
+  "message": "Sol üst"
+ },
+ "cornerTR": {
+  "message": "Sağ üst"
+ },
+ "cornerBL": {
+  "message": "Sol alt"
+ },
+ "cornerBR": {
+  "message": "Sağ alt"
+ },
+ "optSites": {
+  "message": "Bu sitelerde kapalı"
+ },
+ "optSitesHint": {
+  "message": "Her satıra bir site, ör. youtube.com – düğme orada görünmez"
+ },
+ "optSaved": {
+  "message": "Değişiklikler otomatik kaydedilir"
+ },
+ "optStyle": {
+  "message": "Düğme görünümü"
+ },
+ "styleFull": {
+  "message": "Simgeli kırmızı şerit"
+ },
+ "styleIcon": {
+  "message": "Yalnızca simge"
+ },
+ "styleText": {
+  "message": "Yalnızca yazı"
+ }
+}

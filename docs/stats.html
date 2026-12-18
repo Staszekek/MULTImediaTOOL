@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MULTImediaTOOL – statystyki pobrań</title>
+<link rel="icon" href="logo.svg">
+<style>
+  :root { --bg:#0d0e12; --card:#181a21; --line:#262a34; --fg:#eef0f4; --muted:#9a9fad; --acc:#ef6b80; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:17px; margin:34px 0 12px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:12px; margin-top:20px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .tile b { display:block; font-size:30px; font-variant-numeric:tabular-nums; line-height:1.2; }
+  .tile.big b { color:var(--acc); }
+  .bars { display:grid; grid-template-columns:auto 1fr auto; gap:6px 12px; align-items:center; }
+  .bars .v { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .track { position:relative; height:18px; }
+  .bar { height:100%; min-width:2px; background:var(--acc); border-radius:0 4px 4px 0; }
+  .track:hover .bar { filter:brightness(1.15); }
+  .tip { display:none; position:absolute; left:0; bottom:calc(100% + 6px); z-index:2; background:#22252e; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; white-space:nowrap; }
+  .track:hover .tip { display:block; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  th { color:var(--muted); font-weight:600; }
+  button { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font:inherit; cursor:pointer; }
+  .err { color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Statystyki MULTImediaTOOL</h1>
+  <div class="muted">Liczby z GitHuba: ile razy ktoś pobrał plik z wydania. Program sam niczego nie wysyła. <span id="when"></span> <button id="again">Odśwież</button></div>
+  <div id="out"><p class="muted">Wczytuję…</p></div>
+</div>
+<script>
+// Tylko publiczne API GitHuba (bez tokenu, limit 60 zapytań na godzinę z jednego adresu).
+// Ruch na stronie repo (odwiedziny, klony) wymaga tokenu właściciela: gh api repos/Staszekek/MULTImediaTOOL/traffic/views
+const REPO = 'Staszekek/MULTImediaTOOL', out = document.getElementById('out');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kind = n => /\.exe$/i.test(n) ? 'Windows' : /mac/i.test(n) ? 'Mac' : /extension|rozszerzenie/i.test(n) ? 'Rozszerzenie' : 'Inne';
+const num = n => n.toLocaleString('pl-PL');
+async function load() {
+  out.innerHTML = '<p class="muted">Wczytuję…</p>';
+  try {
+    const get = async u => { const r = await fetch('https://api.github.com/repos/' + REPO + u); if (!r.ok) throw new Error(r.status + ' ' + r.statusText); return r.json(); };
+    const [repo, rels] = await Promise.all([get(''), get('/releases?per_page=100')]);
+    const by = {Windows:0, Mac:0, Rozszerzenie:0, Inne:0}; let total = 0;
+    const rows = rels.map(r => {
+      const sum = r.assets.reduce((a, x) => (by[kind(x.name)] += x.download_count, a + x.download_count), 0);
+      total += sum; return {tag: r.tag_name, date: r.published_at, sum, assets: r.assets};
+    });
+    const max = Math.max(1, ...rows.map(r => r.sum));
+    const tile = (label, v, big) => `<div class="tile${big ? ' big' : ''}"><b>${num(v)}</b><span class="muted">${label}</span></div>`;
+    out.innerHTML = `
+      <div class="tiles">${tile('pobrań razem', total, 1)}${tile('Windows', by.Windows)}${tile('Mac', by.Mac)}${tile('rozszerzenie', by.Rozszerzenie)}${tile('gwiazdki', repo.stargazers_count)}${tile('forki', repo.forks_count)}${tile('obserwujący', repo.subscribers_count)}</div>
+      <h2>Pobrania według wersji</h2>
+      <div class="bars">${rows.map(r => `<span>${esc(r.tag)}</span><div class="track"><div class="bar" style="width:${r.sum / max * 100}%"></div><div class="tip">${esc(r.tag)} · ${new Date(r.date).toLocaleDateString('pl-PL')}<br>${r.assets.map(a => `${kind(a.name)}: ${num(a.download_count)}`).join(' · ')}</div></div><span class="v">${num(r.sum)}</span>`).join('')}</div>
+      <h2>Wszystkie pliki</h2>
+      <table><thead><tr><th>Wersja</th><th>Plik</th><th class="n">Rozmiar</th><th class="n">Pobrania</th></tr></thead><tbody>
+      ${rows.flatMap(r => r.assets.map(a => `<tr><td>${esc(r.tag)}</td><td>${esc(a.name)}</td><td class="n">${(a.size / 1048576).toFixed(1)} MB</td><td class="n">${num(a.download_count)}</td></tr>`)).join('')}
+      </tbody></table>`;
+    document.getElementById('when').textContent = 'Stan na ' + new Date().toLocaleString('pl-PL') + '.';
+  } catch (e) { out.innerHTML = `<p class="err">Nie udało się pobrać danych z GitHuba (${esc(e.message)}). Spróbuj za chwilę – limit to 60 odświeżeń na godzinę.</p>`; }
+}
+document.getElementById('again').onclick = load; load();
+</script>
+</body>
+</html>

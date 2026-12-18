@@ -1,0 +1,27 @@
+# Testy przy każdej zmianie: python web/test_app.py na Windows i Linuksie.
+name: Testy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && mkdir -p ~/Downloads
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - run: pip install -r web/requirements.txt yt-dlp  # program sprawdza yt-dlp przed linkiem
+      - run: python web/test_app.py
+        env:
+          PYTHONIOENCODING: utf-8

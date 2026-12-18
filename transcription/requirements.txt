@@ -1,0 +1,10 @@
+# Zawsze potrzebne (tryb api korzysta z requests do wysyłania plików/zapytań):
+requests
+
+# --- Tryb LOKALNY (offline whisper) --- wybierz JEDEN z poniższych:
+
+# Opcja A (zalecana — szybsza i lżejsza):
+faster-whisper
+
+# Opcja B (alternatywa, oryginalny pakiet OpenAI):
+# openai-whisper

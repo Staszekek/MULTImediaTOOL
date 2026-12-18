@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – stáhnout video"
+ },
+ "description": {
+  "message": "Tlačítko „Stáhnout MP4“ u každého videa – MULTImediaTOOL v tomto počítači ho stáhne."
+ },
+ "button": {
+  "message": "Stáhnout MP4"
+ },
+ "added": {
+  "message": "✓ Přidáno ke stahování"
+ },
+ "error": {
+  "message": "Chyba"
+ },
+ "notRunning": {
+  "message": "Spusťte program MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Stáhnout MP3"
+ },
+ "buttonText": {
+  "message": "Na text"
+ },
+ "optionsTitle": {
+  "message": "Nastavení rozšíření prohlížeče"
+ },
+ "optCheck": {
+  "message": "Zkontrolovat"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL běží – připraveno ke stahování"
+ },
+ "optEnabled": {
+  "message": "Tlačítko stahování na videích"
+ },
+ "optEnabledHint": {
+  "message": "Zobrazí tlačítko, když najedete myší na video"
+ },
+ "optFormat": {
+  "message": "Co tlačítko stahuje"
+ },
+ "fmtVideo": {
+  "message": "Video (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Text (přepis)"
+ },
+ "optQuality": {
+  "message": "Kvalita videa"
+ },
+ "qBest": {
+  "message": "Nejlepší"
+ },
+ "optCorner": {
+  "message": "Umístění tlačítka"
+ },
+ "cornerTL": {
+  "message": "Vlevo nahoře"
+ },
+ "cornerTR": {
+  "message": "Vpravo nahoře"
+ },
+ "cornerBL": {
+  "message": "Vlevo dole"
+ },
+ "cornerBR": {
+  "message": "Vpravo dole"
+ },
+ "optSites": {
+  "message": "Vypnuto na těchto webech"
+ },
+ "optSitesHint": {
+  "message": "Jeden web na řádek, např. youtube.com – tam se tlačítko nezobrazí"
+ },
+ "optSaved": {
+  "message": "Změny se ukládají automaticky"
+ },
+ "optStyle": {
+  "message": "Vzhled tlačítka"
+ },
+ "styleFull": {
+  "message": "Červený pruh s ikonou"
+ },
+ "styleIcon": {
+  "message": "Jen ikona"
+ },
+ "styleText": {
+  "message": "Jen text"
+ }
+}

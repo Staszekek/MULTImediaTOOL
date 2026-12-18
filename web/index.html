@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#880015">
+<title>MULTImediaTOOL</title>
+<link rel="icon" href="/static/logo.svg">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'auto'; } catch {}</script>
+<style>
+  :root {
+    --bg:#f3f4f8; --card:#ffffff; --fg:#16171d; --muted:#676b78; --line:#e4e6ee; --soft:#f6f7fb;
+    --acc:#880015; --acc-fg:#fff; --acc-soft:#f8e7ea;
+    --ok:#16803c; --ok-soft:#e5f5ea; --bad:#c42b2b; --bad-soft:#fdeaea; --run:#9a6700; --run-soft:#fff4d6;
+    --c-video:#d9480f; --c-audio:#0c8599; --c-text:#7f7f7f;
+    --radius:20px; --shadow:0 1px 2px rgba(20,20,40,.05), 0 4px 16px rgba(20,20,40,.05);
+    --grad:linear-gradient(135deg,#880015,#c2334d); --grad-text:var(--grad); --glow:rgba(136,0,21,.10); --btn-shadow:0 8px 22px rgba(136,0,21,.25);
+  }
+  /* motyw: "auto" jak system, albo wybrany w Ustawieniach (data-theme na <html>) */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      --bg:#0d0e12; --card:rgba(24,26,33,.78); --fg:#eceef3; --muted:#9a9eab; --line:rgba(255,255,255,.08); --soft:rgba(255,255,255,.04);
+      --acc:#ef6b80; --acc-fg:#16070a; --acc-soft:rgba(239,107,128,.13);
+      --grad:linear-gradient(135deg,#b0102c,#ef6b80); --grad-text:linear-gradient(90deg,#ef6b80,#ff9aa9); --glow:rgba(176,16,44,.42); --btn-shadow:0 10px 28px rgba(176,16,44,.45);
+      --ok:#4ade80; --ok-soft:#14301f; --bad:#f87171; --bad-soft:#3a1717; --run:#fbbf24; --run-soft:#33280c;
+      --c-video:#ff8a50; --c-audio:#3bc9db; --c-text:#b4b4b4;
+      --shadow:none;
+    }
+  }
+  :root[data-theme=dark] {
+      --bg:#0d0e12; --card:rgba(24,26,33,.78); --fg:#eceef3; --muted:#9a9eab; --line:rgba(255,255,255,.08); --soft:rgba(255,255,255,.04);
+      --acc:#ef6b80; --acc-fg:#16070a; --acc-soft:rgba(239,107,128,.13);
+      --grad:linear-gradient(135deg,#b0102c,#ef6b80); --grad-text:linear-gradient(90deg,#ef6b80,#ff9aa9); --glow:rgba(176,16,44,.42); --btn-shadow:0 10px 28px rgba(176,16,44,.45);
+      --ok:#4ade80; --ok-soft:#14301f; --bad:#f87171; --bad-soft:#3a1717; --run:#fbbf24; --run-soft:#33280c;
+      --c-video:#ff8a50; --c-audio:#3bc9db; --c-text:#b4b4b4;
+      --shadow:none;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:radial-gradient(900px 520px at 12% -12%,var(--glow),transparent 62%),radial-gradient(700px 420px at 105% 8%,color-mix(in srgb,var(--glow) 35%,transparent),transparent 60%),var(--bg); background-attachment:fixed; color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 96px; }
+  svg.i { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  button, input, select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+
+  header { text-align:center; margin:4px 0 20px; }
+  header h1 { margin:0; display:inline-flex; align-items:center; gap:12px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  header h1 img { width:52px; height:52px; }
+  header h1 em { font-style:normal; color:var(--acc); background:var(--grad-text); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+  .ext-top { display:flex; gap:14px; align-items:flex-start; }
+  .ext-top .badge { flex:none; width:44px; height:44px; border-radius:12px; background:var(--acc-soft); color:var(--acc); display:grid; place-items:center; font-size:22px; }
+  .ext-top h2 { margin:0 0 4px; }
+  .ext-top p { margin:0; color:var(--muted); font-size:14px; }
+  .ext-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  .steps { margin:14px 0 0; padding-left:22px; display:grid; gap:12px; font-size:15px; }
+  [hidden] { display:none !important; }  /* inaczej display:flex (np. .srow) pokazuje ukryte wiersze */
+  .steps li::marker { font-weight:700; color:var(--acc); }
+  .steps .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .steps code { font-size:13px; }
+  header p { margin:10px 0 0; color:var(--muted); font-size:14px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; box-shadow:var(--shadow); backdrop-filter:blur(10px); }
+  .card h2 { font-size:16px; margin:0 0 14px; display:flex; align-items:center; gap:8px; }
+  .label { font-size:13px; font-weight:600; color:var(--muted); margin:16px 0 8px; display:block; }
+
+  .url { display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:12px; padding:0 6px 0 12px; background:var(--soft); }
+  .url:focus-within { border-color:var(--acc); }
+  .url svg.i { color:var(--muted); }
+  .url textarea { flex:1; min-width:0; border:0; background:transparent; padding:13px 0; font:inherit; font-size:16px; outline:none; resize:none; line-height:1.4; max-height:160px; }
+  .ghost { border:0; background:transparent; color:var(--acc); font-weight:600; font-size:14px; padding:8px 10px; border-radius:8px; }
+  .ghost:hover { background:var(--acc-soft); }
+
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg label { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 6px; border:1.5px solid var(--line); border-radius:12px; cursor:pointer; text-align:center; font-weight:600; font-size:14px; background:var(--card); }
+  .seg label small { font-weight:400; color:var(--muted); font-size:12px; }
+  .seg input:checked + label { border-color:var(--acc); background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,transparent),var(--acc-soft)); color:var(--fg); }
+  .seg input:checked + label small { color:inherit; }
+  .seg input:focus-visible + label { outline:3px solid var(--acc); outline-offset:2px; }
+
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  select { width:100%; padding:10px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
+  .hint { font-size:13px; color:var(--muted); margin:8px 0 0; }
+
+  .switch { display:flex; align-items:center; gap:12px; margin:18px 0; cursor:pointer; font-size:15px; }
+  .switch input { appearance:none; width:44px; height:26px; border-radius:13px; background:var(--line); position:relative; flex:none; cursor:pointer; transition:background .15s; margin:0; }
+  .switch input::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .switch input:checked { background:var(--acc); }
+  .switch input:checked::after { transform:translateX(18px); }
+
+  .primary { width:100%; display:flex; justify-content:center; align-items:center; gap:8px; padding:14px; border:0; border-radius:14px; background:var(--grad); color:#fff; font-weight:700; font-size:16px; box-shadow:var(--btn-shadow); }
+  .primary:hover { filter:brightness(1.07); }
+  .primary:disabled { opacity:.6; cursor:default; }
+
+  .or { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:13px; margin:18px 0; }
+  .or::before, .or::after { content:""; flex:1; height:1px; background:var(--line); }
+  .drop { display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px; border:2px dashed var(--line); border-radius:12px; color:var(--muted); text-align:center; cursor:pointer; font-size:14px; }
+  .drop strong { color:var(--fg); }
+  .drop.over, .drop:hover { border-color:var(--acc); background:var(--acc-soft); }
+  .drop input { position:absolute; opacity:0; width:1px; height:1px; }
+  .drop:focus-within { outline:3px solid var(--acc); outline-offset:2px; }
+
+  .bar { height:6px; border-radius:3px; background:var(--soft); overflow:hidden; margin-top:10px; }
+  .bar > i { display:block; height:100%; background:var(--acc); border-radius:3px; transition:width .4s; }
+  .bar.ind > i { width:35% !important; animation:ind 1.3s ease-in-out infinite; }
+  @keyframes ind { from { transform:translateX(-100%); } to { transform:translateX(300%); } }
+  @media (prefers-reduced-motion: reduce) { .bar.ind > i { animation:none; width:100% !important; opacity:.4; } }
+
+  .job { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:10px; }
+  .job-top { display:flex; align-items:center; gap:10px; }
+  .job-title { flex:1; min-width:0; font-weight:600; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pill { font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .pill.gotowe { background:var(--ok-soft); color:var(--ok); }
+  .pill.błąd { background:var(--bad-soft); color:var(--bad); }
+  .pill.w-trakcie { background:var(--run-soft); color:var(--run); }
+  .pill.w-kolejce, .pill.anulowane, .pill.przerwane { background:var(--soft); color:var(--muted); }
+  .prog { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .prog .bar { flex:1; margin:0; }
+  .prog b { font-size:15px; min-width:3.2em; text-align:right; font-variant-numeric:tabular-nums; }
+  .card h2 .ghost { margin-left:auto; }
+  .range { display:flex; align-items:center; gap:8px; margin-top:8px; }
+  .range input { width:6.5em; padding:9px 10px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
+  .switch.small { margin:12px 0 0; font-size:14px; }
+  .libbar { display:flex; gap:8px; margin:10px 0 4px; }
+  .libbar input { flex:1; min-width:0; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
+  .libbar select { width:auto; }
+  .player { display:block; width:100%; margin-top:10px; border-radius:10px; }
+  video.player { max-height:360px; background:#000; }
+  .srow { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .srow:last-child { border-bottom:0; }
+  .srow .fbody .fmeta { word-break:break-all; }
+  .job-stage { font-size:13px; color:var(--muted); margin-top:4px; }
+  .job details { margin-top:8px; font-size:13px; }
+  .job summary { color:var(--muted); cursor:pointer; }
+  .job pre { margin:6px 0 0; padding:10px; background:var(--soft); border-radius:8px; font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+  .results { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--card); font-size:14px; font-weight:600; text-decoration:none; color:var(--fg); }
+  .btn:hover { border-color:var(--acc); color:var(--acc); }
+  /* reakcja na wciśnięcie (lekko się zmniejsza) */
+  button, .btn { transition:transform .1s; }
+  button:active:not(:disabled), .btn:active { transform:scale(.96); }
+  @media (prefers-reduced-motion: reduce) { button, .btn { transition:none; } }
+  .btn svg.i { width:17px; height:17px; }
+  .credit svg.i { width:14px; height:14px; vertical-align:-2px; margin-right:3px; }
+  .btn.solid { background:var(--grad); border-color:transparent; color:#fff; }
+  .btn.solid:hover { filter:brightness(1.07); color:#fff; }
+  .btn.icon { padding:8px; }
+  .btn.danger:hover { border-color:var(--bad); color:var(--bad); }
+
+  .tabs { display:flex; gap:6px; background:var(--soft); padding:4px; border-radius:12px; margin-bottom:6px; }
+  .tabs button { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 4px; border:0; border-radius:9px; background:transparent; font-weight:600; font-size:14px; color:var(--muted); }
+  .tabs button[aria-selected=true] { background:var(--card); color:var(--fg); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .tabs .count { font-size:12px; background:var(--line); color:var(--muted); border-radius:10px; padding:0 7px; }
+
+  .file { display:flex; gap:12px; padding:14px 2px; border-bottom:1px solid var(--line); }
+  .file:last-child { border-bottom:0; }
+  .ficon { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; flex:none; }
+  .ficon.video { color:var(--c-video); background:color-mix(in srgb, var(--c-video) 14%, transparent); }
+  .ficon.audio { color:var(--c-audio); background:color-mix(in srgb, var(--c-audio) 14%, transparent); }
+  .ficon.text { color:var(--c-text); background:color-mix(in srgb, var(--c-text) 14%, transparent); }
+  .fbody { flex:1; min-width:0; }
+  .fname { font-weight:600; font-size:15px; word-break:break-word; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .fmeta { font-size:13px; color:var(--muted); }
+  .folder { border-bottom:1px solid var(--line); }
+  .folder:last-child { border-bottom:0; }
+  .folder > summary { display:flex; align-items:center; gap:12px; padding:14px 2px; cursor:pointer; list-style:none; }
+  .folder > summary::-webkit-details-marker, .topts > summary::-webkit-details-marker { display:none; }
+  .folder > summary::after, .topts > summary::after { content:"›"; font-size:20px; line-height:1; color:var(--muted); transition:transform .15s; }
+  .folder[open] > summary::after, .topts[open] > summary::after { transform:rotate(90deg); }
+  .folder > .file { margin-left:14px; padding-left:12px; border-left:2px solid var(--line); border-bottom:0; }
+  .ficon { position:relative; overflow:hidden; }
+  .ficon.audio { width:48px; height:48px; }
+  .ficon img.cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .phone { display:flex; gap:16px; align-items:center; flex-wrap:wrap; padding:4px 0 12px; }
+  .phone img { border-radius:12px; background:#fff; flex:none; }
+  .phone div { flex:1; min-width:200px; } .phone p { margin:0 0 8px; font-size:14px; }
+  .phone code { word-break:break-all; user-select:all; }
+  .ficon.dir { color:var(--muted); background:var(--soft); }
+  .topts > summary { display:flex; justify-content:space-between; cursor:pointer; list-style:none; }
+  .hint.sp { color:var(--c-audio); }
+  .seg input:disabled + label { opacity:.4; cursor:not-allowed; }
+  .factions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .empty { text-align:center; color:var(--muted); padding:28px 8px; font-size:14px; }
+
+  .dd { position:relative; }
+  .dd.inline { display:inline-block; }
+  .dbtn { width:100%; display:flex; align-items:center; gap:8px; padding:10px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); text-align:left; cursor:pointer; }
+  .dbtn:hover, .dd.open .dbtn { border-color:var(--acc); }
+  .dbtn > span { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dbtn::after { content:"⌄"; color:var(--muted); line-height:1; margin-top:-6px; }
+  .dmenu { position:absolute; right:0; top:calc(100% + 6px); min-width:100%; max-height:320px; overflow:auto; z-index:20; padding:5px; border:1px solid var(--line); border-radius:12px; background:var(--bg); box-shadow:0 12px 32px rgba(0,0,0,.28); }
+  .dmenu [role=option] { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; white-space:nowrap; font-size:14px; }
+  .dmenu [role=option]:hover, .dmenu [role=option]:focus { background:var(--acc-soft); outline:none; }
+  .dmenu [aria-selected=true] { color:var(--acc); font-weight:600; }
+  .dmenu [aria-selected=true]::after { content:"✓"; margin-left:auto; padding-left:12px; }
+  .dmenu svg.i, .dbtn svg.i { width:17px; height:17px; }
+  .pv { display:grid; gap:6px; margin-top:10px; }
+  .pvi { display:flex; align-items:center; gap:10px; padding:6px; border:1px solid var(--line); border-radius:10px; background:var(--soft); font-size:14px; }
+  .pvi img, .pvc { width:44px; height:44px; border-radius:8px; flex:none; object-fit:cover; display:grid; place-items:center; background:var(--line); color:var(--muted); }
+  .pvi div { min-width:0; } .pvi b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pvi span { font-size:13px; color:var(--muted); }
+  .pvi.miss b { color:var(--muted); }
+  .lstat { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; justify-content:space-between; font-size:13px; color:var(--muted); margin:6px 0 2px; }
+  .lclean { display:flex; gap:6px; align-items:center; }
+  .lclean .btn { padding:6px 10px; font-size:13px; }
+  .lclean .dbtn { padding:6px 10px; font-size:13px; }
+  #dz { position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:24px; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(6px); }
+  #dz .dzbox { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; width:min(720px,100%); }
+  #dz [data-do] { display:flex; flex-direction:column; align-items:center; gap:8px; padding:34px 14px; border:2.5px dashed var(--line); border-radius:18px; background:var(--card); font-weight:600; text-align:center; }
+  #dz [data-do] small { font-weight:400; color:var(--muted); font-size:13px; }
+  #dz [data-do] svg.i { width:30px; height:30px; color:var(--acc); }
+  #dz [data-do].over { border-color:var(--acc); background:var(--acc-soft); }
+  #dz [data-do] * { pointer-events:none; }
+  kbd { font:12px ui-monospace,monospace; padding:1px 5px; border:1px solid var(--line); border-radius:5px; background:var(--soft); }
+  #toast { position:fixed; left:50%; bottom:20px; transform:translate(-50%,calc(100% + 24px)); max-width:calc(100% - 32px); background:var(--fg); color:var(--bg); padding:12px 16px; border-radius:12px; font-size:14px; font-weight:500; transition:transform .25s; z-index:10; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+  #toast.show { transform:translate(-50%,0); }
+  #toast.err { background:var(--bad); color:#fff; }
+  .credit { text-align:center; color:var(--muted); font-size:13px; margin-top:8px; }
+  .credit a { color:var(--acc); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  @media (max-width:420px) {
+    .card { padding:14px; }
+    .opts { grid-template-columns:1fr; }
+    .btn .lbl-long { display:none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 21h14"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</svg>
+
+<main>
+  <header>
+    <h1><img src="/static/logo.svg" alt="" width="52" height="52"><span>MULTI<em>media</em>TOOL</span></h1>
+    <p>Pobieraj, zamieniaj na MP3 i spisuj nagrania na tekst</p>
+  </header>
+
+  <section class="card" id="upd-card" hidden aria-labelledby="upd-h">
+    <div class="ext-top">
+      <div class="badge" aria-hidden="true"><svg class="i"><use href="#i-down"/></svg></div>
+      <div><h2 id="upd-h">Jest nowa wersja <span id="upd-v"></span></h2>
+        <p id="upd-txt">Pobierz instalator i uruchom go – zainstaluje się na obecną wersję, pliki i ustawienia zostają.</p>
+        <p id="upd-txt-self" hidden>Program pobierze nową wersję i uruchomi się ponownie – pliki i ustawienia zostają.</p></div>
+    </div>
+    <div class="ext-actions">
+      <a class="btn solid" id="upd-dl" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest" target="_blank" rel="noopener">Pobierz nową wersję</a>
+      <button class="btn solid" type="button" id="upd-go" hidden>Zaktualizuj teraz</button>
+      <button class="ghost" type="button" id="upd-hide">Przypomnij przy następnej wersji</button>
+    </div>
+  </section>
+
+  <section class="card" id="ext-card" hidden aria-labelledby="ext-h">
+    <div class="ext-top">
+      <div class="badge" aria-hidden="true"><svg class="i"><use href="#i-video"/></svg></div>
+      <div><h2 id="ext-h">Przycisk „Pobierz MP4” na każdym filmie</h2>
+        <p>Dodaj rozszerzenie do Chrome, Edge, Brave lub Opery. Najedź myszką na film na dowolnej stronie i kliknij – film pobierze się tutaj, bez kopiowania linków.</p></div>
+    </div>
+    <div class="ext-actions">
+      <button class="btn solid" type="button" id="ext-show">Pokaż, jak dodać (1 minuta)</button>
+      <button class="ghost" type="button" id="ext-hide">Nie pokazuj więcej</button>
+    </div>
+    <ol class="steps" id="ext-steps" hidden>
+      <li>Otwórz folder z rozszerzeniem – zostaw to okno na później.
+        <div class="chips"><button class="btn" type="button" id="ext-open">Otwórz folder rozszerzenia</button></div></li>
+      <li>W przeglądarce wpisz w pasek adresu stronę rozszerzeń (kliknij, żeby skopiować):
+        <div class="chips"><button class="btn" type="button" data-copy="chrome://extensions">Chrome</button><button class="btn" type="button" data-copy="edge://extensions">Edge</button><button class="btn" type="button" data-copy="brave://extensions">Brave</button><button class="btn" type="button" data-copy="opera://extensions">Opera</button></div></li>
+      <li>Włącz <b>Tryb dewelopera</b> – przełącznik w prawym górnym rogu (w Edge: po lewej stronie).</li>
+      <li>Kliknij <b>Załaduj rozpakowane</b> i wskaż folder <b>extension</b>:
+        <div class="chips"><button class="btn" type="button" id="ext-path" title="Kliknij, żeby skopiować ścieżkę"><code></code></button></div>
+        <small class="hint" id="ext-linux" style="display:block" hidden>Linux: w oknie wyboru folderu naciśnij Ctrl+L, wklej ścieżkę (Ctrl+V) i naciśnij Enter – nie wpisuj na początku „/”.</small></li>
+      <li>Gotowe! Najedź na film i kliknij <b>Pobierz MP4</b>. MULTImediaTOOL musi być włączony – może działać w tle przy zegarku.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="new-h">
+    <h2 id="new-h">Nowe zadanie</h2>
+    <form id="dl">
+      <label class="url">
+        <svg class="i"><use href="#i-link"/></svg>
+        <span class="sr">Link albo tytuł piosenki (kilka - każdy w nowej linii)</span>
+        <textarea id="url" rows="1" placeholder="Wklej link albo wpisz tytuł piosenki – kilka w osobnych liniach" required autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" class="ghost" id="paste" hidden>Wklej</button>
+      </label>
+
+      <div class="pv" id="pv" hidden aria-live="polite"></div>
+      <p class="hint">Filmy, muzyka, podcasty i playlisty z setek stron</p>
+
+      <span class="label" id="fmt-l">Co chcesz dostać?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="fmt-l">
+        <input type="radio" name="fmt" id="f-video" value="video" checked><label for="f-video"><svg class="i"><use href="#i-video"/></svg>Wideo<small>MP4</small></label>
+        <input type="radio" name="fmt" id="f-audio" value="audio"><label for="f-audio"><svg class="i"><use href="#i-audio"/></svg>Audio<small>MP3</small></label>
+        <input type="radio" name="fmt" id="f-text" value="text"><label for="f-text"><svg class="i"><use href="#i-text"/></svg>Tekst<small>transkrypcja</small></label>
+      </div>
+
+      <p class="hint sp" id="sp-hint" hidden>Playlista: każda piosenka zostanie wyszukana w internecie i zapisana jako MP3 z okładką i tekstem w folderze o nazwie playlisty (folder ustawisz w Ustawieniach).</p>
+      <p class="hint sp" id="q-hint" hidden>Szukanie po tytule: każda piosenka zostanie wyszukana w internecie i zapisana w bibliotece audio z okładką i tekstem.</p>
+
+      <details class="topts" id="more">
+      <summary class="label">Więcej opcji</summary>
+      <select id="quality" aria-label="Jakość wideo">
+        <option value="1080">Wideo: 1080p</option>
+        <option value="720">Wideo: 720p – mniejszy plik</option>
+        <option value="best">Wideo: najlepsza (nawet 4K)</option>
+      </select>
+      <label class="switch small"><input type="checkbox" id="part"><span>Tylko fragment</span></label>
+      <div class="range" id="range" hidden>
+        <input id="start" placeholder="od 1:20" aria-label="Początek fragmentu" inputmode="numeric">
+        <span>–</span>
+        <input id="end" placeholder="do 3:45" aria-label="Koniec fragmentu" inputmode="numeric">
+      </div>
+      <label class="switch small" id="ff-row" hidden><input type="checkbox" id="firefox"><span>Użyj logowania z Firefoksa (treści prywatne i 18+)</span></label>
+      <p class="hint">Muzyka zawsze w najlepszej jakości. Składanki podzielone na rozdziały zapisują się jako osobne utwory.</p>
+      </details>
+
+      <details class="topts" id="topts">
+      <summary class="label">Ustawienia transkrypcji</summary>
+      <div class="opts">
+        <select id="model" aria-label="Model transkrypcji">
+          <option value="large-v3-turbo">Turbo – najlepsza jakość</option>
+          <option value="medium">Medium – dokładny, wolny</option>
+          <option value="small">Small – szybki</option>
+          <option value="base">Base – bardzo szybki</option>
+          <option value="tiny">Tiny – na próbę</option>
+        </select>
+        <select id="lang" aria-label="Język nagrania">
+          <option value="">Język: wykryj sam</option>
+        </select>
+      </div>
+      <p class="hint">Dotyczy opcji „Tekst” i przycisku „Na tekst” w bibliotece.</p>
+      </details>
+
+      <label class="switch">
+        <input type="checkbox" id="autodl">
+        <span>Po zakończeniu pobierz plik na to urządzenie</span>
+      </label>
+
+      <button class="primary" id="go"><svg class="i"><use href="#i-go"/></svg>Start</button>
+    </form>
+
+    <div class="or">albo wyślij własny plik</div>
+    <label class="drop" id="drop">
+      <svg class="i"><use href="#i-up"/></svg>
+      <span><strong>Wybierz plik</strong> albo upuść go tutaj</span>
+      <span>wideo lub audio – trafi do biblioteki</span>
+      <input type="file" id="up" multiple accept="video/*,audio/*">
+    </label>
+    <div class="bar" id="upbar" hidden><i style="width:0"></i></div>
+  </section>
+
+  <section class="card" id="jobs-card" aria-labelledby="jobs-h" hidden>
+    <h2 id="jobs-h"><svg class="i"><use href="#i-list"/></svg>Zadania <button class="ghost" id="clear" type="button">Wyczyść</button></h2>
+    <div id="jobs" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="lib-h">
+    <h2 id="lib-h"><svg class="i"><use href="#i-folder"/></svg>Biblioteka</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="video">Wideo <span class="count" id="c-video">0</span></button>
+      <button role="tab" data-tab="audio">Audio <span class="count" id="c-audio">0</span></button>
+      <button role="tab" data-tab="text">Tekst <span class="count" id="c-text">0</span></button>
+    </div>
+    <div class="libbar">
+      <input type="search" id="lq" placeholder="Szukaj w bibliotece" aria-label="Szukaj w bibliotece">
+      <select id="lsort" aria-label="Sortowanie">
+        <option value="new">Najnowsze</option>
+        <option value="name">Nazwa</option>
+        <option value="size">Rozmiar</option>
+      </select>
+    </div>
+    <div class="lstat"><span id="lstat"></span>
+      <span class="lclean"><select id="lold" aria-label="Usuń pliki starsze niż" style="width:auto">
+        <option value="30">Starsze niż 30 dni</option><option value="90" selected>Starsze niż 90 dni</option>
+        <option value="180">Starsze niż pół roku</option><option value="365">Starsze niż rok</option></select>
+        <button class="btn" type="button" id="lclean">Usuń</button></span></div>
+    <div id="files" role="tabpanel"></div>
+  </section>
+
+  <section class="card" id="settings-card" hidden>
+    <details class="topts">
+    <summary><h2 style="margin:0">Ustawienia</h2></summary>
+    <div id="settings">
+      <div class="srow"><div class="fbody"><div class="fname">Wygląd</div></div>
+        <select id="theme" style="width:auto"><option value="auto" data-icon="screen">Jak w systemie</option><option value="light" data-icon="sun">Jasny</option><option value="dark" data-icon="moon">Ciemny</option></select></div>
+      <div class="srow"><div class="fbody"><div class="fname">Język</div></div>
+        <select id="uilang" style="width:auto"><option value="auto">Automatycznie</option></select></div>
+      <div id="s-folders">
+      <div class="srow"><div class="fbody"><div class="fname">Filmy</div><div class="fmeta" id="s-video"></div></div>
+        <button class="btn" type="button" data-pick="video">Zmień</button><button class="btn" type="button" data-reset="video">Domyślny</button></div>
+      <div class="srow"><div class="fbody"><div class="fname">Muzyka i audio</div><div class="fmeta" id="s-audio"></div></div>
+        <button class="btn" type="button" data-pick="audio">Zmień</button><button class="btn" type="button" data-reset="audio">Domyślny</button></div>
+      <div class="srow"><div class="fbody"><div class="fname">Playlisty z serwisów muzycznych</div><div class="fmeta" id="s-playlists"></div></div>
+        <button class="btn" type="button" data-pick="playlists">Zmień</button><button class="btn" type="button" data-reset="playlists">Domyślny</button></div>
+      </div>
+      <div class="srow" id="afmt-row" hidden><div class="fbody"><div class="fname">Format muzyki</div></div>
+        <select id="afmt" style="width:auto"><option value="mp3">MP3 – gra wszędzie</option><option value="m4a">M4A (AAC) – lepszy na Apple</option></select></div>
+      <div id="s-music" hidden>
+      <div class="srow"><div class="fbody"><div class="fname">Równa głośność muzyki</div><div class="fmeta">Wszystkie piosenki równo głośne, jak w serwisach z muzyką</div></div>
+        <label class="switch small"><input type="checkbox" id="s-loud"><span class="sr">Równa głośność muzyki</span></label></div>
+      <div class="srow"><div class="fbody"><div class="fname">Nazwy piosenek</div><div class="fmeta">Szukanych po tytule i z playlist</div></div>
+        <select id="s-names" style="width:auto"><option value="artist_title">Wykonawca – Tytuł</option><option value="title_artist">Tytuł – Wykonawca</option><option value="title">Sam tytuł</option></select></div>
+      <div class="srow"><div class="fbody"><div class="fname">Numery utworów w playlistach</div><div class="fmeta">001, 002… w kolejności z playlisty albo albumu</div></div>
+        <label class="switch small"><input type="checkbox" id="s-num"><span class="sr">Numery utworów w playlistach</span></label></div>
+      </div>
+      <div class="srow"><div class="fbody"><div class="fname">Skróty klawiszowe</div>
+        <div class="fmeta"><kbd>Ctrl</kbd>+<kbd>V</kbd> wklej link i start · <kbd>Ctrl</kbd>+<kbd>F</kbd> szukaj w bibliotece · <kbd>Esc</kbd> anuluj ostatnie zadanie</div></div></div>
+      <div id="phone-row" hidden>
+        <div class="srow"><div class="fbody"><div class="fname">Dostęp z telefonu</div><div class="fmeta">Telefon w tej samej sieci Wi-Fi skanuje kod i ma cały program</div></div>
+          <label class="switch small"><input type="checkbox" id="phone-on"><span class="sr">Dostęp z telefonu</span></label></div>
+        <div class="phone" id="phone-box" hidden>
+          <img id="phone-qr" alt="Kod QR do programu na telefonie" width="200" height="200">
+          <div><p>Zeskanuj aparatem telefonu. Działa w tej samej sieci Wi-Fi co komputer.</p>
+            <p class="fmeta">Albo wpisz w przeglądarce telefonu: <code id="phone-url"></code></p>
+            <p class="fmeta">Za pierwszym razem Windows może zapytać o zaporę – zezwól w sieci prywatnej. Wyłącz, gdy skończysz; każde włączenie daje nowy kod.</p></div>
+        </div>
+      </div>
+      <div class="srow" id="ext-row" hidden><div class="fbody"><div class="fname">Rozszerzenie do przeglądarki</div><div class="fmeta">Przycisk „Pobierz MP4” na filmach</div></div>
+        <button class="btn" type="button" id="ext-again">Jak dodać</button></div>
+      <div class="srow"><div class="fbody"><div class="fname">Wesprzyj projekt</div><div class="fmeta">Program jest darmowy i open source</div></div>
+        <a class="btn" href="https://buymeacoffee.com/sts_it" target="_blank" rel="noopener"><svg class="i"><use href="#i-coffee"/></svg>Postaw kawę</a></div>
+    </div>
+    </details>
+  </section>
+
+  <footer class="credit">MULTImediaTOOL __VERSION__ · <a href="https://buymeacoffee.com/sts_it" target="_blank" rel="noopener"><svg class="i"><use href="#i-coffee"/></svg>Postaw kawę</a></footer>
+</main>
+
+<div id="toast" role="status"></div>
+<div id="dz" hidden><div class="dzbox">
+  <div data-do="lib"><svg class="i"><use href="#i-folder"/></svg>Do biblioteki<small>plik bez zmian</small></div>
+  <div data-do="mp3"><svg class="i"><use href="#i-audio"/></svg>Na MP3<small>dźwięk z filmu</small></div>
+  <div data-do="text"><svg class="i"><use href="#i-text"/></svg>Na tekst<small>transkrypcja</small></div>
+</div></div>
+
+<script src="/static/i18n.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (n, cls = 'i') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const size = b => b >= 1e9 ? (b/1e9).toFixed(1)+' GB' : b >= 1e6 ? (b/1e6).toFixed(1)+' MB' : Math.max(1, Math.round(b/1e3))+' kB';
+const when = t => new Date(t*1000).toLocaleString({pl: 'pl-PL', en: 'en-GB'}[LANG] || LANG, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const fileUrl = (kind, name) => `/files/${kind}/${name.split('/').map(encodeURIComponent).join('/')}`;
+const baseName = n => n.split('/').pop();
+const dirOf = n => n.includes('/') ? n.slice(0, n.lastIndexOf('/')) : '';
+const zipUrl = (kind, dir) => `/zip/${kind}/${dir.split('/').map(encodeURIComponent).join('/')}`;
+const files_pl = n => n + (n === 1 ? ' plik' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? ' pliki' : ' plików');
+const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+// --- język: polski albo angielski (wg systemu, albo wybrany w Ustawieniach) ---
+// Tłumaczymy przy wyświetlaniu: logika i serwer zostają po polsku (statusy typu "gotowe" to klucze w kodzie).
+// angielski domyślny, polski drugi, dalej języki, które dobrze transkrybuje Whisper (słowniki w static/i18n.js)
+const LANGS = ['en', 'pl', 'de', 'es', 'fr', 'it', 'pt', 'uk', 'cs', 'nl', 'tr', 'ja'];
+const LANG = store.get('uilang', 'auto') !== 'auto' && LANGS.includes(store.get('uilang')) ? store.get('uilang')
+  : (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2).toLowerCase()).find(l => LANGS.includes(l)) || 'en';
+const L = LANG === 'pl' ? null : I18N[LANG];  // program jest napisany po polsku
+// wzorce zdań z liczbą/nazwą w środku; tłumaczenia (i18n.js) mają szablon pod tym samym kluczem: $1 = przetłumaczona
+// część, {n:1} = "N plików" w odmianie danego języka
+const RE = {
+  ellipsis: /^(.+)…$/, files: /^(\d+) (?:plik|pliki|plików)$/, filesRest: /^(\d+) (?:plik|pliki|plików) · (.+)$/,
+  zipAll: /^Pobierz wszystko \((\d+) (?:plik|pliki|plików), ZIP\)$/, added: /^Dodano (\d+) zadań do kolejki$/,
+  uploaded: /^Wysłano: (.+)$/, del: /^Usuń (.+)$/, delAsk: /^Usunąć z serwera „(.+)”\?$/,
+  copied: /^Skopiowano (?:ścieżkę|adres) – wklej \(Ctrl\+V\)$/,
+  tracks: /^Utwory: (\d+)\/(\d+)$/,
+  failed: /^(.+): nie powiodło się$/, stuck: /^(.+): przerwano po (\d+) min bez końca$/,
+  plRead: /^Nie udało się odczytać playlisty \(czy jest publiczna\?\): (.*)$/, plJob: /^Playlista → MP3: (.+)$/,
+  podcast: /^Nie udało się odczytać podcastu: (.*)$/, start: /^Nie udało się uruchomić: (.*)$/,
+  missing: /^Brak programu (.+) - zainstaluj go albo wrzuć do folderu projektu\.$/,
+  search: /^Szukaj → muzyka: (.+)$/, textOf: /^Tekst: (.+)$/, fromLink: /^(Wideo|MP3|Tekst) z linku: (.+)$/,
+  noOld: /^Nie ma plików starszych niż (\d+) dni$/,
+  cleanAsk: /^Usunąć na stałe (\d+) (?:plik|pliki|plików) \((.+)\) starszych niż (\d+) dni\?$/,
+  cleaned: /^Usunięto (\d+) (?:plik|pliki|plików)$/, cancelAsk: /^Anulować zadanie „(.+)”\?$/,
+};
+const plural = n => { const f = L.files; return (f[new Intl.PluralRules(LANG).select(+n)] || f.other).replace('#', n); };
+function T(s) {  // polski tekst -> język programu; nieznany zostaje jak był
+  if (!L) return s;
+  const k = s.replace(/\s+/g, ' ').trim();
+  if (L.s[k]) return L.s[k];
+  for (const [id, re] of Object.entries(RE)) {
+    const m = k.match(re);
+    if (m && L.re[id]) return L.re[id].replace(/\{n:(\d)\}|\$(\d)/g, (_, n, g) => n ? plural(m[n]) : T(m[g]));
+  }
+  return s;
+}
+function translate(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n = root; n; n = w.nextNode()) {
+    if (n.nodeType === 3) {
+      if (n.parentElement?.closest('pre, code, script, style, [translate=no]') || !n.data.trim()) continue;
+      const t = T(n.data);
+      if (t !== n.data) n.data = n.data.match(/^\s*/)[0] + t + n.data.match(/\s*$/)[0];
+    } else for (const a of ['placeholder', 'title', 'aria-label', 'alt']) {
+      const v = n.getAttribute(a);
+      if (v && T(v) !== v) n.setAttribute(a, T(v));
+    }
+  }
+}
+const langName = (code, inLang) => { const n = new Intl.DisplayNames([inLang], {type: 'language'}).of(code); return n[0].toLocaleUpperCase(inLang) + n.slice(1); };
+for (const c of LANGS) $('#uilang').add(new Option(langName(c, c), c));  // każdy język swoją nazwą
+for (const c of LANGS) $('#lang').add(new Option(T('Język:') + ' ' + langName(c, LANG).toLocaleLowerCase(LANG), c));
+if (L) {
+  document.documentElement.lang = LANG;
+  translate(document.body);
+  new MutationObserver(ms => { for (const m of ms) m.type === 'characterData' ? translate(m.target) : m.addedNodes.forEach(translate); })
+    .observe(document.body, {childList: true, subtree: true, characterData: true});
+}
+
+let toastTimer;
+function toast(text, err) {
+  const t = $('#toast');
+  t.textContent = text; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 3500);
+}
+
+async function api(path, body) {
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if (!r.ok) { const m = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); toast(m.slice(0, 160) || 'Błąd', true); throw r; }
+  return r.json();
+}
+
+// --- ustawienia zapamiętane na tym urządzeniu ---
+for (const id of ['model', 'lang', 'quality']) { const el = $('#' + id); el.value = store.get(id, el.value); el.onchange = () => store.set(id, el.value); }
+const LOCAL = '__LOCAL__' === '1';  // program na komputerze (a nie strona z serwera)
+$('#ff-row').hidden = !LOCAL;
+$('#firefox').checked = store.get('firefox', '0') === '1';
+$('#firefox').onchange = e => store.set('firefox', e.target.checked ? '1' : '0');
+$('#part').onchange = e => { $('#range').hidden = !e.target.checked; };
+$('#autodl').checked = store.get('autodl', '1') === '1';
+$('#autodl').onchange = e => store.set('autodl', e.target.checked ? '1' : '0');
+const textOpts = () => ({model: $('#model').value, language: $('#lang').value});
+
+// zadania, których wyniki ta przeglądarka ma sama pobrać
+let autoJobs = new Set(JSON.parse(sessionStorage.getItem('autoJobs') || '[]'));
+const saveAuto = () => sessionStorage.setItem('autoJobs', JSON.stringify([...autoJobs]));
+
+async function startJob(path, body) {
+  const job = await api(path, body);
+  if ($('#autodl').checked) { autoJobs.add(job.id); saveAuto(); }
+  toast('Dodano do kolejki');
+  refreshJobs();
+}
+
+// --- nowe zadanie z linku ---
+if (navigator.clipboard?.readText) {
+  $('#paste').hidden = false;
+  $('#paste').onclick = async () => { try { $('#url').value = (await navigator.clipboard.readText()).trim(); syncForm(); } catch {} };
+}
+// playlisty z serwisów muzycznych dają zawsze MP3, strony z samym dźwiękiem nie mają wideo (to samo sprawdza serwer)
+const TRACKLIST = /^https:\/\/(open\.spotify\.com\/(intl-[\w-]+\/)?(playlist|album)\/|(www\.)?deezer\.com\/([a-z]{2}\/)?(playlist|album)\/|music\.apple\.com\/[a-z]{2}\/(playlist|album)\/|link\.deezer\.com\/|deezer\.page\.link\/|spotify\.link\/)/;
+const AUDIO_ONLY = /^https:\/\/([\w-]+\.)*(soundcloud\.com|bandcamp\.com|mixcloud\.com|music\.youtube\.com|podcasts\.apple\.com)\//;
+// linia z http to link (kilka linków w linii też), inna linia to tytuł piosenki do wyszukania
+const lines = () => $('#url').value.split('\n').map(l => l.trim()).filter(Boolean);
+const links = () => lines().filter(l => /^https?:\/\//i.test(l)).flatMap(l => l.split(/\s+/));
+const queries = () => lines().filter(l => !/^https?:\/\//i.test(l));
+function syncForm() {
+  const ls = links(), qs = queries(), all = re => ls.length > 0 && ls.every(l => re.test(l));
+  const tl = qs.length > 0 && !ls.length || all(TRACKLIST), audio = tl || all(AUDIO_ONLY);
+  $('#sp-hint').hidden = !all(TRACKLIST);
+  $('#q-hint').hidden = !qs.length;
+  $('#f-video').disabled = audio;
+  $('#f-text').disabled = tl;
+  if (audio && !$('#f-text').checked || tl) $('#f-audio').checked = true;
+  if ($('#f-text').checked) $('#topts').open = true;
+  const u = $('#url'); u.style.height = 'auto'; u.style.height = u.scrollHeight + 'px';
+  clearTimeout(pvTimer);
+  if (!qs.length) { $('#pv').hidden = true; $('#pv').innerHTML = ''; }
+  else pvTimer = setTimeout(preview, 600);
+}
+$('#url').oninput = syncForm;
+// podgląd szukania po tytule: co znajdziemy (okładka, wykonawca, długość) zanim cokolwiek się pobierze
+const pvCache = new Map(), mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+let pvTimer;
+async function preview() {
+  const need = queries().slice(0, 30).filter(q => !pvCache.has(q));
+  if (need.length) {
+    try {
+      const r = await fetch('/api/preview', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({queries: need})});
+      if (r.ok) (await r.json()).forEach(x => pvCache.set(x.query, x));
+    } catch {}
+  }
+  const qs = queries().slice(0, 30).filter(q => pvCache.has(q)), box = $('#pv');  // tekst mógł się zmienić w międzyczasie
+  box.hidden = !qs.length;
+  box.innerHTML = qs.map(q => pvCache.get(q)).map(x => x.found
+    ? `<div class="pvi">${x.cover ? `<img src="${esc(x.cover)}" alt="">` : `<div class="pvc">${icon('audio')}</div>`}<div>
+        <b translate="no">${esc(x.artist)} – ${esc(x.title)}</b><span>${mmss(x.seconds)}${x.album ? ` · <span translate="no">${esc(x.album)}</span>` : ''}</span></div></div>`
+    : `<div class="pvi miss"><div class="pvc">${icon('x')}</div><div><b translate="no">${esc(x.query)}</b>
+        <span>Nie znam tej piosenki – poszukam w internecie po tym tekście</span></div></div>`).join('');
+}
+// Enter = Start, Shift+Enter = nowa linia (wklejona lista linków i tak przychodzi z liniami)
+$('#url').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#dl').requestSubmit(); } };
+document.querySelectorAll('[name=fmt]').forEach(r => r.onchange = syncForm);
+
+$('#dl').onsubmit = async e => {
+  e.preventDefault();
+  const ls = links(), qs = queries();
+  if (!ls.length && !qs.length) return;
+  const part = $('#part').checked;
+  const opts = {format: document.querySelector('[name=fmt]:checked').value, quality: $('#quality').value,
+                start: part ? $('#start').value : '', end: part ? $('#end').value : '', cookies: $('#firefox').checked, ...textOpts()};
+  $('#go').disabled = true;
+  try {
+    for (const url of ls) await startJob('/api/download', {url, ...opts});  // każdy link to osobne zadanie
+    if (qs.length) await startJob('/api/search', {queries: qs});  // tytuły - jedno zadanie
+    if (ls.length + (qs.length ? 1 : 0) > 1) toast(`Dodano ${ls.length + (qs.length ? 1 : 0)} zadań do kolejki`);
+    $('#url').value = ''; syncForm();
+  } finally { $('#go').disabled = false; }
+};
+
+// --- wysyłanie plików (XHR, żeby był pasek postępu przy dużych filmach z telefonu) ---
+function upload(files, action = 'lib') {
+  if (!files.length) return;
+  const fd = new FormData();
+  for (const f of files) fd.append('file', f);
+  const bar = $('#upbar'), fill = bar.firstElementChild;
+  bar.hidden = false; fill.style.width = '0';
+  const x = new XMLHttpRequest();
+  x.open('POST', '/api/upload');
+  x.upload.onprogress = e => { if (e.lengthComputable) fill.style.width = (100 * e.loaded / e.total) + '%'; };
+  x.onload = () => {
+    bar.hidden = true; $('#up').value = '';
+    if (x.status !== 200) return toast(x.responseText.replace(/<[^>]+>/g, ' ').trim().slice(0, 160), true);
+    const saved = JSON.parse(x.responseText);
+    toast('Wysłano: ' + saved.map(s => s.name).join(', '));
+    setTab(saved[0].kind);
+    for (const f of saved) {  // upuszczone na "Na MP3" / "Na tekst"
+      if (action === 'mp3' && f.kind === 'video') startJob('/api/convert', {name: f.name});
+      if (action === 'text') startJob('/api/transcribe', {name: f.name, kind: f.kind, ...textOpts()});
+    }
+  };
+  x.onerror = () => { bar.hidden = true; toast('Wysyłanie przerwane', true); };
+  x.send(fd);
+}
+$('#up').onchange = e => upload(e.target.files);
+// plik przeciągnięty nad okno: trzy pola - do biblioteki, na MP3, na tekst
+const dz = $('#dz'), hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+let dragN = 0;
+addEventListener('dragenter', e => { if (hasFiles(e)) { dragN++; dz.hidden = false; } });
+addEventListener('dragleave', e => { if (hasFiles(e) && --dragN <= 0) { dragN = 0; dz.hidden = true; } });
+addEventListener('dragover', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  dz.querySelectorAll('[data-do]').forEach(z => z.classList.toggle('over', z === e.target));
+});
+addEventListener('drop', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); dragN = 0; dz.hidden = true;
+  const z = e.target.closest?.('[data-do]');
+  if (z) upload(e.dataTransfer.files, z.dataset.do);
+});
+
+// --- biblioteka ---
+let tab = store.get('tab', 'video'), lastFiles = null;
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function setTab(t) {
+  tab = t; store.set('tab', t);
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  refreshFiles();
+}
+
+function fileRow(f) {
+  const n = esc(f.name), u = esc(fileUrl(tab, f.name));
+  const acts = [`<a class="btn solid" href="${u}?dl=1">${icon('down')}Pobierz</a>`];
+  if (tab !== 'text') acts.push(`<button class="btn" data-act="play" data-name="${n}">${icon('play')}Odtwórz</button>`);
+  acts.push(
+                `<a class="btn" href="${u}" target="_blank" rel="noopener">${icon('open')}Otwórz</a>`);
+  if (tab === 'video') acts.push(`<button class="btn" data-act="convert" data-name="${n}">${icon('audio')}Na MP3</button>`);
+  if (tab !== 'text') acts.push(`<button class="btn" data-act="transcribe" data-name="${n}">${icon('text')}Na tekst</button>`);
+  acts.push(`<button class="btn icon danger" data-act="delete" data-name="${n}" aria-label="Usuń ${n}" title="Usuń">${icon('trash')}</button>`);
+  // okładka płyty (tylko muzyka z albumem); brak okładki = 404 i zostaje ikonka
+  const cover = tab === 'audio' ? `<img class="cover" src="/api/cover/audio/${esc(f.name.split('/').map(encodeURIComponent).join('/'))}?v=${f.mtime}" alt="" loading="lazy">` : '';
+  return `<div class="file"><div class="ficon ${tab}">${icon(tab)}${cover}</div><div class="fbody">
+    <div class="fname">${esc(baseName(f.name))}</div><div class="fmeta">${size(f.size)} · ${when(f.mtime)}</div>
+    <div class="factions">${acts.join('')}</div></div></div>`;
+}
+
+const openFolders = new Set();
+$('#files').addEventListener('error', e => { if (e.target.matches('img.cover')) e.target.remove(); }, true);  // bez okładki - ikonka
+$('#files').addEventListener('toggle', e => { const d = e.target.dataset.folder; e.target.open ? openFolders.add(d) : openFolders.delete(d); }, true);
+
+const byName = (a, b) => a.name.localeCompare(b.name, 'pl', {numeric: true});
+const SORTS = {new: (a, b) => b.mtime - a.mtime, name: byName, size: (a, b) => b.size - a.size};
+$('#lsort').value = store.get('lsort', 'new');
+$('#lsort').onchange = () => { store.set('lsort', $('#lsort').value); renderFiles(); };
+$('#lq').oninput = () => renderFiles();
+
+const sum = fs => fs.reduce((s, f) => s + f.size, 0);
+function renderFiles() {
+  const q = $('#lq').value.trim().toLowerCase(), sort = $('#lsort').value;
+  const every = [...lastFiles.video, ...lastFiles.audio, ...lastFiles.text], here = lastFiles[tab];
+  $('#lstat').innerHTML = `<span>${files_pl(here.length)}</span> · ${size(sum(here))}` +
+    (every.length > here.length ? ` · <span>Razem:</span> <span>${files_pl(every.length)}</span> · ${size(sum(every))}` : '');
+  $('#lstat').nextElementSibling.hidden = !here.length;
+  const list = lastFiles[tab].filter(f => !q || f.name.toLowerCase().includes(q)).sort(SORTS[sort]);
+  for (const k of ['video', 'audio', 'text']) $('#c-' + k).textContent = lastFiles[k].length;
+  const groups = new Map();  // folder -> pliki, w kolejności sortowania
+  for (const f of list) { const d = dirOf(f.name); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(f); }
+  $('#files').innerHTML = list.length ? [...groups].map(([d, fs]) => !d ? fs.map(fileRow).join('') :
+    `<details class="folder" data-folder="${esc(d)}"${openFolders.has(d) || q ? ' open' : ''}><summary>
+      <div class="ficon dir">${icon('folder')}</div><div class="fbody"><div class="fname">${esc(d)}</div>
+      <div class="fmeta">${files_pl(fs.length)} · ${size(fs.reduce((s, f) => s + f.size, 0))}</div></div>
+      <a class="btn solid" href="${esc(zipUrl(tab, d))}" title="Pobierz cały folder jako ZIP">${icon('down')}ZIP</a></summary>
+      ${fs.sort(sort === 'new' ? byName : SORTS[sort]).map(fileRow).join('')}</details>`).join('')
+    : `<div class="empty">${q ? 'Nic nie pasuje do wyszukiwania.' : 'Nic tu jeszcze nie ma.'}</div>`;
+}
+
+async function refreshFiles() {
+  lastFiles = await (await fetch('/api/files')).json();
+  if ([...document.querySelectorAll('#files .player')].some(p => !p.paused)) return;  // nie przerywamy odtwarzania
+  renderFiles();
+}
+
+$('#files').onclick = async e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const name = b.dataset.name;
+  if (b.dataset.act === 'play') {  // odtwarzacz pod plikiem; drugi klik chowa
+    const row = b.closest('.fbody'), old = row.querySelector('.player');
+    if (old) return old.remove();
+    document.querySelectorAll('#files .player').forEach(p => p.remove());
+    row.insertAdjacentHTML('beforeend', `<${tab} class="player" controls autoplay src="${esc(fileUrl(tab, name))}"></${tab}>`);
+  }
+  if (b.dataset.act === 'convert') startJob('/api/convert', {name});
+  if (b.dataset.act === 'transcribe') startJob('/api/transcribe', {name, kind: tab, ...textOpts()});
+  if (b.dataset.act === 'delete' && confirm(T(`Usunąć z serwera „${name}”?`))) {
+    await api('/api/delete', {kind: tab, name}); toast('Usunięto'); refreshFiles();
+  }
+};
+
+$('#lclean').onclick = async () => {
+  const days = +$('#lold').value, old = lastFiles[tab].filter(f => f.mtime < Date.now() / 1000 - days * 86400);
+  if (!old.length) return toast(T(`Nie ma plików starszych niż ${days} dni`));
+  if (!confirm(T(`Usunąć na stałe ${files_pl(old.length)} (${size(sum(old))}) starszych niż ${days} dni?`))) return;
+  for (const f of old) await api('/api/delete', {kind: tab, name: f.name}).catch(() => {});
+  toast(T(`Usunięto ${files_pl(old.length)}`)); refreshFiles();
+};
+
+// --- zadania ---
+$('#jobs').onclick = async e => {
+  const open = e.target.closest('[data-open]'), stop = e.target.closest('[data-cancel]');
+  if (open) api(`/api/open/${open.dataset.open}`, {});
+  if (stop) { await api(`/api/cancel/${stop.dataset.cancel}`, {}); toast('Anulowano'); refreshJobs(); }
+};
+$('#clear').onclick = async () => { await api('/api/jobs/clear', {}); refreshJobs(); };
+const openLogs = new Set();
+$('#jobs').addEventListener('toggle', e => { const id = e.target.dataset.id; e.target.open ? openLogs.add(id) : openLogs.delete(id); }, true);
+
+
+// wiele plików z jednego folderu (playlista) -> jeden ZIP zamiast setek pobrań
+function jobZip(j) {
+  const f0 = j.files[0], d = f0 && dirOf(f0.name);
+  return j.files.length > 1 && d && j.files.every(f => f.kind === f0.kind && dirOf(f.name) === d) ? zipUrl(f0.kind, d) : null;
+}
+
+function saveUrl(url) {
+  const a = document.createElement('a');
+  a.href = url; a.download = '';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+let busy = false, lastJobs = [];
+async function refreshJobs() {
+  const jobs = lastJobs = await (await fetch('/api/jobs')).json();
+  const wasBusy = busy;
+  busy = jobs.some(j => j.status === 'w trakcie' || j.status === 'w kolejce');
+  $('#jobs-card').hidden = !jobs.length;
+  $('#jobs').innerHTML = jobs.map(j => {
+    const p = j.status === 'w trakcie' ? j.progress : null;  // -1 = trwa, ale bez znanego %
+    const bar = p === null ? '' : `<div class="prog"><div class="bar${p < 0 ? ' ind' : ''}"><i style="width:${Math.max(p, 2)}%"></i></div>${p >= 0 ? `<b>${Math.floor(p)}%</b>` : ''}</div>`;
+    const stage = j.status === 'w trakcie' ? esc(j.stage) + (p < 0 ? '…' : '')
+                : j.status === 'błąd' ? esc(j.log[j.log.length - 1] || '') : '';
+    const stop = j.status === 'w trakcie' || j.status === 'w kolejce' ? `<button class="btn icon danger" data-cancel="${j.id}" aria-label="Anuluj zadanie" title="Anuluj">${icon('x')}</button>` : '';
+    const zip = jobZip(j);
+    const files = j.folder ? `<button class="btn solid" data-open="${j.id}">${icon('folder')}Otwórz folder</button>` : zip ? `<a class="btn solid" href="${esc(zip)}">${icon('down')}Pobierz wszystko (${files_pl(j.files.length)}, ZIP)</a>` : j.files.map(f => `<a class="btn solid" href="${esc(fileUrl(f.kind, f.name))}?dl=1">${icon('down')}<span class="lbl-long">Pobierz </span>${esc(baseName(f.name))}</a>`).join('');
+    return `<div class="job"><div class="job-top"><span class="job-title" title="${esc(j.title)}">${esc(j.title)}</span>
+      <span class="pill ${esc(j.status.replace(' ', '-'))}">${esc(j.status)}</span>${stop}</div>
+      ${stage ? `<div class="job-stage">${stage}</div>` : ''}${bar}
+      ${files ? `<div class="results">${files}</div>` : ''}
+      ${j.log.length ? `<details data-id="${j.id}"${openLogs.has(String(j.id)) ? ' open' : ''}><summary>Szczegóły</summary><pre>${esc(j.log.slice(-25).join('\n'))}</pre></details>` : ''}</div>`;
+  }).join('');
+  document.querySelectorAll('.job pre').forEach(p => p.scrollTop = p.scrollHeight);
+
+  for (const j of jobs) {
+    if (!autoJobs.has(j.id) || j.status === 'w trakcie' || j.status === 'w kolejce') continue;
+    autoJobs.delete(j.id); saveAuto();
+    if (j.status === 'gotowe' && j.folder) toast('Gotowe – zapisano w Pobranych');
+    else if (j.status === 'gotowe') { const zip = jobZip(j); zip ? saveUrl(zip) : j.files.forEach(f => saveUrl(fileUrl(f.kind, f.name) + '?dl=1')); toast(j.files.length ? 'Gotowe – pobieram na urządzenie' : 'Gotowe'); }
+    else if (j.status === 'błąd') toast('Zadanie nie powiodło się', true);
+  }
+  if (wasBusy && !busy) refreshFiles();
+}
+
+// --- ustawienia (tylko program na komputerze) ---
+async function loadSettings() {
+  const s = await (await fetch('/api/settings')).json();
+  const uilang = store.get('uilang', 'auto') === 'auto' ? '' : LANG;  // menu przy zegarku i powiadomienia w tym samym języku
+  if (s.local && s.uilang !== uilang) api('/api/settings', {uilang});
+  $('#settings-card').hidden = false;
+  $('#s-folders').hidden = !s.local;  // foldery tylko w programie na komputerze
+  for (const k of ['video', 'audio', 'playlists']) $('#s-' + k).textContent = s[k];
+  $('#afmt-row').hidden = !s.mac;
+  $('#afmt').value = s.audio_format;
+  $('#s-music').hidden = !s.local;
+  $('#s-loud').checked = s.loudnorm; $('#s-names').value = s.name_order; $('#s-num').checked = s.track_numbers;
+  syncSelects();
+  $('#f-audio').nextElementSibling.querySelector('small').textContent = s.audio_format.toUpperCase();
+  // rozszerzenie: tylko w programie na komputerze (folder jest na tym dysku)
+  $('#ext-row').hidden = !s.local;
+  $('#phone-row').hidden = !s.local;
+  if (s.local) showPhone(await (await fetch('/api/phone')).json());
+  $('#ext-card').hidden = !s.local || store.get('extHidden') === '1';
+  $('#ext-path code').textContent = s.extension;
+  $('#ext-linux').hidden = !s.extension.startsWith('/') || s.mac;  // okno wyboru GTK: wpisane „/” + wklejona ścieżka = „//home…”
+}
+const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); toast(`Skopiowano ${what} – wklej (Ctrl+V)`); } catch { prompt(T('Skopiuj:'), text); } };
+$('#ext-show').onclick = () => { const st = $('#ext-steps'); st.hidden = !st.hidden; $('#ext-show').textContent = st.hidden ? 'Pokaż, jak dodać (1 minuta)' : 'Zwiń instrukcję'; };
+$('#ext-hide').onclick = () => { store.set('extHidden', '1'); $('#ext-card').hidden = true; toast('Instrukcja jest też w Ustawieniach'); };
+$('#ext-again').onclick = () => { store.set('extHidden', '0'); $('#ext-card').hidden = false; $('#ext-steps').hidden = true; $('#ext-show').click(); $('#ext-card').scrollIntoView({behavior: 'smooth'}); };
+$('#ext-open').onclick = () => fetch('/api/open-extension', {method: 'POST'});
+$('#ext-path').onclick = () => copy($('#ext-path code').textContent, 'ścieżkę');
+$('#ext-steps').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, 'adres'); });
+$('#settings').onclick = async e => {
+  const pick = e.target.closest('[data-pick]'), reset = e.target.closest('[data-reset]');
+  if (!pick && !reset) return;
+  const k = (pick || reset).dataset.pick || reset.dataset.reset;
+  // okno wyboru folderu jest tylko w oknie programu (Windows); w przeglądarce (Mac) - wklejona ścieżka
+  const r = pick && await fetch('/api/pick-folder', {method: 'POST'});
+  const path = !pick ? '' : r.ok ? (await r.json()).path : (prompt(T('Wklej pełną ścieżkę folderu:'), $('#s-' + k).textContent) || '').trim();
+  if (pick && !path) return;
+  await api('/api/settings', {[k]: path}); toast('Zapisano ustawienia'); loadSettings(); refreshFiles();
+};
+function showPhone(p) {
+  $('#phone-on').checked = p.on; $('#phone-box').hidden = !p.on;
+  if (p.on) { $('#phone-qr').src = p.qr; $('#phone-url').textContent = p.url; }
+}
+$('#phone-on').onchange = async e => showPhone(await api('/api/phone', {on: e.target.checked}));
+const saveSetting = async body => { await api('/api/settings', body); toast('Zapisano ustawienia'); };
+$('#s-loud').onchange = e => saveSetting({loudnorm: e.target.checked});
+$('#s-num').onchange = e => saveSetting({track_numbers: e.target.checked});
+$('#s-names').onchange = e => saveSetting({name_order: e.target.value});
+$('#afmt').onchange = async () => { await api('/api/settings', {audio_format: $('#afmt').value}); loadSettings(); };
+loadSettings();
+// nowa wersja: pytamy program (on pyta GitHuba); "przypomnij" chowa pasek aż do kolejnej wersji
+fetch('/api/update').then(r => r.json()).then(({version: v, self_update}) => {
+  if (!v || store.get('updHidden') === v) return;
+  $('#upd-v').textContent = v; $('#upd-card').hidden = false;
+  if (self_update && LOCAL) {  // Mac/Linux: bez instalatora - program aktualizuje się sam
+    $('#upd-txt').hidden = $('#upd-dl').hidden = true; $('#upd-txt-self').hidden = $('#upd-go').hidden = false;
+    $('#upd-go').onclick = async () => {
+      $('#upd-go').disabled = true; $('#upd-go').textContent = 'Aktualizuję…';
+      try { await api('/api/update/install', {}); } catch { $('#upd-go').disabled = false; $('#upd-go').textContent = 'Zaktualizuj teraz'; return; }
+      for (let i = 0; i < 120; i++) {  // program uruchamia się ponownie - czekamy na nową wersję i odświeżamy stronę
+        await new Promise(r => setTimeout(r, 1000));
+        if (await fetch('/api/version').then(r => r.text()).catch(() => '') === 'MULTImediaTOOL ' + v) return location.reload();
+      }
+    };
+  }
+  $('#upd-hide').onclick = () => { store.set('updHidden', v); $('#upd-card').hidden = true; };
+}).catch(() => {});
+$('#theme').value = store.get('theme', 'auto');
+$('#uilang').value = store.get('uilang', 'auto');
+$('#uilang').onchange = () => { store.set('uilang', $('#uilang').value); location.reload(); };
+$('#theme').onchange = () => { store.set('theme', $('#theme').value); document.documentElement.dataset.theme = $('#theme').value; };
+
+// skróty: Ctrl+V poza polem = wklej i start, Ctrl+F = szukaj w bibliotece, Esc = anuluj ostatnie zadanie
+document.addEventListener('paste', e => {
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const text = (e.clipboardData?.getData('text') || '').trim();
+  if (!text) return;
+  e.preventDefault(); $('#url').value = text; syncForm(); $('#dl').requestSubmit();
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#lq').focus(); $('#lq').scrollIntoView({block: 'center'}); }
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  if (!dz.hidden) { dz.hidden = true; dragN = 0; return; }
+  if (e.target.closest?.('input, textarea, select')) return;  // Esc w polu tekstowym nic nie anuluje
+  const j = lastJobs.find(j => j.status === 'w trakcie' || j.status === 'w kolejce');  // lista: najnowsze pierwsze
+  if (j && confirm(T(`Anulować zadanie „${j.title}”?`))) api(`/api/cancel/${j.id}`, {}).then(() => { toast('Anulowano'); refreshJobs(); });
+});
+
+// listy wyboru w stylu programu (systemowa lista w ciemnym motywie była biała); prawdziwy <select> zostaje pod spodem
+function fancySelect(sel) {
+  const wrap = document.createElement('div');
+  wrap.className = 'dd' + (sel.style.width === 'auto' ? ' inline' : '');
+  sel.after(wrap); wrap.append(sel); sel.hidden = true;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'dbtn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+  const menu = document.createElement('div');
+  menu.className = 'dmenu'; menu.setAttribute('role', 'listbox'); menu.hidden = true;
+  wrap.append(btn, menu);
+  const ico = o => o?.dataset.icon ? icon(o.dataset.icon) : '';
+  const label = () => { const o = sel.selectedOptions[0]; btn.innerHTML = ico(o) + `<span>${esc(o?.textContent || '')}</span>`; };
+  const close = () => { menu.hidden = true; wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  const choose = v => { if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event('change')); } label(); close(); btn.focus(); };
+  const open = () => {
+    document.querySelectorAll('.dd.open').forEach(d => d.close());
+    menu.innerHTML = [...sel.options].map(o => `<div role="option" tabindex="-1" data-v="${esc(o.value)}" aria-selected="${o.selected}">${ico(o)}${esc(o.textContent)}</div>`).join('');
+    menu.hidden = false; wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+    (menu.querySelector('[aria-selected=true]') || menu.firstElementChild)?.focus();
+  };
+  wrap.close = close;
+  btn.onclick = () => menu.hidden ? open() : close();
+  btn.onkeydown = e => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); open(); } };
+  menu.onclick = e => { const o = e.target.closest('[role=option]'); if (o) choose(o.dataset.v); };
+  menu.onkeydown = e => {
+    const items = [...menu.children], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) choose(items[i].dataset.v); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
+    else if (e.key === 'Tab') close();
+  };
+  sel.addEventListener('change', label);
+  sel.syncLabel = label;
+  label();
+}
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(d => d.close()); });
+const syncSelects = () => document.querySelectorAll('select').forEach(s => s.syncLabel?.());
+document.querySelectorAll('select').forEach(fancySelect);
+
+setInterval(() => { if (busy || !document.hidden) refreshJobs(); }, 2000);
+setTab(tab);
+refreshJobs();
+</script>
+</body>
+</html>

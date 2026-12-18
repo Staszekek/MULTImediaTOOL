@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – baixar vídeo"
+ },
+ "description": {
+  "message": "Um botão “Baixar MP4” em cada vídeo – o MULTImediaTOOL baixa neste computador."
+ },
+ "button": {
+  "message": "Baixar MP4"
+ },
+ "added": {
+  "message": "✓ Adicionado aos downloads"
+ },
+ "error": {
+  "message": "Erro"
+ },
+ "notRunning": {
+  "message": "Abra o programa MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Baixar MP3"
+ },
+ "buttonText": {
+  "message": "Em texto"
+ },
+ "optionsTitle": {
+  "message": "Configurações da extensão do navegador"
+ },
+ "optCheck": {
+  "message": "Verificar"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL está aberto – pronto para baixar"
+ },
+ "optEnabled": {
+  "message": "Botão de download nos vídeos"
+ },
+ "optEnabledHint": {
+  "message": "Mostra um botão quando você passa o mouse sobre um vídeo"
+ },
+ "optFormat": {
+  "message": "O que o botão baixa"
+ },
+ "fmtVideo": {
+  "message": "Vídeo (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Áudio (MP3)"
+ },
+ "fmtText": {
+  "message": "Texto (transcrição)"
+ },
+ "optQuality": {
+  "message": "Qualidade do vídeo"
+ },
+ "qBest": {
+  "message": "Melhor"
+ },
+ "optCorner": {
+  "message": "Posição do botão"
+ },
+ "cornerTL": {
+  "message": "Canto superior esquerdo"
+ },
+ "cornerTR": {
+  "message": "Canto superior direito"
+ },
+ "cornerBL": {
+  "message": "Canto inferior esquerdo"
+ },
+ "cornerBR": {
+  "message": "Canto inferior direito"
+ },
+ "optSites": {
+  "message": "Desativado nestes sites"
+ },
+ "optSitesHint": {
+  "message": "Um site por linha, por ex. youtube.com – o botão não aparecerá lá"
+ },
+ "optSaved": {
+  "message": "As alterações são salvas automaticamente"
+ },
+ "optStyle": {
+  "message": "Aparência do botão"
+ },
+ "styleFull": {
+  "message": "Barra vermelha com ícone"
+ },
+ "styleIcon": {
+  "message": "Só o ícone"
+ },
+ "styleText": {
+  "message": "Só o texto"
+ }
+}

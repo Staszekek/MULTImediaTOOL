@@ -1,0 +1,23 @@
+# Po opublikowaniu wydania na GitHubie: paczki na Maca i Linuksa oraz rozszerzenie budują się same i trafiają do wydania.
+# (Instalator na Windows nadal powstaje lokalnie - potrzebuje ffmpeg, whisper-vulkan i Inno Setup z dysku.)
+name: Paczki do wydania
+on:
+  release:
+    types: [published]
+jobs:
+  paczki:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # dopisanie plików do wydania
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python build.py --mac
+      - name: rozszerzenie
+        run: python -c "import shutil; shutil.make_archive('dist/MULTImediaTOOL-extension', 'zip', '.', 'extension')"
+      - run: gh release upload "$TAG" dist/MULTImediaTOOL-mac.zip dist/MULTImediaTOOL-linux.zip dist/MULTImediaTOOL-extension.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

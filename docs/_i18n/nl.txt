@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – download video’s en muziek, zet om naar MP3, schrijf spraak uit als tekst
+1|Gratis open-source programma voor Windows en Mac: downloadt video’s en muziek van honderden sites, zet om naar MP3 met albumhoes en songtekst, transcribeert opnames (spraak naar tekst).
+2|Download video’s en muziek, zet om naar MP3, schrijf opnames uit als tekst. Gratis en open source.
+3|>Functies</a>
+4|>Extensie</a>
+5|>Downloaden</a>
+6|>Koffie</a>
+7|Nieuw: een knop „MP4 downloaden” in je browser »
+8|Video’s en muziek van het&nbsp;web – <em>met één klik</em>
+9|Een gratis programma voor Windows en Mac. Het downloadt video’s van honderden sites, maakt MP3’s met albumhoes en songtekst, zet playlists om naar MP3-bestanden en <strong>transcribeert opnames</strong> – zet spraak om in tekst.
+10|Downloaden voor Windows
+11|<span>Gratis</span>
+12|<span>Open source</span>
+13|<span>Geen advertenties of accounts</span>
+14|<span>Draait op je eigen computer</span>
+15|<span>12 talen</span>
+16|Venster van MULTImediaTOOL: een veld voor de link, de keuze Video, Audio of Tekst en een Start-knop
+17|Alles wat je nodig hebt in&nbsp;één venster
+18|Plak een link of typ een songtitel, kies wat je wilt en klik op Starten. Het programma doet de rest.
+19|Video’s als MP4
+20|Honderden videosites. 720p, 1080p of de beste kwaliteit, met ondertitels. Downloadt in 8 delen tegelijk – sneller.
+21|Muziek als MP3
+22|Beste kwaliteit en gelijk volume. Hoes, artiest, album en songtekst in het bestand.
+23|Muziekplaylists
+24|Playlists en albums van muziekdiensten omgezet naar MP3-bestanden – 3 nummers tegelijk.
+25|Zoeken op titel
+26|Geen link? Typ songtitels, één per regel – het programma toont de gevonden hoezen voordat het downloadt.
+27|Compilaties in losse nummers
+28|Volledige albums en mixen opgesplitst in losse, genummerde nummers. Of download alleen een fragment.
+29|Transcriptie – spraak naar tekst
+30|Colleges, interviews, spraakberichten – uitgeschreven door de AI Whisper. Meerdere keren sneller met een videokaart van NVIDIA, AMD of Intel Arc.
+31|Bibliotheek met speler
+32|Alles wat je hebt gedownload op één plek, met albumhoezen: afspelen, zoeken, sorteren, map openen.
+33|Ook op je telefoon
+34|Zet in Instellingen toegang via telefoon aan, scan de QR-code en gebruik het hele programma op je telefoon via je wifi thuis.
+35|Draait op de achtergrond
+36|Sluit het venster tijdens een download – het programma verstopt zich bij de klok en laat weten wanneer het klaar is. Lichte en donkere modus.
+37|> Browserextensie</span>
+38|Beweeg over een video. Klik op „MP4 downloaden”. Klaar.
+39|De extensie voor Chrome, Edge, Brave en Opera zet bij elke video een downloadknop – zonder links te kopiëren. De video gaat meteen naar MULTImediaTOOL.
+40|Klik in het programma op de kaart van de extensie op <b>Laat zien hoe</b> (of Instellingen → Browserextensie) en dan op <b>Extensiemap openen</b>.
+41|Open in je browser <code>chrome://extensions</code> (of <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) en zet de <b>Ontwikkelaarsmodus</b> aan.
+42|Klik op <b>Uitgepakte extensie laden</b> en kies de map <b>extension</b>. Dat is alles!
+43|</svg>MP4 downloaden
+44|De knop verschijnt als je met de muis over een video op een website beweegt.
+45|MULTImediaTOOL downloaden
+46|Het installatieprogramma werkt een oudere versie zelf bij – je bestanden en instellingen blijven. Het programma laat weten wanneer er een nieuwe versie is.
+47|<th>Systeem</th><th>Bestand</th><th>Grootte</th>
+48|64-bit, alles inbegrepen – verder niets te installeren
+49|.exe-installatieprogramma
+50|Apple Silicon en Intel. Een klein pakket – het installatieprogramma haalt Python en ffmpeg op de Mac
+51|.zip-pakket
+52|<span class="os">Extensie</span>
+53|Chrome, Edge, Brave, Opera – ook meegeleverd in het installatieprogramma
+54|Nieuwste versie:
+55|zie GitHub
+56|alle versies en wijzigingen
+57|Open en gratis – voor altijd
+58|De code is openbaar onder de GPL v3-licentie. Er wordt niets naar een server gestuurd – je bestanden blijven op je computer.
+59|geen betaalde versies
+60|ondersteunde sites
+61|advertenties en accounts
+62|open code
+63|Probeer MULTImediaTOOL
+64|Installeren duurt een minuut. En als het programma je helpt – trakteer me op koffie, zo blijven de updates komen.
+65|Trakteer me op koffie
+66|Broncode
+67|Probleem melden
+68|GPL v3-licentie
+69|>Trakteer me op koffie</a>
+70|© 2026 MULTImediaTOOL · download alleen inhoud waarop je de rechten hebt
+71|Vragen en antwoorden
+72|Is het legaal?
+73|Het programma werkt als een browser: het downloadt alleen wat jij aanwijst en omzeilt geen DRM-beveiliging – inhoud met DRM wordt niet gedownload. Jij bent verantwoordelijk voor wat je downloadt: download alleen inhoud waarop je de rechten hebt (eigen opnames, vrije licenties of met toestemming van de maker) en volg de regels van de sites die je gebruikt. Het programma wordt geleverd „zoals het is”, zonder enige garantie (licentie GPL v3).
+74|Is het veilig? Zitten er virussen in?
+75|Alle code is openbaar op GitHub, dus iedereen kan controleren wat het programma doet. Geen advertenties, accounts of tracking: je bestanden en gegevens worden nergens heen gestuurd. Download het alleen via de Releases-pagina op GitHub.
+76|Waarom meldt Windows „Windows heeft uw pc beschermd”?
+77|Windows toont dit bij programma’s van kleine makers zonder betaald handtekeningcertificaat. Het waarschuwt voor een onbekende uitgever, niet voor een virus. Klik op <b>Meer informatie</b> → <b>Toch uitvoeren</b>. Wil je dat het verdwijnt? Steun het project op <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> – het geld gaat naar een certificaat voor code-ondertekening.
+78|Kost het iets?
+79|Nee. Alles is gratis, zonder betaalde versie en zonder limieten. Wil je de ontwikkeling steunen, dan kun je me op koffie trakteren.
+80|Werkt het op een Mac?
+81|Ja – Apple Silicon en Intel. Download het Mac-pakket; het installatieprogramma erin haalt alles op wat nodig is.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Een klein pakket – Python en ffmpeg haalt het installatieprogramma zelf op
+83|Werkt het op Linux?
+84|Ja – Ubuntu, Debian, Mint, Fedora, Arch en openSUSE. Download het Linux-pakket, pak het uit en voer <code>bash install.sh</code> uit in een terminal.

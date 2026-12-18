@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – stahujte videa a hudbu, převádějte do MP3, přepisujte řeč na text
+1|Bezplatný open source program pro Windows a Mac: stahuje videa a hudbu ze stovek webů, převádí do MP3 s obalem a textem písně, přepisuje nahrávky (řeč na text).
+2|Stahujte videa a hudbu, převádějte do MP3, přepisujte nahrávky na text. Zdarma a open source.
+3|>Funkce</a>
+4|>Rozšíření</a>
+5|>Stáhnout</a>
+6|>Káva</a>
+7|Novinka: tlačítko „Stáhnout MP4“ v prohlížeči »
+8|Videa a hudba z&nbsp;internetu – <em>jedním kliknutím</em>
+9|Bezplatný program pro Windows a Mac. Stahuje videa ze stovek webů, vytváří MP3 s obalem a textem písně, převádí playlisty na soubory MP3 a <strong>přepisuje nahrávky</strong> – mění řeč na text.
+10|Stáhnout pro Windows
+11|<span>Zdarma</span>
+12|<span>Open source</span>
+13|<span>Bez reklam a účtů</span>
+14|<span>Běží na vašem počítači</span>
+15|<span>12 jazyků</span>
+16|Okno MULTImediaTOOL: pole pro odkaz, volba Video, Zvuk nebo Text a tlačítko Spustit
+17|Vše potřebné v&nbsp;jednom okně
+18|Vložte odkaz nebo napište název písně, vyberte, co chcete, a klikněte na Spustit. Zbytek udělá program.
+19|Videa v MP4
+20|Stovky webů s videi. 720p, 1080p nebo nejlepší kvalita, s titulky. Stahuje po 8 částech naráz – rychleji.
+21|Hudba v MP3
+22|Nejlepší kvalita a vyrovnaná hlasitost. Obal, interpret, album a text písně přímo v souboru.
+23|Hudební playlisty
+24|Playlisty a alba z hudebních služeb převedené na soubory MP3 – 3 skladby naráz.
+25|Hledání podle názvu
+26|Nemáte odkaz? Napište názvy písní, každý na nový řádek – program před stažením ukáže nalezené obaly.
+27|Kompilace na skladby
+28|Celá alba a mixy rozdělené na samostatné, očíslované skladby. Nebo stáhni jen úryvek.
+29|Přepis – řeč na text
+30|Přednášky, rozhovory, hlasové zprávy – zapíše je umělá inteligence Whisper. Několikrát rychleji s grafickou kartou NVIDIA, AMD nebo Intel Arc.
+31|Knihovna s přehrávačem
+32|Vše stažené na jednom místě, s obaly alb: přehrávejte, hledejte, řaďte, otevírejte složku.
+33|I na telefonu
+34|Zapněte v Nastavení přístup z telefonu, naskenujte QR kód a používejte celý program v telefonu přes domácí Wi-Fi.
+35|Běží na pozadí
+36|Zavřete okno během stahování – program se schová k hodinám a dá vědět, až skončí. Světlý i tmavý režim.
+37|> Rozšíření prohlížeče</span>
+38|Najeďte na video. Klikněte na „Stáhnout MP4“. Hotovo.
+39|Rozšíření pro Chrome, Edge, Brave a Operu přidá ke každému videu tlačítko ke stažení – bez kopírování odkazů. Video jde rovnou do MULTImediaTOOL.
+40|V programu klikněte na kartě rozšíření na <b>Ukázat jak</b> (nebo Nastavení → Rozšíření prohlížeče) a potom na <b>Otevřít složku rozšíření</b>.
+41|V prohlížeči otevřete <code>chrome://extensions</code> (nebo <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) a zapněte <b>Režim vývojáře</b>.
+42|Klikněte na <b>Načíst rozbalené</b> a vyberte složku <b>extension</b>. A je to!
+43|</svg>Stáhnout MP4
+44|Tlačítko se objeví po najetí myší na video na webu.
+45|Stáhnout MULTImediaTOOL
+46|Instalátor sám aktualizuje starší verzi – soubory a nastavení zůstanou. Program dá vědět, když vyjde nová verze.
+47|<th>Systém</th><th>Soubor</th><th>Velikost</th>
+48|64bitový, vše v ceně – nic dalšího není třeba instalovat
+49|instalátor .exe
+50|Apple Silicon i Intel. Malý balíček – instalátor stáhne Python a ffmpeg do Macu
+51|balíček .zip
+52|<span class="os">Rozšíření</span>
+53|Chrome, Edge, Brave, Opera – je i v instalátoru
+54|Nejnovější verze:
+55|viz GitHub
+56|všechny verze a změny
+57|Otevřené a zdarma – navždy
+58|Kód je veřejný pod licencí GPL v3. Nic se neposílá na žádný server – vaše soubory zůstávají ve vašem počítači.
+59|žádné placené verze
+60|podporovaných webů
+61|reklam a účtů
+62|otevřený kód
+63|Vyzkoušejte MULTImediaTOOL
+64|Instalace trvá minutu. A pokud vám program pomáhá – kupte mi kávu, aktualizace tak budou pokračovat.
+65|Kupte mi kávu
+66|Zdrojový kód
+67|Nahlásit problém
+68|Licence GPL v3
+69|>Kupte mi kávu</a>
+70|© 2026 MULTImediaTOOL · stahujte jen obsah, ke kterému máte práva
+71|Otázky a odpovědi
+72|Je to legální?
+73|Program funguje jako prohlížeč: stahuje jen to, co mu ukážeš, a neobchází ochranu DRM – obsah chráněný DRM nestáhne. Za to, co stahuješ, odpovídáš ty: stahuj jen obsah, ke kterému máš práva (vlastní nahrávky, svobodné licence nebo se souhlasem autora), a dodržuj pravidla webů, které používáš. Program je poskytován „tak, jak je“, bez jakékoli záruky (licence GPL v3).
+74|Je to bezpečné? Nemá to viry?
+75|Celý kód je veřejný na GitHubu, takže kdokoli může ověřit, co program dělá. Bez reklam, účtů a sledování: vaše soubory a data se nikam neposílají. Stahujte ho jen ze stránky Releases na GitHubu.
+76|Proč Windows hlásí „Systém Windows ochránil váš počítač“?
+77|Windows to zobrazuje u programů malých autorů bez placeného podpisového certifikátu. Varuje před neznámým vydavatelem, ne před virem. Klikněte na <b>Další informace</b> → <b>Přesto spustit</b>. Chcete, aby zmizelo? Podpořte projekt na <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> – peníze půjdou na certifikát pro podepisování programu.
+78|Stojí to něco?
+79|Ne. Všechno je zdarma, bez placené verze a bez omezení. Pokud chcete podpořit vývoj, můžete mi koupit kávu.
+80|Funguje to na Macu?
+81|Ano – Apple Silicon i Intel. Stáhněte balíček pro Mac; instalátor uvnitř stáhne vše potřebné.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Malý balíček – Python a ffmpeg si instalátor stáhne sám
+83|Funguje na Linuxu?
+84|Ano – Ubuntu, Debian, Mint, Fedora, Arch a openSUSE. Stáhněte balíček pro Linux, rozbalte ho a v terminálu spusťte <code>bash install.sh</code>.

@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – baixe vídeos e músicas, converta para MP3, transcreva fala em texto
+1|Programa gratuito e de código aberto para Windows e Mac: baixa vídeos e músicas de centenas de sites, converte para MP3 com capa e letra e transcreve gravações (fala para texto).
+2|Baixe vídeos e músicas, converta para MP3, transcreva gravações em texto. Gratuito e de código aberto.
+3|>Recursos</a>
+4|>Extensão</a>
+5|>Baixar</a>
+6|>Café</a>
+7|Novo: um botão “Baixar MP4” no seu navegador »
+8|Vídeos e músicas da&nbsp;internet – <em>com um clique</em>
+9|Um programa gratuito para Windows e Mac. Baixa vídeos de centenas de sites, cria MP3 com capa e letra, transforma playlists em arquivos MP3 e <strong>transcreve gravações</strong> – transforma fala em texto.
+10|Baixar para Windows
+11|<span>Gratuito</span>
+12|<span>Código aberto</span>
+13|<span>Sem anúncios nem contas</span>
+14|<span>Roda no seu computador</span>
+15|<span>12 idiomas</span>
+16|Janela do MULTImediaTOOL: um campo para o link, a escolha entre Vídeo, Áudio ou Texto e um botão Iniciar
+17|Tudo o que você precisa em&nbsp;uma janela
+18|Cole um link ou digite o título de uma música, escolha o que quer e clique em Iniciar. O programa faz o resto.
+19|Vídeos em MP4
+20|Centenas de sites de vídeo. 720p, 1080p ou a melhor qualidade, com legendas. Baixa em 8 partes ao mesmo tempo – mais rápido.
+21|Música em MP3
+22|Melhor qualidade e volume igualado. Capa, artista, álbum e letra gravados no arquivo.
+23|Playlists de música
+24|Playlists e álbuns de serviços de música transformados em arquivos MP3 – 3 músicas por vez.
+25|Busca por título
+26|Sem link? Digite títulos de músicas, um por linha – o programa mostra as capas encontradas antes de baixar.
+27|Coletâneas em faixas
+28|Álbuns completos e mixes divididos em músicas separadas e numeradas. Ou baixe só um trecho.
+29|Transcrição – fala em texto
+30|Aulas, entrevistas, mensagens de voz – escritas pela IA Whisper. Várias vezes mais rápido com uma placa de vídeo NVIDIA, AMD ou Intel Arc.
+31|Biblioteca com player
+32|Tudo o que você baixou em um só lugar, com capas de álbuns: tocar, buscar, ordenar, abrir a pasta.
+33|No celular também
+34|Ative o acesso pelo celular nas Configurações, escaneie o código QR e use o programa inteiro no celular pelo Wi-Fi de casa.
+35|Roda em segundo plano
+36|Feche a janela durante um download – o programa se esconde perto do relógio e avisa quando terminar. Modo claro e escuro.
+37|> Extensão do navegador</span>
+38|Passe o mouse sobre um vídeo. Clique em “Baixar MP4”. Pronto.
+39|A extensão para Chrome, Edge, Brave e Opera adiciona um botão de download a cada vídeo – sem copiar links. O vídeo vai direto para o MULTImediaTOOL.
+40|No programa, clique em <b>Mostre como</b> no cartão da extensão (ou Configurações → Extensão do navegador) e em <b>Abrir a pasta da extensão</b>.
+41|No navegador, abra <code>chrome://extensions</code> (ou <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) e ative o <b>Modo do desenvolvedor</b>.
+42|Clique em <b>Carregar sem compactação</b> e escolha a pasta <b>extension</b>. Pronto!
+43|</svg>Baixar MP4
+44|O botão aparece quando você passa o mouse sobre um vídeo num site.
+45|Baixar o MULTImediaTOOL
+46|O instalador atualiza uma versão anterior sozinho – seus arquivos e configurações continuam. O programa avisa quando sai uma versão nova.
+47|<th>Sistema</th><th>Arquivo</th><th>Tamanho</th>
+48|64 bits, tudo incluído – nada mais para instalar
+49|instalador .exe
+50|Apple Silicon e Intel. Um pacote pequeno – o instalador baixa o Python e o ffmpeg no Mac
+51|pacote .zip
+52|<span class="os">Extensão</span>
+53|Chrome, Edge, Brave, Opera – também incluída no instalador
+54|Versão mais recente:
+55|veja no GitHub
+56|todas as versões e novidades
+57|Aberto e gratuito – para sempre
+58|O código é público sob a licença GPL v3. Nada é enviado para nenhum servidor – seus arquivos ficam no seu computador.
+59|sem versões pagas
+60|sites compatíveis
+61|anúncios e contas
+62|código aberto
+63|Experimente o MULTImediaTOOL
+64|A instalação leva um minuto. E se o programa te ajudar – me pague um café, isso mantém as atualizações chegando.
+65|Me pague um café
+66|Código-fonte
+67|Relatar um problema
+68|Licença GPL v3
+69|>Me pague um café</a>
+70|© 2026 MULTImediaTOOL · baixe apenas conteúdo sobre o qual você tem direitos
+71|Perguntas e respostas
+72|É legal?
+73|O programa funciona como um navegador: baixa só o que você indicar e não quebra proteções DRM – conteúdo protegido por DRM não é baixado. Você é responsável pelo que baixa: baixe só conteúdo sobre o qual tem direitos (suas gravações, licenças livres ou com permissão do autor) e siga as regras dos sites que usa. O programa é fornecido “como está”, sem nenhuma garantia (licença GPL v3).
+74|É seguro? Tem vírus?
+75|Todo o código é público no GitHub, então qualquer pessoa pode verificar o que o programa faz. Sem anúncios, sem contas, sem rastreamento: seus arquivos e dados não são enviados para lugar nenhum. Baixe apenas pela página Releases no GitHub.
+76|Por que o Windows diz “O Windows protegeu o computador”?
+77|O Windows mostra isso para programas de pequenos autores sem um certificado de assinatura pago. É um aviso sobre um editor desconhecido, não sobre um vírus. Clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>. Quer que ele suma? Apoie o projeto no <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a> – o dinheiro vai para um certificado de assinatura de código.
+78|Custa alguma coisa?
+79|Não. Tudo é gratuito, sem versão paga e sem limites. Se quiser apoiar o desenvolvimento, você pode me pagar um café.
+80|Funciona no Mac?
+81|Sim – Apple Silicon e Intel. Baixe o pacote para Mac; o instalador dentro dele baixa tudo o que for preciso.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Um pacote pequeno – o instalador baixa o Python e o ffmpeg sozinho
+83|Funciona no Linux?
+84|Sim – Ubuntu, Debian, Mint, Fedora, Arch e openSUSE. Baixe o pacote para Linux, descompacte e rode <code>bash install.sh</code> no terminal.

@@ -1,0 +1,85 @@
+0|MULTImediaTOOL – descarga vídeos y música, convierte a MP3 y transcribe voz a texto
+1|Programa gratuito y de código abierto para Windows y Mac: descarga vídeos y música de cientos de webs, convierte a MP3 con portada y letra y transcribe grabaciones (voz a texto).
+2|Descarga vídeos y música, convierte a MP3, transcribe grabaciones a texto. Gratis y de código abierto.
+3|>Funciones</a>
+4|>Extensión</a>
+5|>Descargar</a>
+6|>Café</a>
+7|Nuevo: un botón «Descargar MP4» en tu navegador »
+8|Vídeos y música de&nbsp;internet – <em>con un clic</em>
+9|Un programa gratuito para Windows y Mac. Descarga vídeos de cientos de webs, crea MP3 con portada y letra, convierte listas en archivos MP3 y <strong>transcribe grabaciones</strong>: convierte la voz en texto.
+10|Descargar para Windows
+11|<span>Gratis</span>
+12|<span>Código abierto</span>
+13|<span>Sin anuncios ni cuentas</span>
+14|<span>Funciona en tu ordenador</span>
+15|<span>12 idiomas</span>
+16|Ventana de MULTImediaTOOL: un campo para el enlace, la elección entre Vídeo, Audio o Texto y un botón Iniciar
+17|Todo lo que necesitas en&nbsp;una ventana
+18|Pega un enlace o escribe el título de una canción, elige qué quieres y haz clic en Iniciar. El programa hace el resto.
+19|Vídeos en MP4
+20|Cientos de webs de vídeo. 720p, 1080p o la mejor calidad, con subtítulos. Descarga en 8 partes a la vez: más rápido.
+21|Música en MP3
+22|La mejor calidad y volumen igualado. Portada, artista, álbum y letra dentro del archivo.
+23|Listas de música
+24|Listas y álbumes de servicios de música convertidos en archivos MP3, 3 canciones a la vez.
+25|Búsqueda por título
+26|¿No tienes enlace? Escribe títulos de canciones, uno por línea: el programa te enseña las portadas encontradas antes de descargar.
+27|Recopilatorios en canciones
+28|Álbumes completos y mezclas divididos en canciones separadas y numeradas. O descarga solo un fragmento.
+29|Transcripción: voz a texto
+30|Clases, entrevistas, notas de voz: las escribe la IA Whisper. Varias veces más rápido con una tarjeta gráfica NVIDIA, AMD o Intel Arc.
+31|Biblioteca con reproductor
+32|Todo lo descargado en un solo lugar, con portadas de álbum: reproduce, busca, ordena, abre la carpeta.
+33|También en el móvil
+34|Activa el acceso desde el móvil en Ajustes, escanea el código QR y usa todo el programa en el móvil con el wifi de casa.
+35|Funciona en segundo plano
+36|Cierra la ventana durante una descarga: el programa se oculta junto al reloj y te avisa cuando termina. Modo claro y oscuro.
+37|> Extensión del navegador</span>
+38|Pasa el ratón sobre un vídeo. Haz clic en «Descargar MP4». Listo.
+39|La extensión para Chrome, Edge, Brave y Opera añade un botón de descarga a cada vídeo, sin copiar enlaces. El vídeo va directo a MULTImediaTOOL.
+40|En el programa, haz clic en <b>Muéstrame cómo</b> en la tarjeta de la extensión (o Ajustes → Extensión del navegador) y en <b>Abrir la carpeta de la extensión</b>.
+41|En el navegador, abre <code>chrome://extensions</code> (o <code>edge://</code>, <code>brave://</code>, <code>opera://</code>) y activa el <b>Modo de desarrollador</b>.
+42|Haz clic en <b>Cargar descomprimida</b> y elige la carpeta <b>extension</b>. ¡Ya está!
+43|</svg>Descargar MP4
+44|El botón aparece al pasar el ratón por un vídeo en una web.
+45|Descargar MULTImediaTOOL
+46|El instalador actualiza solo una versión anterior: tus archivos y ajustes se conservan. El programa te avisa cuando sale una versión nueva.
+47|<th>Sistema</th><th>Archivo</th><th>Tamaño</th>
+48|64 bits, todo incluido: no hay que instalar nada más
+49|instalador .exe
+50|Apple Silicon e Intel. Un paquete pequeño: el instalador descarga Python y ffmpeg en el Mac
+51|paquete .zip
+52|<span class="os">Extensión</span>
+53|Chrome, Edge, Brave, Opera; también incluida en el instalador
+54|Última versión:
+55|ver GitHub
+56|todas las versiones y cambios
+57|Abierto y gratis, para siempre
+58|El código es público con licencia GPL v3. No se envía nada a ningún servidor: tus archivos se quedan en tu ordenador.
+59|sin versiones de pago
+60|sitios compatibles
+61|anuncios y cuentas
+62|código abierto
+63|Prueba MULTImediaTOOL
+64|La instalación lleva un minuto. Y si el programa te ayuda, invítame a un café: así siguen llegando actualizaciones.
+65|Invítame a un café
+66|Código fuente
+67|Informar de un problema
+68|Licencia GPL v3
+69|>Invítame a un café</a>
+70|© 2026 MULTImediaTOOL · descarga solo contenido sobre el que tengas derechos
+71|Preguntas y respuestas
+72|¿Es legal?
+73|El programa funciona como un navegador: solo descarga lo que tú le indicas y no rompe protecciones DRM: el contenido protegido con DRM no se descarga. Tú eres responsable de lo que descargas: descarga solo contenido sobre el que tengas derechos (tus grabaciones, licencias libres o con permiso del autor) y respeta las normas de las webs que usas. El programa se ofrece «tal cual», sin ninguna garantía (licencia GPL v3).
+74|¿Es seguro? ¿Tiene virus?
+75|Todo el código es público en GitHub, así que cualquiera puede comprobar qué hace el programa. Sin anuncios, sin cuentas, sin rastreo: tus archivos y datos no se envían a ninguna parte. Descárgalo solo desde la página Releases de GitHub.
+76|¿Por qué Windows dice «Windows protegió su PC»?
+77|Windows lo muestra con programas de autores pequeños que no tienen un certificado de firma de pago. Avisa de un editor desconocido, no de un virus. Haz clic en <b>Más información</b> → <b>Ejecutar de todas formas</b>. ¿Quieres que desaparezca? Apoya el proyecto en <a href="https://buymeacoffee.com/sts_it">Buy Me a Coffee</a>: el dinero se destinará a un certificado de firma de código.
+78|¿Cuesta algo?
+79|No. Todo es gratis, sin versión de pago y sin límites. Si quieres apoyar el desarrollo, puedes invitarme a un café.
+80|¿Funciona en Mac?
+81|Sí: Apple Silicon e Intel. Descarga el paquete para Mac; el instalador que incluye descarga todo lo necesario.
+82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Un paquete pequeño: el instalador descarga Python y ffmpeg por sí mismo
+83|¿Funciona en Linux?
+84|Sí: Ubuntu, Debian, Mint, Fedora, Arch y openSUSE. Descarga el paquete para Linux, descomprímelo y ejecuta <code>bash install.sh</code> en una terminal.

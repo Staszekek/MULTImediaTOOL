@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – pobierz wideo"
+ },
+ "description": {
+  "message": "Przycisk „Pobierz MP4” na każdym filmie – pobiera program MULTImediaTOOL na tym komputerze."
+ },
+ "button": {
+  "message": "Pobierz MP4"
+ },
+ "added": {
+  "message": "✓ Dodano do pobierania"
+ },
+ "error": {
+  "message": "Błąd"
+ },
+ "notRunning": {
+  "message": "Włącz program MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "Pobierz MP3"
+ },
+ "buttonText": {
+  "message": "Na tekst"
+ },
+ "optionsTitle": {
+  "message": "Ustawienia rozszerzenia przeglądarki"
+ },
+ "optCheck": {
+  "message": "Sprawdź"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL działa – gotowy do pobierania"
+ },
+ "optEnabled": {
+  "message": "Przycisk pobierania na filmach"
+ },
+ "optEnabledHint": {
+  "message": "Pokazuje przycisk, gdy najedziesz myszką na film"
+ },
+ "optFormat": {
+  "message": "Co pobiera przycisk"
+ },
+ "fmtVideo": {
+  "message": "Wideo (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Tekst (transkrypcja)"
+ },
+ "optQuality": {
+  "message": "Jakość wideo"
+ },
+ "qBest": {
+  "message": "Najlepsza"
+ },
+ "optCorner": {
+  "message": "Położenie przycisku"
+ },
+ "cornerTL": {
+  "message": "Lewy górny róg"
+ },
+ "cornerTR": {
+  "message": "Prawy górny róg"
+ },
+ "cornerBL": {
+  "message": "Lewy dolny róg"
+ },
+ "cornerBR": {
+  "message": "Prawy dolny róg"
+ },
+ "optSites": {
+  "message": "Wyłączone na tych stronach"
+ },
+ "optSitesHint": {
+  "message": "Jedna strona w linii, np. youtube.com – tam przycisk się nie pokaże"
+ },
+ "optSaved": {
+  "message": "Zmiany zapisują się same"
+ },
+ "optStyle": {
+  "message": "Wygląd przycisku"
+ },
+ "styleFull": {
+  "message": "Czerwony pasek z ikonką"
+ },
+ "styleIcon": {
+  "message": "Tylko ikonka"
+ },
+ "styleText": {
+  "message": "Sam napis"
+ }
+}

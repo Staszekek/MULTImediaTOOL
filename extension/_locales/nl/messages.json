@@ -1,0 +1,95 @@
+{
+ "name": {
+  "message": "MULTImediaTOOL – video downloaden"
+ },
+ "description": {
+  "message": "Een knop „MP4 downloaden” bij elke video – MULTImediaTOOL op deze computer downloadt hem."
+ },
+ "button": {
+  "message": "MP4 downloaden"
+ },
+ "added": {
+  "message": "✓ Toegevoegd aan downloads"
+ },
+ "error": {
+  "message": "Fout"
+ },
+ "notRunning": {
+  "message": "Start het programma MULTImediaTOOL"
+ },
+ "buttonAudio": {
+  "message": "MP3 downloaden"
+ },
+ "buttonText": {
+  "message": "Naar tekst"
+ },
+ "optionsTitle": {
+  "message": "Instellingen van de browserextensie"
+ },
+ "optCheck": {
+  "message": "Controleren"
+ },
+ "statusOn": {
+  "message": "MULTImediaTOOL draait – klaar om te downloaden"
+ },
+ "optEnabled": {
+  "message": "Downloadknop op video’s"
+ },
+ "optEnabledHint": {
+  "message": "Toont een knop als je met de muis over een video gaat"
+ },
+ "optFormat": {
+  "message": "Wat de knop downloadt"
+ },
+ "fmtVideo": {
+  "message": "Video (MP4)"
+ },
+ "fmtAudio": {
+  "message": "Audio (MP3)"
+ },
+ "fmtText": {
+  "message": "Tekst (transcriptie)"
+ },
+ "optQuality": {
+  "message": "Videokwaliteit"
+ },
+ "qBest": {
+  "message": "Beste"
+ },
+ "optCorner": {
+  "message": "Positie van de knop"
+ },
+ "cornerTL": {
+  "message": "Linksboven"
+ },
+ "cornerTR": {
+  "message": "Rechtsboven"
+ },
+ "cornerBL": {
+  "message": "Linksonder"
+ },
+ "cornerBR": {
+  "message": "Rechtsonder"
+ },
+ "optSites": {
+  "message": "Uit op deze sites"
+ },
+ "optSitesHint": {
+  "message": "Eén site per regel, bijv. youtube.com – daar verschijnt de knop niet"
+ },
+ "optSaved": {
+  "message": "Wijzigingen worden automatisch opgeslagen"
+ },
+ "optStyle": {
+  "message": "Uiterlijk van de knop"
+ },
+ "styleFull": {
+  "message": "Rode balk met pictogram"
+ },
+ "styleIcon": {
+  "message": "Alleen pictogram"
+ },
+ "styleText": {
+  "message": "Alleen tekst"
+ }
+}
