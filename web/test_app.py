@@ -347,4 +347,16 @@ mmt.unpack_update(zip_of("MULTImediaTOOL/web/a.txt"), d)
 assert (d / "web" / "a.txt").read_bytes() == b"ok"
 shutil.rmtree(d)
 assert c.post("/api/update/install").status_code == 404
+
+# hasło: złe próby naraz idą po kolei (sekunda każda), dobre przechodzi od razu
+import base64 as b64
+mmt.PASSWORD = "tajne"
+basic = lambda pw: {"Authorization": "Basic " + b64.b64encode(f"x:{pw}".encode()).decode()}
+t0 = time.time()
+bad = [threading.Thread(target=lambda: app.test_client().get("/api/version", headers=basic("zle"))) for _ in range(3)]
+[t.start() for t in bad]; [t.join() for t in bad]
+assert time.time() - t0 >= 2.9, "równoległe złe hasła nie czekają w kolejce"
+assert c.get("/api/version", headers=basic("tajne")).status_code == 200
+assert c.get("/api/version").status_code == 401
+mmt.PASSWORD = None
 print("OK")

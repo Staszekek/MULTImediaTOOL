@@ -915,6 +915,14 @@ def local():
     return LOCAL_APP and ipaddress.ip_address(request.remote_addr or "0.0.0.0").is_loopback
 
 
+WRONG_KEY = threading.Lock()  # zła próba hasła/klucza czeka w kolejce: wiele połączeń naraz nie przyspiesza zgadywania
+
+
+def penalty():
+    with WRONG_KEY:
+        time.sleep(1)
+
+
 phone = {}  # "Dostęp z telefonu": {"server", "token", "url"}; po restarcie programu wyłączony
 
 
@@ -931,7 +939,7 @@ def phone_login():
             resp = redirect("/")  # klucz znika z paska adresu
             resp.set_cookie("mmt_k", token, httponly=True, samesite="Strict", max_age=30 * 86400)
             return resp
-        time.sleep(1)  # zgadywanie klucza: sekunda na próbę
+        penalty()  # zgadywanie klucza: sekunda na próbę
     if hmac.compare_digest(request.cookies.get("mmt_k", "").encode(), token.encode()):
         return None
     return Response("Zeskanuj kod QR w programie MULTImediaTOOL (Ustawienia → Dostęp z telefonu).", 401)
@@ -999,7 +1007,7 @@ def check_password():
     if auth and hmac.compare_digest((auth.password or "").encode(), PASSWORD.encode()):
         return None
     if auth:  # złe hasło: sekunda przerwy - zgadywanie po kolei zajęłoby lata
-        time.sleep(1)
+        penalty()
     return Response("Podaj hasło", 401, {"WWW-Authenticate": 'Basic realm="MULTImediaTOOL"'})
 
 
@@ -1474,7 +1482,12 @@ if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
     if "--app" in sys.argv:
         # tryb aplikacji ze skrótu: tylko ten komputer (bez pytania zapory), logi do pliku, samo otwiera okno
-        sys.stdout = sys.stderr = open(DATA / "log.txt", "a", encoding="utf-8", buffering=1)
+        # dziennik bez listy zapytań (co sekundę /api/jobs, nazwy plików, klucz z kodu QR) i nie większy niż ~1 MB
+        import logging
+        logging.getLogger("werkzeug").setLevel(logging.WARNING)
+        log = DATA / "log.txt"
+        big = log.exists() and log.stat().st_size > 1_000_000
+        sys.stdout = sys.stderr = open(log, "w" if big else "a", encoding="utf-8", buffering=1)
         # stały port (8000, a gdy zajęty przez inny program - następny), bo przeglądarka pamięta ustawienia per port
         for port in range(port, port + 11):
             if our_server(port):  # program już działa (może schowany przy zegarku) - pokazujemy jego okno
