@@ -66,7 +66,7 @@ _console_py = Path(sys.executable).with_name("python.exe")
 PYTHON = str(_console_py) if Path(sys.executable).name.lower() == "pythonw.exe" and _console_py.exists() else sys.executable
 
 PASSWORD = os.environ.get("MMT_PASSWORD")
-VERSION = "1.8.6"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
+VERSION = "1.8.7"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
 LOCAL_APP = "--app" in sys.argv  # program na tym komputerze (okno), a nie serwer dla telefonów
 MAC = sys.platform == "darwin"
 

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
 PackageIdentifier: MULTImediaTOOL.MULTImediaTOOL
-PackageVersion: 1.8.6
+PackageVersion: 1.8.7
 InstallerType: inno
 Scope: user
 InstallModes:
@@ -11,7 +11,7 @@ ProductCode: '{7E3B2C51-9A4D-4F0B-8C6E-2D5A1F9B3E70}_is1'
 ReleaseDate: 2026-12-21
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/Staszekek/MULTImediaTOOL/releases/download/v1.8.6/MULTImediaTOOL-Setup-1.8.6.exe
-  InstallerSha256: 86692051748F4CC5724A7195B238A746724BE156BEE520E10C28D2290A616CC9
+  InstallerUrl: https://github.com/Staszekek/MULTImediaTOOL/releases/download/v1.8.7/MULTImediaTOOL-Setup-1.8.7.exe
+  InstallerSha256: 9883545DBDD07ABD23F69A1EA4FD2A4258AB3009769731D3E9A1E539A7B92CB3
 ManifestType: installer
 ManifestVersion: 1.10.0
