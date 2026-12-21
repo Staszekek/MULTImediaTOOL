@@ -51,11 +51,13 @@
 
   let frame = 0;
   document.addEventListener('mousemove', e => {
+    if (!e.isTrusted) return;  // ruch udawany przez skrypt strony
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; place(e.clientX, e.clientY); });
   }, {passive: true});
 
   btn.addEventListener('click', async e => {
+    if (!e.isTrusted) return;  // kliknięcie udawane przez skrypt strony nie pobiera
     e.preventDefault(); e.stopPropagation();
     if (!video || busy) return;
     busy = true;
