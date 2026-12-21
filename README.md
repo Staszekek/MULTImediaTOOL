@@ -68,7 +68,7 @@ tools/          yt-dlp.exe, deno.exe (not in git)   ffmpeg-*/  whisper-vulkan/  
 - `web/app.py` – server (Flask) and app window (`--app`, pywebview); `web/index.html` – the UI, written in Polish.
 - `transcription/transcribe.py` – transcription.
 - `python web/test_app.py` – tests.
-- `python web/app.py` – web page for phones/other computers on your network (port 8000, password: `MMT_PASSWORD` environment variable).
+- `python web/app.py` – web page for phones/other computers on your network (port 8000; set the `MMT_PASSWORD` environment variable, without it the page works only on this computer).
 - `python build.py` – builds the installer, the ZIP package and the Mac package into `dist/`
   (needs Python 3.14 – `py -3.14`, since that's what goes into the package – plus Inno Setup and `ffmpeg-*/bin`, `tools/yt-dlp.exe`, `deno.exe` and `whisper-vulkan/` on disk – they're not in the repository).
 - `whisper-vulkan/` – whisper.cpp with Vulkan (transcription on AMD/Intel cards). Building it (Vulkan SDK, CMake, VS Build Tools):

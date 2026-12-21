@@ -46,7 +46,7 @@ Testy wszystkich powyższych są w `web/test_app.py` (`python web/test_app.py` �
 
 - **Podpis cyfrowy instalatora** – pominięty (koszt certyfikatu). Skutek: przy pierwszym uruchomieniu Windows pokazuje SmartScreen „nieznany wydawca”.
 - **HTTPS w trybie dla telefonów** – pominięty. Hasło idzie w sieci jawnym tekstem, więc w publicznym Wi-Fi tryb dla telefonów lepiej wyłączyć.
-- **Tryb dla telefonów** (`python web/app.py` bez `--app`) słucha w całej sieci. Bez zmiennej `MMT_PASSWORD` każdy w tej sieci może pobierać i usuwać pliki z biblioteki – program wypisuje wtedy ostrzeżenie. Zwykła instalacja z instalatora działa tylko na tym komputerze; do sieci wychodzi wyłącznie po włączeniu „Dostępu z telefonu” – wtedy z kluczem, ale bez HTTPS (klucz i pliki idą w sieci jawnie, więc w publicznym Wi-Fi nie włączaj).
+- **Tryb dla telefonów** (`python web/app.py` bez `--app`) słucha w całej sieci tylko z hasłem w zmiennej `MMT_PASSWORD`. Bez hasła działa wyłącznie na tym komputerze (127.0.0.1). Zwykła instalacja z instalatora działa tylko na tym komputerze; do sieci wychodzi wyłącznie po włączeniu „Dostępu z telefonu” – wtedy z kluczem, ale bez HTTPS (klucz i pliki idą w sieci jawnie, więc w publicznym Wi-Fi nie włączaj).
 - **Każde rozszerzenie przeglądarki** może zlecić pobranie filmu (identyfikator naszego rozszerzenia jest inny na każdym komputerze). Może co najwyżej coś pobrać – bez ciasteczek i bez dostępu do plików.
 - **Biblioteki NVIDIA i modele Whisper** pobierane są z oficjalnych źródeł (pip, Hugging Face) bez przypinania wersji; modele to dane (nie kod).
 

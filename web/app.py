@@ -1539,7 +1539,7 @@ if __name__ == "__main__":
         os._exit(0)  # zamknięcie okna kończy też serwer
     else:
         print(f"MULTImediaTOOL: http://localhost:{port}   (yt-dlp: {YTDLP or 'BRAK'}, ffmpeg: {FFMPEG or 'BRAK'})")
-        if not PASSWORD:
-            print("UWAGA: brak hasła - każdy w tej sieci Wi-Fi może pobierać i usuwać Twoje pliki.\n"
-                  "       Ustaw hasło, np.:  set MMT_PASSWORD=TwojeHaslo  (Mac: export MMT_PASSWORD=TwojeHaslo)")
-        app.run(host="0.0.0.0", port=port, threaded=True)
+        if not PASSWORD:  # bez hasła tylko ten komputer - inaczej każdy w sieci Wi-Fi pobierałby i usuwał Twoje pliki
+            print("Bez hasła strona działa tylko na tym komputerze. Dla innych urządzeń w sieci ustaw hasło, np.:\n"
+                  "       set MMT_PASSWORD=TwojeHaslo  (Mac: export MMT_PASSWORD=TwojeHaslo)")
+        app.run(host="0.0.0.0" if PASSWORD else "127.0.0.1", port=port, threaded=True)
