@@ -156,7 +156,7 @@ Najprościej: przeciągnij do Terminala plik diagnostics.sh (bash + spacja + pli
 Na Biurku pojawi się MULTImediaTOOL-diagnostics.txt z całą potrzebną informacją - odeślij go.
 """
 
-MAC_FILES = ["LICENSE", "THIRD-PARTY-LICENSES.txt", "web/app.py", "web/index.html", "web/static/logo.png", "web/static/logo.svg", "web/static/i18n.js", "web/requirements.txt",
+MAC_FILES = ["LICENSE", "THIRD-PARTY-LICENSES.txt", "web/app.py", "web/index.html", "web/static/logo.png", "web/static/logo.svg", "web/static/favicon.svg", "web/static/i18n.js", "web/requirements.txt",
              "transcription/transcribe.py", "transcription/requirements.txt",
              *(f.relative_to(BASE).as_posix() for f in sorted((BASE / "extension").rglob("*")) if f.is_file())]
 

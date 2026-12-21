@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0102c"/><stop offset="1" stop-color="#5e0010"/></linearGradient></defs>
-<rect width="1024" height="1024" rx="224" fill="url(#g)"/>
-<g fill="#fff">
-<rect x="145" y="370" width="62" height="140" rx="31"/>
-<rect x="259" y="295" width="62" height="290" rx="31"/>
-<rect x="703" y="295" width="62" height="290" rx="31"/>
-<rect x="817" y="370" width="62" height="140" rx="31"/>
-<rect x="460" y="180" width="104" height="320" rx="24"/>
-<path d="M372 470 L652 470 L512 650 Z"/>
-<rect x="250" y="770" width="524" height="70" rx="36"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0102c"/><stop offset="1" stop-color="#5e0010"/></linearGradient></defs><rect width="256" height="256" rx="56" fill="url(#g)"/>
+<path d="M52 200 L57.2 50.1" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path d="M52 200 L113.0 63.0" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path d="M52 200 L159.9 95.8" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path d="M52 200 L191.1 143.8" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<rect x="28" y="178" width="200" height="44" rx="22" fill="#fff"/><circle cx="52" cy="200" r="7" fill="#880015"/><circle cx="204" cy="200" r="7" fill="#880015"/>
+<circle cx="57.2" cy="50.1" r="26" fill="#fff"/><rect x="54.7" y="36.1" width="5" height="14" fill="#880015"/><path d="M48.2 48.1 L66.2 48.1 L57.2 58.1 Z" fill="#880015"/><rect x="45.2" y="61.1" width="24" height="4" rx="2" fill="#880015"/>
+<circle cx="113.0" cy="63.0" r="26" fill="#fff"/><path d="M107.0 52.0 L125.0 63.0 L107.0 74.0 Z" fill="#880015"/>
+<circle cx="159.9" cy="95.8" r="26" fill="#fff"/><circle cx="154.9" cy="103.8" r="7" fill="#880015"/><rect x="160.9" y="82.8" width="5" height="21" fill="#880015"/><path d="M160.9 82.8 L171.9 87.8 L171.9 93.8 L165.9 90.8 Z" fill="#880015"/>
+<circle cx="191.1" cy="143.8" r="26" fill="#fff"/><rect x="179.1" y="133.8" width="24" height="5" rx="2.5" fill="#880015"/><rect x="179.1" y="141.3" width="24" height="5" rx="2.5" fill="#880015"/><rect x="179.1" y="148.8" width="15" height="5" rx="2.5" fill="#880015"/>
+</svg>
