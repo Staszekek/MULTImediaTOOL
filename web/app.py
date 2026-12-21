@@ -165,6 +165,11 @@ def load_settings():
 settings = load_settings()
 
 
+# proxy z Ustawień: serwisy widzą adres proxy zamiast adresu tego komputera
+PROXY_RE = re.compile(r"^(https?|socks4a?|socks5h?)://[^\s/?#]+$")
+PROXY_ENV = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy")
+
+
 def apply_settings():
     """Foldery wideo/audio z ustawień (np. D:\\Filmy); niedostępny folder (odłączony dysk) -> domyślny."""
     for kind in ("video", "audio"):
@@ -173,6 +178,14 @@ def apply_settings():
             DIRS[kind].mkdir(parents=True, exist_ok=True)
         except OSError:
             DIRS[kind] = DEFAULT_DIRS[kind]
+    # proxy dla wszystkiego, co program uruchamia (yt-dlp, ffmpeg, pobieranie modeli); bez proxy - jak w systemie
+    p = settings.get("proxy", "")
+    want = {**{v: p for v in PROXY_ENV}, "NO_PROXY": "127.0.0.1,localhost", "no_proxy": "127.0.0.1,localhost"} if p else {}
+    for v in (*PROXY_ENV, "NO_PROXY", "no_proxy"):
+        if (val := want.get(v, os.environ.get(v))) is None:
+            ENV.pop(v, None)
+        else:
+            ENV[v] = val
 
 
 apply_settings()
@@ -534,8 +547,22 @@ APPLE_PODCAST_RE = re.compile(r"^https://podcasts\.apple\.com/.*/id(\d+)")
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
+def net_open(req, timeout=30):
+    """Połączenie z internetem przez proxy z Ustawień. SOCKS urllib nie obsługuje - wtedy błąd, a nie połączenie z Twojego adresu."""
+    p = settings.get("proxy", "")
+    if not p:
+        return urllib.request.urlopen(req, timeout=timeout)
+    if p.startswith("socks"):
+        raise urllib.error.URLError("z proxy SOCKS to nie działa - wpisz proxy HTTP")
+    return urllib.request.build_opener(urllib.request.ProxyHandler({"http": p, "https": p})).open(req, timeout=timeout)
+
+
+def proxy_args():
+    return ["--proxy", p] if (p := settings.get("proxy")) else []
+
+
 def fetch(url, raw=False, headers=UA):
-    data = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30).read()
+    data = net_open(urllib.request.Request(url, headers=headers)).read()
     return data if raw else data.decode("utf-8")
 
 
@@ -569,7 +596,7 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
     # playlista/podcast -> własny folder i numeracja; pojedynczy plik -> prosto do biblioteki (puste pola znikają)
     out = str(root).replace("%", "%%") + "/%(playlist_title)s/%(playlist_index&{:03d} - |)s" + name + ".%(ext)s"
     # --ignore-errors: jeden niedostępny film nie przerywa playlisty; o sukcesie decydują pobrane pliki
-    args = [YTDLP, "--newline", "--no-playlist", "--ignore-errors", "--output-na-placeholder", "", *YT_ARGS, "-o", out]
+    args = [YTDLP, "--newline", "--no-playlist", "--ignore-errors", "--output-na-placeholder", "", *YT_ARGS, *proxy_args(), "-o", out]
     split = tempfile.mkdtemp(prefix="mmt-split-")
     info_file = Path(split) / "info.jsonl"
     if fmt == "video":
@@ -804,7 +831,7 @@ def step_tracklist(job, source, read_tracks):
         if t["seconds"]:
             searches.insert(0, [f"ytsearch5:{query}", "--match-filter", f"duration>{t['seconds'] - 30} & duration<{t['seconds'] + 30}"])
         for search in searches:
-            run(job, [YTDLP, "--newline", *YT_ARGS, *audio_args(ext), "--max-downloads", "1",
+            run(job, [YTDLP, "--newline", *YT_ARGS, *proxy_args(), *audio_args(ext), "--max-downloads", "1",
                       "-o", str(dst.with_suffix("")).replace("%", "%%") + ".%(ext)s", *search],
                 f"Utwór {i}/{len(tracks)}: {query}", check=False, timeout=600)
             if dst.is_file():
@@ -1170,7 +1197,7 @@ def download():
     need(FFMPEG, "ffmpeg")
     if SHORT_LINK_RE.match(url):  # krótkie linki z aplikacji Deezer/Spotify prowadzą do zwykłych
         try:
-            url = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).geturl()
+            url = net_open(urllib.request.Request(url, headers=UA), timeout=15).geturl()
         except Exception:
             pass
     for pattern, source, read_tracks in TRACKLISTS:  # playlisty zawsze dają MP3 (szukane na YouTube)
@@ -1209,7 +1236,8 @@ def settings_view():
     return {"video": str(DIRS["video"]), "audio": str(DIRS["audio"]), "playlists": str(playlist_dir()),
             "audio_format": audio_ext(), "mac": MAC, "local": local(), "extension": str(BASE / "extension"),
             "loudnorm": loud(), "name_order": settings.get("name_order", "artist_title"),
-            "track_numbers": settings.get("track_numbers", True), "uilang": settings.get("uilang", "")}
+            "track_numbers": settings.get("track_numbers", True), "uilang": settings.get("uilang", ""),
+            "proxy": settings.get("proxy", "") if local() else ""}  # adres może mieć hasło - telefon go nie dostaje
 
 
 @app.get("/api/settings")
@@ -1237,6 +1265,11 @@ def set_settings():
         settings["uilang"] = data["uilang"]
         if tray_ref:
             tray_ref.update_menu()  # menu przy zegarku od razu w nowym języku
+    if "proxy" in data:
+        p = str(data["proxy"] or "").strip()
+        if p and not PROXY_RE.match(p):
+            abort(Response("Proxy: wpisz adres w rodzaju socks5h://127.0.0.1:9050 albo http://host:8080.", 400))
+        settings["proxy"] = p
     for key in ("loudnorm", "track_numbers"):
         if isinstance(data.get(key), bool):
             settings[key] = data[key]

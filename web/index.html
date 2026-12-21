@@ -125,6 +125,7 @@
   .switch.small { margin:12px 0 0; font-size:14px; }
   .libbar { display:flex; gap:8px; margin:10px 0 4px; }
   .libbar input { flex:1; min-width:0; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
+  .srow input:not([type]) { flex:none; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
   .libbar select { width:auto; }
   .player { display:block; width:100%; margin-top:10px; border-radius:10px; }
   video.player { max-height:360px; background:#000; }
@@ -422,6 +423,8 @@
       <div class="srow"><div class="fbody"><div class="fname">Numery utworów w playlistach</div><div class="fmeta">001, 002… w kolejności z playlisty albo albumu</div></div>
         <label class="switch small"><input type="checkbox" id="s-num"><span class="sr">Numery utworów w playlistach</span></label></div>
       </div>
+      <div class="srow" id="proxy-row" hidden><div class="fbody"><div class="fname">Proxy do pobierania</div><div class="fmeta">Serwisy widzą adres proxy zamiast adresu tego komputera. Puste = bez proxy</div></div>
+        <input id="s-proxy" placeholder="socks5h://127.0.0.1:9050" aria-label="Proxy do pobierania" autocomplete="off" spellcheck="false" style="width:16em"></div>
       <div class="srow"><div class="fbody"><div class="fname">Skróty klawiszowe</div>
         <div class="fmeta"><kbd>Ctrl</kbd>+<kbd>V</kbd> wklej link i start · <kbd>Ctrl</kbd>+<kbd>F</kbd> szukaj w bibliotece · <kbd>Esc</kbd> anuluj ostatnie zadanie</div></div></div>
       <div id="phone-row" hidden>
@@ -820,6 +823,7 @@ async function loadSettings() {
   $('#afmt-row').hidden = !s.mac;
   $('#afmt').value = s.audio_format;
   $('#s-music').hidden = !s.local;
+  $('#proxy-row').hidden = !s.local; $('#s-proxy').value = s.proxy;
   $('#s-loud').checked = s.loudnorm; $('#s-names').value = s.name_order; $('#s-num').checked = s.track_numbers;
   syncSelects();
   $('#f-audio').nextElementSibling.querySelector('small').textContent = s.audio_format.toUpperCase();
@@ -857,6 +861,7 @@ const saveSetting = async body => { await api('/api/settings', body); toast('Zap
 $('#s-loud').onchange = e => saveSetting({loudnorm: e.target.checked});
 $('#s-num').onchange = e => saveSetting({track_numbers: e.target.checked});
 $('#s-names').onchange = e => saveSetting({name_order: e.target.value});
+$('#s-proxy').onchange = e => saveSetting({proxy: e.target.value.trim()});
 $('#afmt').onchange = async () => { await api('/api/settings', {audio_format: $('#afmt').value}); loadSettings(); };
 loadSettings();
 // nowa wersja: pytamy program (on pyta GitHuba); "przypomnij" chowa pasek aż do kolejnej wersji

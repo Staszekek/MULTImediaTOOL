@@ -151,6 +151,16 @@ try:
     assert c.post("/api/settings", json={"uilang": "de"}).json["uilang"] == "de" and mmt.sys_text("quit") == "Beenden"
     assert c.post("/api/settings", json={"uilang": "xx"}).json["uilang"] == "de"
     assert c.post("/api/settings", json={"uilang": ""}).json["uilang"] == "" and mmt.sys_text("quit") == mmt.SYS_TEXT[mmt.SYS_LANG][1]
+    # proxy: zły adres odrzucony; dobry trafia do yt-dlp i programów; SOCKS blokuje bezpośrednie połączenia; puste = bez proxy
+    assert c.post("/api/settings", json={"proxy": "--exec calc"}).status_code == 400
+    assert c.post("/api/settings", json={"proxy": "socks5h://127.0.0.1:9050"}).json["proxy"] == "socks5h://127.0.0.1:9050"
+    assert mmt.proxy_args() == ["--proxy", "socks5h://127.0.0.1:9050"] and mmt.ENV["HTTPS_PROXY"] == "socks5h://127.0.0.1:9050"
+    try:
+        mmt.fetch("https://example.com"); assert False, "SOCKS: połączenie poszło bez proxy"
+    except mmt.urllib.error.URLError:
+        pass
+    assert c.post("/api/settings", json={"proxy": ""}).json["proxy"] == "" and mmt.proxy_args() == []
+    assert mmt.ENV.get("HTTPS_PROXY") == mmt.os.environ.get("HTTPS_PROXY")
 finally:
     mmt.LOCAL_APP = False
     mmt.settings.clear(); mmt.settings.update(old)
