@@ -127,6 +127,7 @@ assert not mmt.is_compilation({"title": "mix", "categories": ["Music"], "chapter
 
 # ustawienia: na serwerze zablokowane; w programie zmieniają folder biblioteki
 assert c.post("/api/settings", json={"video": "C:\\"}).status_code == 403
+assert c.post("/api/reveal", json={"kind": "video", "name": "x.mp4"}).status_code == 404
 assert c.post("/api/open-extension").status_code == 404  # serwer dla telefonów nie otwiera folderów na dysku
 assert c.get("/api/settings").json["extension"].endswith("extension")
 mmt.LOCAL_APP, old = True, dict(mmt.settings)
@@ -136,6 +137,15 @@ try:
     (other / "film.mp4").write_bytes(b"v")
     assert c.post("/api/settings", json={"video": str(other)}).json["video"] == str(other)
     assert [f["name"] for f in c.get("/api/files").json["video"]] == ["film.mp4"]
+    # "Otwórz folder" przy pliku: tylko pliki z biblioteki
+    opened, show = [], mmt.show_in_folder
+    mmt.show_in_folder = opened.append
+    try:
+        assert c.post("/api/reveal", json={"kind": "video", "name": "film.mp4"}).status_code == 200
+        assert c.post("/api/reveal", json={"kind": "video", "name": "../app.py"}).status_code == 404
+    finally:
+        mmt.show_in_folder = show
+    assert opened == [(other / "film.mp4").resolve()]
     assert c.post("/api/settings", json={"video": ""}).json["video"] == str(mmt.DEFAULT_DIRS["video"])
     # równa głośność (domyślnie tak), nazwy piosenek, numery w playlistach
     v = c.get("/api/settings").json
@@ -298,6 +308,7 @@ assert "const LOCAL = '' === '1'" in page  # telefon dostaje stronę jak na serw
 assert phone_c.get("/api/settings", environ_base=tel).json["local"] is False
 assert phone_c.post("/api/settings", json={"video": "C:\\"}, environ_base=tel).status_code == 403
 assert phone_c.post("/api/open-extension", environ_base=tel).status_code == 404
+assert phone_c.post("/api/reveal", json={"kind": "video", "name": "x.mp4"}, environ_base=tel).status_code == 404
 assert phone_c.get("/api/phone", environ_base=tel).status_code == 403
 assert c.get("/").data.decode().count("const LOCAL = '1' === '1'") == 1  # okno programu dalej lokalne
 c.post("/api/phone", json={"on": False})

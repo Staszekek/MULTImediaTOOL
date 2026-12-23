@@ -125,6 +125,7 @@
   .switch.small { margin:12px 0 0; font-size:14px; }
   .libbar { display:flex; gap:8px; margin:10px 0 4px; }
   .libbar input { flex:1; min-width:0; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
+  body:not(.local) [data-reveal] { display:none; }  /* telefon nie otworzy folderu na komputerze */
   .srow input:not([type]) { flex:none; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:var(--soft); }
   .libbar select { width:auto; }
   .player { display:block; width:100%; margin-top:10px; border-radius:10px; }
@@ -680,12 +681,19 @@ function setTab(t) {
   refreshFiles();
 }
 
+const revealBtn = (kind, name) => `<button class="btn" data-reveal="${esc(kind)}" data-name="${esc(name)}">${icon('folder')}Otwórz folder</button>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-reveal]');
+  if (b) api('/api/reveal', {kind: b.dataset.reveal, name: b.dataset.name});
+});
+
 function fileRow(f) {
   const n = esc(f.name), u = esc(fileUrl(tab, f.name));
   const acts = [`<a class="btn solid" href="${u}?dl=1">${icon('down')}Pobierz</a>`];
   if (tab !== 'text') acts.push(`<button class="btn" data-act="play" data-name="${n}">${icon('play')}Odtwórz</button>`);
   acts.push(
                 `<a class="btn" href="${u}" target="_blank" rel="noopener">${icon('open')}Otwórz</a>`);
+  acts.push(revealBtn(tab, f.name));
   if (tab === 'video') acts.push(`<button class="btn" data-act="convert" data-name="${n}">${icon('audio')}Na MP3</button>`);
   if (tab !== 'text') acts.push(`<button class="btn" data-act="transcribe" data-name="${n}">${icon('text')}Na tekst</button>`);
   acts.push(`<button class="btn icon danger" data-act="delete" data-name="${n}" aria-label="Usuń ${n}" title="Usuń">${icon('trash')}</button>`);
@@ -793,7 +801,8 @@ async function refreshJobs() {
                 : j.status === 'błąd' ? esc(j.log[j.log.length - 1] || '') : '';
     const stop = j.status === 'w trakcie' || j.status === 'w kolejce' ? `<button class="btn icon danger" data-cancel="${j.id}" aria-label="Anuluj zadanie" title="Anuluj">${icon('x')}</button>` : '';
     const zip = jobZip(j);
-    const files = j.folder ? `<button class="btn solid" data-open="${j.id}">${icon('folder')}Otwórz folder</button>` : zip ? `<a class="btn solid" href="${esc(zip)}">${icon('down')}Pobierz wszystko (${files_pl(j.files.length)}, ZIP)</a>` : j.files.map(f => `<a class="btn solid" href="${esc(fileUrl(f.kind, f.name))}?dl=1">${icon('down')}<span class="lbl-long">Pobierz </span>${esc(baseName(f.name))}</a>`).join('');
+    const files = j.folder ? `<button class="btn solid" data-open="${j.id}">${icon('folder')}Otwórz folder</button>` : zip ? `<a class="btn solid" href="${esc(zip)}">${icon('down')}Pobierz wszystko (${files_pl(j.files.length)}, ZIP)</a>` : j.files.map(f => `<a class="btn solid" href="${esc(fileUrl(f.kind, f.name))}?dl=1">${icon('down')}<span class="lbl-long">Pobierz </span>${esc(baseName(f.name))}</a>`).join('')
+      + (!j.folder && j.files.length ? revealBtn(j.files[0].kind, j.files[0].name) : '');
     return `<div class="job"><div class="job-top"><span class="job-title" title="${esc(j.title)}">${esc(j.title)}</span>
       <span class="pill ${esc(j.status.replace(' ', '-'))}">${esc(j.status)}</span>${stop}</div>
       ${stage ? `<div class="job-stage">${stage}</div>` : ''}${bar}
@@ -818,6 +827,7 @@ async function loadSettings() {
   const uilang = store.get('uilang', 'auto') === 'auto' ? '' : LANG;  // menu przy zegarku i powiadomienia w tym samym języku
   if (s.local && s.uilang !== uilang) api('/api/settings', {uilang});
   $('#settings-card').hidden = false;
+  document.body.classList.toggle('local', s.local);
   $('#s-folders').hidden = !s.local;  // foldery tylko w programie na komputerze
   for (const k of ['video', 'audio', 'playlists']) $('#s-' + k).textContent = s[k];
   $('#afmt-row').hidden = !s.mac;

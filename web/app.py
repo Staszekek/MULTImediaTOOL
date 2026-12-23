@@ -66,7 +66,7 @@ _console_py = Path(sys.executable).with_name("python.exe")
 PYTHON = str(_console_py) if Path(sys.executable).name.lower() == "pythonw.exe" and _console_py.exists() else sys.executable
 
 PASSWORD = os.environ.get("MMT_PASSWORD")
-VERSION = "1.8.7"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
+VERSION = "1.8.8"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
 LOCAL_APP = "--app" in sys.argv  # program na tym komputerze (okno), a nie serwer dla telefonów
 MAC = sys.platform == "darwin"
 
@@ -1363,6 +1363,30 @@ def open_folder(job_id):
         os.startfile(job["folder"])
     else:
         subprocess.Popen(["open" if MAC else "xdg-open", job["folder"]])
+    return jsonify(ok=True)
+
+
+def show_in_folder(path):
+    if os.name != "nt":
+        subprocess.Popen(["open", "-R", path] if MAC else ["xdg-open", path.parent])
+        return
+    import ctypes  # "explorer /select" w nowym Windows 11 otwiera folder, ale nie zaznacza pliku
+    shell, ole = ctypes.windll.shell32, ctypes.windll.ole32
+    shell.ILCreateFromPathW.restype = ctypes.c_void_p
+    ole.CoInitialize(None)
+    item = ctypes.c_void_p(shell.ILCreateFromPathW(ctypes.c_wchar_p(str(path))))
+    shell.SHOpenFolderAndSelectItems(item, 0, None, 0)
+    shell.ILFree(item)
+    ole.CoUninitialize()
+
+
+@app.post("/api/reveal")
+def reveal():
+    """Otwiera folder z zaznaczonym plikiem, np. żeby przeciągnąć go do komunikatora - tylko w programie na komputerze."""
+    if not local():
+        abort(404)
+    data = request.json or {}
+    show_in_folder(resolve(data.get("kind", ""), data.get("name", "")))
     return jsonify(ok=True)
 
 
