@@ -37,6 +37,15 @@ Biblioteki Pythona (folder python\Lib\site-packages, licencje w folderach *.dist
   CTranslate2 .................... MIT
   pozostałe zależności ........... licencje w swoich folderach *.dist-info
 
+Aplikacja na Androida (folder android) zawiera ponadto:
+  youtubedl-android 0.18.1 ....... GPL v3 - https://github.com/JunkFood02/youtubedl-android
+    (z niej pochodzą zbudowane dla Androida: Python 3.12, FFmpeg 7.1.1, QuickJS i ich biblioteki)
+  FFmpeg z x264 i x265 ........... GNU GPL v3 - https://ffmpeg.org, budowany przepisami Termuksa:
+    https://github.com/termux/termux-packages (folder packages/ffmpeg; tam też źródła bibliotek obok)
+  QuickJS ........................ MIT - https://bellard.org/quickjs
+  AndroidX, Kotlin, Jackson, Apache Commons ... Apache License 2.0
+  Na życzenie udostępnię kod źródłowy dołączonych wersji (kontakt jak przy FFmpeg wyżej).
+
 Modele mowy Whisper (pobierane przy pierwszej transkrypcji): MIT, OpenAI.
 
 Dane z zewnętrznych serwisów (nic nie jest dołączone do programu):

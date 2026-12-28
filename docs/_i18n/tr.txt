@@ -83,3 +83,7 @@
 82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Küçük bir paket – Python ve ffmpeg’i kurulum programı kendisi indirir
 83|Linux’ta çalışıyor mu?
 84|Evet – Ubuntu, Debian, Mint, Fedora, Arch ve openSUSE. Linux paketini indirin, açın ve terminalde <code>bash install.sh</code> komutunu çalıştırın.
+85|Android 11 veya üstü. Video ve MP3, metne çevirme yok. Yeni sürümler için bu sayfaya bakın
+86|<td>.apk dosyası</td>
+87|Android'de çalışır mı?
+88|Evet – Android 11 veya üstü ve 64 bit ARM işlemcili telefonlarda, yani güncel telefonların neredeyse hepsinde. .apk dosyasını indirin, açın ve telefon sorduğunda bu kaynaktan yüklemeye izin verin. Uygulama video ve MP3 indirir, ancak konuşmayı metne çevirmez ve yeni sürümleri bildirmez – yeni sürümler için bu sayfaya bakın.

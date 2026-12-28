@@ -15,6 +15,7 @@ import os
 import queue
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -44,7 +45,11 @@ def writable(d):
 
 # Zainstalowane np. w C:\Program Files (bez prawa zapisu) -> pliki trzymamy w folderze użytkownika.
 DATA = BASE if writable(BASE) else Path.home() / "MULTImediaTOOL"
-DIRS = {"video": DATA / "video", "audio": DATA / "audio", "text": DATA / "transcribed"}
+# Aplikacja na telefon (android/) podaje folder na pobrane pliki i losowy klucz: 127.0.0.1 widzą wszystkie aplikacje w telefonie.
+ANDROID = os.environ.get("MMT_ANDROID")
+KEY = os.environ.get("MMT_KEY")
+MEDIA = Path(ANDROID or DATA)
+DIRS = {"video": MEDIA / "video", "audio": MEDIA / "audio", "text": DATA / "transcribed"}
 for d in DIRS.values():
     d.mkdir(parents=True, exist_ok=True)
 
@@ -64,6 +69,9 @@ TRANSCRIBER = BASE / "transcription" / "transcribe.py"
 # bo pythonw nie ma porządnego stdout, z którego czytamy postęp.
 _console_py = Path(sys.executable).with_name("python.exe")
 PYTHON = str(_console_py) if Path(sys.executable).name.lower() == "pythonw.exe" and _console_py.exists() else sys.executable
+YTDLP_CMD = [PYTHON, YTDLP] if ANDROID else [YTDLP]  # Android nie uruchamia programów z folderu aplikacji - skrypt idzie przez Pythona
+FORMATS = ("video", "audio") if ANDROID else ("video", "audio", "text")  # na telefonie nie ma transkrypcji
+LEN = "s" if os.name == "nt" else "B"  # limit długości nazwy pliku: Windows liczy znaki, reszta bajty (litera japońska to 3)
 
 PASSWORD = os.environ.get("MMT_PASSWORD")
 VERSION = "1.8.8"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
@@ -269,7 +277,17 @@ def kill_tree(proc):
     if os.name == "nt":
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, creationflags=NO_WINDOW)
     else:
-        proc.kill()
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)  # cała grupa - run() daje każdemu procesowi własną sesję
+        except (ProcessLookupError, PermissionError):  # już się skończył (Mac zgłasza to jako brak uprawnień)
+            pass
+
+
+def quit_server(*_):
+    """Koniec programu razem z tym, co uruchomił (yt-dlp, ffmpeg)."""
+    for proc in [p for ps in list(procs.values()) for p in list(ps)]:
+        kill_tree(proc)
+    os._exit(0)
 
 
 def progress(job):
@@ -287,7 +305,8 @@ def run(job, args, stage, check=True, timeout=None):
         job["stage"], job["pct"] = stage, -1
     try:
         proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                                text=True, encoding="utf-8", errors="replace", env=ENV, cwd=BASE, creationflags=NO_WINDOW)
+                                text=True, encoding="utf-8", errors="replace", env=ENV, cwd=BASE, creationflags=NO_WINDOW,
+                                start_new_session=True)  # dla kill_tree; Windows to ignoruje
     except OSError as e:
         raise JobFailed(f"Nie udało się uruchomić: {e}")
     procs.setdefault(job["id"], set()).add(proc)
@@ -353,7 +372,7 @@ def update_ytdlp(job):
     Inne zadania czekają na koniec aktualizacji (zamek)."""
     with ytdlp_lock:
         if time.time() - ytdlp_checked[0] > 6 * 3600:
-            run(job, [YTDLP, "-U"], "Aktualizacja yt-dlp", check=False)
+            run(job, [*YTDLP_CMD, "-U"], "Aktualizacja yt-dlp", check=False)
             ytdlp_checked[0] = time.time()
 
 
@@ -584,7 +603,7 @@ def apple_podcast(url):
 
 def step_download(job, url, fmt="video", quality="1080", section="", cookies=False):
     """Pobiera z linku: wideo MP4 (z napisami PL/EN, jeśli są) albo muzykę (najlepsza jakość, równa głośność, tagi)."""
-    name = "%(title).150s"
+    name = f"%(title).150{LEN}"
     if APPLE_PODCAST_RE.match(url):
         job["stage"] = "Szukam podcastu"
         url, title = apple_podcast(url)
@@ -596,7 +615,7 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
     # playlista/podcast -> własny folder i numeracja; pojedynczy plik -> prosto do biblioteki (puste pola znikają)
     out = str(root).replace("%", "%%") + "/%(playlist_title)s/%(playlist_index&{:03d} - |)s" + name + ".%(ext)s"
     # --ignore-errors: jeden niedostępny film nie przerywa playlisty; o sukcesie decydują pobrane pliki
-    args = [YTDLP, "--newline", "--no-playlist", "--ignore-errors", "--output-na-placeholder", "", *YT_ARGS, *proxy_args(), "-o", out]
+    args = [*YTDLP_CMD, "--newline", "--no-playlist", "--ignore-errors", "--output-na-placeholder", "", *YT_ARGS, *proxy_args(), "-o", out]
     split = tempfile.mkdtemp(prefix="mmt-split-")
     info_file = Path(split) / "info.jsonl"
     if fmt == "video":
@@ -607,7 +626,7 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
     else:
         args += audio_args(audio_ext())
         if not section:  # rozdziały tniemy zawsze (szybkie), a zostawiamy tylko dla składanek piosenek
-            args += ["--split-chapters", "-o", "chapter:" + split.replace("%", "%%") + "/%(id)s/%(section_number)03d - %(section_title).120s.%(ext)s",
+            args += ["--split-chapters", "-o", "chapter:" + split.replace("%", "%%") + f"/%(id)s/%(section_number)03d - %(section_title).120{LEN}.%(ext)s",
                      "--print-to-file", "after_move:%(.{filepath,id,title,categories,chapters,duration})j", str(info_file)]
     if section:
         args += ["--download-sections", f"*{section}", "--force-keyframes-at-cuts"]
@@ -654,7 +673,10 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
 
 def safe_name(text):
     """Nazwa pliku/folderu bez znaków zakazanych w Windows (np. AC/DC -> AC_DC)."""
-    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", text).strip(" .")[:150] or "Playlista"
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", text).strip(" .")[:150]
+    if LEN == "B":
+        name = name.encode()[:150].decode(errors="ignore")
+    name = name or "Playlista"
     # CON, NUL, COM1... to w Windows urządzenia, nie pliki - zapis "CON.mp3" znikał
     return "_" + name if re.match(r"(CON|PRN|AUX|NUL|COM\d|LPT\d)(\.|$)", name, re.I) else name
 
@@ -831,7 +853,7 @@ def step_tracklist(job, source, read_tracks):
         if t["seconds"]:
             searches.insert(0, [f"ytsearch5:{query}", "--match-filter", f"duration>{t['seconds'] - 30} & duration<{t['seconds'] + 30}"])
         for search in searches:
-            run(job, [YTDLP, "--newline", *YT_ARGS, *proxy_args(), *audio_args(ext), "--max-downloads", "1",
+            run(job, [*YTDLP_CMD, "--newline", *YT_ARGS, *proxy_args(), *audio_args(ext), "--max-downloads", "1",
                       "-o", str(dst.with_suffix("")).replace("%", "%%") + ".%(ext)s", *search],
                 f"Utwór {i}/{len(tracks)}: {query}", check=False, timeout=600)
             if dst.is_file():
@@ -928,10 +950,11 @@ phone = {}  # "Dostęp z telefonu": {"server", "token", "url"}; po restarcie pro
 
 @app.before_request
 def phone_login():
-    """Telefon w sieci Wi-Fi: wpuszczamy tylko z kluczem z kodu QR (?k=...), potem z ciasteczka."""
-    if not LOCAL_APP or local():
+    """Telefon w sieci Wi-Fi: wpuszczamy tylko z kluczem z kodu QR (?k=...), potem z ciasteczka.
+    Aplikacja na telefon: to samo, ale klucz (KEY) losuje ona."""
+    if not KEY and (not LOCAL_APP or local()):
         return None
-    token = phone.get("token")
+    token = KEY or phone.get("token")
     if not token:
         abort(403)
     if "k" in request.args:
@@ -985,7 +1008,7 @@ def phone_share():
                 try:
                     srv = make_server("0.0.0.0", port, app, threaded=True)
                     break
-                except OSError:
+                except (OSError, SystemExit):  # zajęty port to w werkzeug SystemExit
                     continue
             else:
                 abort(Response("Brak wolnego portu (8100-8110).", 500))
@@ -1070,6 +1093,8 @@ def text_options(data):
 @app.get("/")
 def index():
     page = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
+    if ANDROID:
+        page = page.replace("<body>", '<body class="android">')  # strona chowa to, czego telefon nie ma
     return page.replace("__VERSION__", VERSION).replace("__LOCAL__", "1" if local() else "")
 
 
@@ -1093,6 +1118,8 @@ def newer(tag, current=VERSION):
 @app.get("/api/update")
 def update_check():
     """Czy jest nowsza wersja - sprawdza serwer, bo strona może łączyć się tylko z programem (CSP)."""
+    if ANDROID:
+        return jsonify(version=None)  # shortcut: w wydaniach nie ma jeszcze pliku APK; włączyć, gdy będzie
     if not _latest:
         try:
             _latest.append(newer(json.loads(fetch(RELEASES, headers={**UA, "Accept": "application/vnd.github+json"})).get("tag_name")))
@@ -1198,7 +1225,7 @@ def download():
     start, end = data.get("start", "").strip(), data.get("end", "").strip()
     if not re.match(r"^https?://\S+$", url):
         abort(Response("To nie wygląda na link (musi zaczynać się od http).", 400))
-    if fmt not in ("video", "audio", "text") or quality not in QUALITIES:
+    if fmt not in FORMATS or quality not in QUALITIES:
         abort(400)
     if (start or end) and not (TIME_RE.match(start) and TIME_RE.match(end)):
         abort(Response("Fragment: wpisz początek i koniec, np. 1:20 i 3:45.", 400))
@@ -1255,8 +1282,8 @@ def get_settings():
 
 @app.post("/api/settings")
 def set_settings():
-    """Tylko w programie na komputerze: na serwerze ktoś z hasłem mógłby wskazać np. C:\\ i przeglądać/usuwać pliki."""
-    if not local():
+    """Tylko w programie na komputerze i w telefonie: na serwerze ktoś z hasłem mógłby wskazać np. C:\\ i przeglądać/usuwać pliki."""
+    if not (local() or ANDROID):
         abort(403)
     data = request.json or {}
     for kind in ("video", "audio", "playlists"):
@@ -1322,6 +1349,8 @@ def convert():
 
 @app.post("/api/transcribe")
 def transcribe():
+    if "text" not in FORMATS:
+        abort(404)
     need(FFMPEG, "ffmpeg")
     data = request.json or {}
     src = resolve(data.get("kind") if data.get("kind") in ("audio", "video") else "audio", data.get("name", ""))
@@ -1333,8 +1362,8 @@ def transcribe():
 def upload():
     saved = []
     for f in request.files.getlist("file"):
-        name = safe_name(re.split(r"[\\/]", f.filename or "")[-1]).lstrip(".") if f.filename else ""
-        ext = Path(name).suffix.lower()
+        stem, suffix = os.path.splitext(re.split(r"[\\/]", f.filename or "")[-1].strip(" ."))
+        name, ext = safe_name(stem) + suffix, suffix.lower()  # skracamy samą nazwę - inaczej długa gubiła końcówkę .mp4
         kind = "video" if ext in VIDEO_EXTS else "audio" if ext in AUDIO_EXTS else None
         if not name or not kind:
             abort(Response(f"Nieobsługiwany plik: {name or '?'} (wyślij wideo albo audio).", 400))
@@ -1504,6 +1533,10 @@ def server_running(port):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
+    if os.name != "nt":  # yt-dlp i ffmpeg mają własne sesje, więc Ctrl+C i zamknięcie terminala same ich nie kończą
+        for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            if signal.getsignal(s) != signal.SIG_IGN:  # nohup z install.sh każe przeżyć zamknięcie terminala
+                signal.signal(s, quit_server)
     if "--app" in sys.argv:
         # tryb aplikacji ze skrótu: tylko ten komputer (bez pytania zapory), logi do pliku, samo otwiera okno
         # dziennik bez listy zapytań (co sekundę /api/jobs, nazwy plików, klucz z kodu QR) i nie większy niż ~1 MB
@@ -1602,14 +1635,17 @@ if __name__ == "__main__":
         if tray:
             threading.Thread(target=tray.run, daemon=True).start()
         webview.start(title_progress, icon=str(BASE / "web" / "static" / "icon.ico"))
-        for proc in [p for ps in list(procs.values()) for p in list(ps)]:
-            kill_tree(proc)
         if tray:
             tray.stop()
-        os._exit(0)  # zamknięcie okna kończy też serwer
+        quit_server()  # zamknięcie okna kończy też serwer
     else:
+        if ANDROID:
+            import logging
+            logging.getLogger("werkzeug").setLevel(logging.WARNING)  # bez linii na każde pytanie strony o postęp
+            # aplikacja trzyma nasze wejście otwarte; gdy zniknie (zamknięta, ubita przez system), kończymy razem z nią
+            threading.Thread(target=lambda: (os.read(0, 1), quit_server()), daemon=True).start()
         print(f"MULTImediaTOOL: http://localhost:{port}   (yt-dlp: {YTDLP or 'BRAK'}, ffmpeg: {FFMPEG or 'BRAK'})")
-        if not PASSWORD:  # bez hasła tylko ten komputer - inaczej każdy w sieci Wi-Fi pobierałby i usuwał Twoje pliki
+        if not (PASSWORD or ANDROID):  # bez hasła tylko ten komputer - inaczej każdy w sieci Wi-Fi pobierałby i usuwał Twoje pliki
             print("Bez hasła strona działa tylko na tym komputerze. Dla innych urządzeń w sieci ustaw hasło, np.:\n"
                   "       set MMT_PASSWORD=TwojeHaslo  (Mac: export MMT_PASSWORD=TwojeHaslo)")
         app.run(host="0.0.0.0" if PASSWORD else "127.0.0.1", port=port, threaded=True)

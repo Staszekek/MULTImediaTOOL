@@ -191,7 +191,7 @@
     .js .reveal { opacity:1; transform:none; } .window { transform:none; }
   }
 </style>
-<script>document.documentElement.classList.add(/Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent) ? 'mac' : 'win'); if (/Linux|X11|CrOS/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) document.documentElement.classList.add('linux');</script>
+<script>document.documentElement.classList.add(/Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent) ? 'mac' : 'win'); if (/Linux|X11|CrOS/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) document.documentElement.classList.add('linux'); if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -207,6 +207,7 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.1 4.1 8.4 3.3l1.7 2.9a10 10 0 0 1 3.8 0l1.7-2.9 1.3.8-1.6 2.8A9.6 9.6 0 0 1 21.6 15v2H2.4v-2a9.6 9.6 0 0 1 6.3-8.1zM8 11.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm8 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></symbol>
 <symbol id="linux" viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 4v10h16V8zm2.3 2.3 1.4-1.4 3.6 3.6-3.6 3.6-1.4-1.4 2.2-2.2zM12 15h5v2h-5z"/></symbol>
   <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
@@ -231,6 +232,7 @@
       <a class="btn solid dl-win" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#win"/></svg>Scarica per Windows <small class="v"></small></a>
       <a class="btn dl-mac" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#mac"/></svg>Mac</a>
       <a class="btn dl-linux" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#linux"/></svg>Linux</a>
+      <a class="btn dl-android" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#android"/></svg>Android</a>
     </div>
     <div class="ticks"><span>Gratis</span><span>Open source</span><span>Niente pubblicità né account</span><span>Funziona sul tuo computer</span><span>12 lingue</span></div>
   </div>
@@ -288,6 +290,8 @@
           <td><a class="btn dl-mac" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#mac"/></svg>Scarica</a></td></tr>
         <tr><td><span class="os">Linux</span><small>Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Un pacchetto piccolo: Python e ffmpeg li scarica l’installer da solo</small></td><td>pacchetto .zip</td><td class="size" data-asset="linux"></td>
           <td><a class="btn dl-linux" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#linux"/></svg>Scarica</a></td></tr>
+        <tr><td><span class="os">Android</span><small>Android 11 o successivo. Video e MP3, senza trascrizione. Le nuove versioni sono su questa pagina</small></td><td>File .apk</td><td class="size" data-asset="android"></td>
+          <td><a class="btn dl-android" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#android"/></svg>Scarica</a></td></tr>
         <tr><td><span class="os">Estensione</span><small>Chrome, Edge, Brave, Opera; inclusa anche nel programma di installazione</small></td><td>pacchetto .zip</td><td class="size" data-asset="extension"></td>
           <td><a class="btn dl-ext" href="https://github.com/Staszekek/MULTImediaTOOL/releases/latest"><svg><use href="#puzzle"/></svg>Scarica</a></td></tr>
       </tbody>
@@ -319,6 +323,7 @@
       <details><summary>Costa qualcosa?</summary><p>No. È tutto gratuito, senza versione a pagamento e senza limiti. Se vuoi sostenere lo sviluppo, puoi offrirmi un caffè.</p></details>
       <details><summary>Funziona su Mac?</summary><p>Sì – Apple Silicon e Intel. Scarica il pacchetto per Mac; il programma di installazione al suo interno scarica tutto il necessario.</p></details>
       <details><summary>Funziona su Linux?</summary><p>Sì: Ubuntu, Debian, Mint, Fedora, Arch e openSUSE. Scarica il pacchetto per Linux, estrailo ed esegui <code>bash install.sh</code> nel terminale.</p></details>
+      <details><summary>Funziona su Android?</summary><p>Sì – sui telefoni con Android 11 o successivo e processore ARM a 64 bit, cioè quasi tutti quelli attuali. Scarica il file .apk, aprilo e consenti l’installazione da questa fonte quando il telefono lo chiede. L’app scarica video e MP3, ma non trascrive la voce in testo e non avvisa delle nuove versioni: cercale su questa pagina.</p></details>
     </div>
   </div>
 </section>
@@ -351,15 +356,15 @@
 fetch('https://api.github.com/repos/Staszekek/MULTImediaTOOL/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(rel => {
   const find = part => rel.assets.find(a => a.name.includes(part));
   const set = (sel, a) => a && document.querySelectorAll(sel).forEach(el => el.href = a.browser_download_url);
-  set('.dl-win', find('Setup')); set('.dl-mac', find('mac')); set('.dl-linux', find('linux')); set('.dl-ext', find('extension') || find('rozszerzenie'));
+  set('.dl-win', find('Setup')); set('.dl-mac', find('mac')); set('.dl-linux', find('linux')); set('.dl-android', find('android')); set('.dl-ext', find('extension') || find('rozszerzenie'));
   document.querySelectorAll('.size').forEach(td => { const a = find(td.dataset.asset) || (td.dataset.asset == 'extension' && find('rozszerzenie')); if (a) td.textContent = a.size > 1e6 ? Math.round(a.size / 1e6) + ' MB' : Math.round(a.size / 1e3) + ' kB'; });
   document.getElementById('ver').textContent = rel.tag_name;
   document.querySelector('.hero .v').textContent = rel.tag_name;
 }).catch(() => {});
 </script>
 <script>
-// system odwiedzającego: wyróżniony przycisk pobierania (Windows, Mac albo Linux)
-(() => { const h = document.documentElement.classList, os = h.contains('mac') ? 'mac' : h.contains('linux') ? 'linux' : 'win';
+// system odwiedzającego: wyróżniony przycisk pobierania (Windows, Mac, Linux albo Android)
+(() => { const h = document.documentElement.classList, os = h.contains('mac') ? 'mac' : h.contains('android') ? 'android' : h.contains('linux') ? 'linux' : 'win';
   if (os != 'win') { document.querySelectorAll('.dl-win').forEach(e => e.classList.remove('solid')); document.querySelectorAll('.dl-' + os).forEach(e => { e.classList.add('solid'); if (e.parentNode.matches('.cta')) e.parentNode.prepend(e); }); } })();
 </script>
 <script>

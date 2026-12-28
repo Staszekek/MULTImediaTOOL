@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">De app wordt voorbereid. De eerste keer duurt iets langer.</string>
+    <string name="start_failed">De app kon niet starten</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="working">Downloaden en omzetten</string>
+    <string name="done">Klaar</string>
+    <string name="failed">Mislukt</string>
+</resources>

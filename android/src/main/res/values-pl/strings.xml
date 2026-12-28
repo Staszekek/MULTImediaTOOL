@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Przygotowuję program. Pierwsze uruchomienie trwa trochę dłużej.</string>
+    <string name="start_failed">Nie udało się uruchomić programu</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="working">Pobieranie i konwersja</string>
+    <string name="done">Gotowe</string>
+    <string name="failed">Nie udało się</string>
+</resources>

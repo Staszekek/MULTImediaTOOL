@@ -1,7 +1,9 @@
 """Szybki test: python web/test_app.py"""
 import io
 import json
+import os
 import shutil
+import socket
 import sys
 import threading
 import time
@@ -42,6 +44,8 @@ assert source("https://music.apple.com/pl/album/1989/1708308989?l=pl") == ("Appl
 assert not source("https://open.spotify.com/track/abc") and not source("https://www.youtube.com/watch?v=x")
 assert safe_name('AC/DC - Back: "In" Black?. ') == "AC_DC - Back_ _In_ Black_"
 assert safe_name("...") == "Playlista"
+# długa nazwa mieści się w limicie systemu plików: Windows liczy znaki, Linux i Android bajty (cyrylica: 2 na literę)
+assert safe_name("я" * 200) == "я" * (150 if os.name == "nt" else 75)
 
 # fragment i jakość sprawdzane na serwerze
 assert TIME_RE.match("1:20") and TIME_RE.match("01:02:03") and TIME_RE.match("95")
@@ -67,7 +71,9 @@ gate.set()
 assert wait(lambda: all(b["status"] == "gotowe" for b in blockers)) and j2["status"] == "anulowane"
 # anulowanie w trakcie: proces zabity, a .part sprząta tylko swoje (drugie zadanie pobierające obok nie traci pliku)
 mine, other = DIRS["video"] / "_test.mp4", DIRS["video"] / "_obok.mp4"
-fake_ytdlp = lambda dst: [sys.executable, "-c", f"import time; print('[download] Destination: ' + {str(dst)!r}, flush=True); time.sleep(60)"]
+# jak prawdziwy yt-dlp: sam uruchamia drugi program (ffmpeg), który też musi się skończyć - inaczej zadanie wisi na jego wyjściu
+fake_ytdlp = lambda dst: [sys.executable, "-c", "import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
+                          f"print('[download] Destination: ' + {str(dst)!r}, flush=True); time.sleep(60)"]
 j3 = add_job("test 3", lambda job: run(job, fake_ytdlp(mine), "Test") and [])
 j4 = add_job("test 4", lambda job: run(job, fake_ytdlp(other), "Test") and [])
 assert wait(lambda: mmt.dests.get(j3["id"]) and mmt.dests.get(j4["id"]))
@@ -260,6 +266,9 @@ for trick, safe in (("d:zly.mp3", "d_zly.mp3"), ("a.txt:ukryty.mp3", "a.txt_ukry
     r = c.post("/api/upload", data={"file": (io.BytesIO(b"x"), trick)})
     assert r.json == [{"kind": "audio", "name": safe}], (trick, r.data)
     (DIRS["audio"] / safe).unlink()
+r = c.post("/api/upload", data={"file": (io.BytesIO(b"x"), "a" * 300 + ".mp3")})  # długa nazwa nie gubi końcówki
+assert r.json == [{"kind": "audio", "name": "a" * 150 + ".mp3"}], r.data
+(DIRS["audio"] / r.json[0]["name"]).unlink()
 # pliki z biblioteki w piaskownicy (sandbox), strona programu bez
 (DIRS["audio"] / "_sb.mp3").write_bytes(b"x")
 assert "sandbox" not in c.get("/files/audio/_sb.mp3").headers["Content-Security-Policy"]  # inaczej nie gra w nowej karcie
@@ -294,7 +303,14 @@ phone_c = app.test_client()
 assert c.get("/api/phone").json == {"on": False}
 assert phone_c.get("/api/files", environ_base=tel).status_code == 403  # wyłączone - nic
 assert phone_c.post("/api/phone", json={"on": True}, environ_base=tel, headers={"Origin": "http://localhost"}).status_code == 403
+busy = socket.socket()  # pierwszy port zajęty przez inny program - bierzemy następny
+try:
+    busy.bind(("0.0.0.0", 8100)); busy.listen()
+except OSError:
+    pass  # już jest zajęty
 p = c.post("/api/phone", json={"on": True}).json
+busy.close()
+assert ":8100/" not in p["url"], p["url"]
 key = p["url"].split("?k=")[1]
 assert p["on"] and p["qr"].startswith("data:image/svg+xml") and ":81" in p["url"], p["url"]
 assert phone_c.get("/api/files", environ_base=tel).status_code == 401  # bez klucza
@@ -314,6 +330,20 @@ assert c.get("/").data.decode().count("const LOCAL = '1' === '1'") == 1  # okno 
 c.post("/api/phone", json={"on": False})
 assert phone_c.get("/api/files", environ_base=tel).status_code == 403  # wyłączone - ciasteczko już nic nie daje
 mmt.LOCAL_APP = False
+
+# aplikacja na telefon: bez klucza nic (127.0.0.1 widzą wszystkie aplikacje), nie ma transkrypcji, ustawienia działają
+old = mmt.KEY, mmt.ANDROID, mmt.FORMATS
+mmt.KEY, mmt.ANDROID, mmt.FORMATS = "klucz", "/sdcard/x", ("video", "audio")
+apk = app.test_client()
+assert apk.get("/api/files").status_code == apk.post("/api/delete", json={}).status_code == 401
+assert apk.get("/?k=klucz").status_code == 302 and apk.get("/api/files").status_code == 200
+assert '<body class="android">' in apk.get("/").data.decode()
+assert apk.post("/api/download", json={"url": yt, "format": "text"}).status_code == 400
+assert apk.post("/api/transcribe", json={}).status_code == 404
+assert apk.get("/api/update").json == {"version": None}
+assert apk.post("/api/settings", json={"video": "wzgledna"}).status_code == 400  # wpuszczone, tylko zła ścieżka
+mmt.KEY, mmt.ANDROID, mmt.FORMATS = old
+assert "<body>" in c.get("/").data.decode()
 
 # podgląd szukania po tytule: dane z Deezera i mała okładka tylko z CDN Deezera (bez internetu w teście)
 calls = []
@@ -358,6 +388,24 @@ mmt.unpack_update(zip_of("MULTImediaTOOL/web/a.txt"), d)
 assert (d / "web" / "a.txt").read_bytes() == b"ok"
 shutil.rmtree(d)
 assert c.post("/api/update/install").status_code == 404
+
+# yt-dlp w telefonie (android/ytdlp.py): działa z rozpakowanej paczki, a przerwana aktualizacja nie psuje obecnej wersji
+def ytdlp_zip(path, version):  # udawana paczka: "-U" podmienia własny plik na ten z sieci, a bez sieci urywa zapis
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("yt_dlp/__init__.py", f"def main():\n    import sys\n    print({version!r}, __file__, sys.argv[1:])")
+        z.writestr("__main__.py", "import pathlib, sys\nme = pathlib.Path(sys.argv[0]); net = me.with_name('siec')\n"
+                                  "me.write_bytes(net.read_bytes() if net.exists() else b'urwane'); sys.exit(not net.exists())")
+d = Path(tempfile.mkdtemp())
+shutil.copy(Path(__file__).parent.parent / "android" / "ytdlp.py", d / "yt-dlp")
+ytdlp = lambda *args: subprocess.run([sys.executable, d / "yt-dlp", *args], capture_output=True, text=True)
+ytdlp_zip(d / "yt-dlp.zip", "v1")
+assert ytdlp("-U").returncode == 1 and "v1" in ytdlp("link").stdout
+ytdlp_zip(d / "siec", "v2")
+assert ytdlp("-U").returncode == 0
+r = ytdlp("link")
+assert "v2" in r.stdout and "tmp-" not in r.stdout and "'--windows-filenames', 'link']" in r.stdout, r
+assert str(mmt.BASE) not in r.stdout and len(list(d.glob("yt-dlp-*"))) == 2  # stara wersja znika dopiero przy następnej aktualizacji
+shutil.rmtree(d)
 
 # hasło: złe próby naraz idą po kolei (sekunda każda), dobre przechodzi od razu
 import base64 as b64

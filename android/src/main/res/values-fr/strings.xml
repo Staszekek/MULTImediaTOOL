@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Préparation de l’application. Le premier démarrage est un peu plus long.</string>
+    <string name="start_failed">Impossible de démarrer l’application</string>
+    <string name="retry">Réessayer</string>
+    <string name="working">Téléchargement et conversion</string>
+    <string name="done">Terminé</string>
+    <string name="failed">Échec</string>
+</resources>

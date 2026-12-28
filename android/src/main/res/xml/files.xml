@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tylko stąd aplikacja może przekazać plik innym (ServerService.media) -->
+<paths>
+    <external-path name="pliki" path="Download/" />
+</paths>

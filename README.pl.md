@@ -55,6 +55,8 @@ Linux: `MULTImediaTOOL-linux.zip` z Releases – rozpakuj i wpisz w terminalu `b
 Paczka jest mała (ok. 100 kB), bo to sam program – Pythona, ffmpeg i biblioteki pobiera instalator na Macu
 (potrzebny internet, kilka minut).
 
+Android: `MULTImediaTOOL-android-<wersja>.apk` z Releases (Android 11 lub nowszy, 64-bitowy ARM). Otwórz plik i zezwól na instalowanie z tego źródła. Bez transkrypcji i bez powiadomień o nowych wersjach.
+
 ## Dla programisty
 ```
 web/            program: app.py (serwer + okno), index.html (wygląd), static/ (i18n.js, logo)
@@ -63,6 +65,7 @@ extension/      rozszerzenie przeglądarki ("Załaduj rozpakowane")
 mac/            install.sh i diagnostics.sh dla macOS
 docs/           strona na GitHub Pages; docs/_i18n/ = szablony + tłumaczenia, generate.py składa strony
 build.py        buduje instalator i paczki do dist/
+android/        aplikacja na Androida (budowanie: android/README.md)
 tools/          yt-dlp.exe, deno.exe (nie w gicie)   ffmpeg-*/  whisper-vulkan/  (nie w gicie)
 ```
 - `web/app.py` – serwer (Flask) i okno programu (`--app`, pywebview); `web/index.html` – wygląd.
@@ -86,7 +89,7 @@ tools/          yt-dlp.exe, deno.exe (nie w gicie)   ffmpeg-*/  whisper-vulkan/ 
   - rozszerzenie: `extension/_locales/<kod>/messages.json` (portugalski musi być `pt_BR`).
 - Strona (`docs/`, GitHub Pages): zmieniaj `docs/_i18n/en.html` / `pl.html` i pliki `<kod>.txt` (ponumerowane zdania), potem `python docs/_i18n/generate.py` – przebuduje 12 stron i zatrzyma się, gdy brakuje zdania.
 - Statystyki pobrań: `docs/stats.html` (publiczne liczniki GitHuba, bez linku na stronie).
-- Wydanie: `VERSION` → `python web/test_app.py` → `python build.py` → zip `extension` → commit → `gh release create vX` z plikiem Setup `.exe`, `MULTImediaTOOL-mac.zip`, `MULTImediaTOOL-linux.zip` i `MULTImediaTOOL-extension.zip`. Zmiany bezpieczeństwa – do `SECURITY.md`.
+- Wydanie: `VERSION` → `python web/test_app.py` → `python build.py` → zip `extension` → commit → `gh release create vX` z plikiem Setup `.exe`, `MULTImediaTOOL-mac.zip`, `MULTImediaTOOL-linux.zip`, `MULTImediaTOOL-extension.zip` i plikiem `.apk` na Androida. Zmiany bezpieczeństwa – do `SECURITY.md`.
 
 ## Odpowiedzialne korzystanie
 Program jest narzędziem – za to, co pobierasz, odpowiadasz Ty.

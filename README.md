@@ -55,6 +55,8 @@ Linux: `MULTImediaTOOL-linux.zip` from Releases – unpack, then run `bash insta
 The package is small (about 100 kB) because it's just the app – the installer fetches Python, ffmpeg and libraries on the Mac
 (needs internet, a few minutes). If something doesn't work, `diagnostics.sh` collects everything into one file.
 
+Android: `MULTImediaTOOL-android-<version>.apk` from Releases (Android 11 or newer, 64-bit ARM). Open it and allow installing from this source. No transcription, and no notice about new versions.
+
 ## For developers
 ```
 web/            the app: app.py (server + window), index.html (UI), static/ (i18n.js, logo)
@@ -63,6 +65,7 @@ extension/      browser extension ("Load unpacked")
 mac/            install.sh and diagnostics.sh for macOS
 docs/           GitHub Pages site; docs/_i18n/ = templates + translations, generate.py builds the pages
 build.py        builds the installer and packages into dist/
+android/        the Android app (build steps in android/README.md)
 tools/          yt-dlp.exe, deno.exe (not in git)   ffmpeg-*/  whisper-vulkan/  (not in git)
 ```
 - `web/app.py` – server (Flask) and app window (`--app`, pywebview); `web/index.html` – the UI, written in Polish.
@@ -86,7 +89,7 @@ tools/          yt-dlp.exe, deno.exe (not in git)   ffmpeg-*/  whisper-vulkan/  
   - extension: `extension/_locales/<code>/messages.json` (Portuguese must be `pt_BR`).
 - Website (`docs/`, GitHub Pages): edit `docs/_i18n/en.html` / `pl.html` and the `<code>.txt` files (numbered sentences), then run `python docs/_i18n/generate.py` – it rebuilds all 12 pages and stops if a sentence is missing.
 - Download stats: `docs/stats.html` (public GitHub counters, not linked from the site).
-- Release: bump `VERSION` → `python web/test_app.py` → `python build.py` → zip `extension` → commit → `gh release create vX` with the Setup `.exe`, `MULTImediaTOOL-mac.zip`, `MULTImediaTOOL-linux.zip` and `MULTImediaTOOL-extension.zip`. Security changes go to `SECURITY.md`.
+- Release: bump `VERSION` → `python web/test_app.py` → `python build.py` → zip `extension` → commit → `gh release create vX` with the Setup `.exe`, `MULTImediaTOOL-mac.zip`, `MULTImediaTOOL-linux.zip`, `MULTImediaTOOL-extension.zip` and the Android `.apk`. Security changes go to `SECURITY.md`.
 
 ## Responsible use
 The app is a tool – you're responsible for what you download.

@@ -20,3 +20,6 @@ settings.tmp
 # notatki z audytów - tylko lokalnie
 plans/
 logo-propozycje/
+# aplikacja na Androida: zbudowane pliki
+android/build/
+android/.gradle/

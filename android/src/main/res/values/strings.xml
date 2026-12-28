@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Getting things ready. The first start takes a little longer.</string>
+    <string name="start_failed">The app could not start</string>
+    <string name="retry">Try again</string>
+    <string name="working">Downloading and converting</string>
+    <string name="done">Done</string>
+    <string name="failed">Failed</string>
+</resources>

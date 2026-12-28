@@ -83,3 +83,7 @@
 82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Un pacchetto piccolo: Python e ffmpeg li scarica l’installer da solo
 83|Funziona su Linux?
 84|Sì: Ubuntu, Debian, Mint, Fedora, Arch e openSUSE. Scarica il pacchetto per Linux, estrailo ed esegui <code>bash install.sh</code> nel terminale.
+85|Android 11 o successivo. Video e MP3, senza trascrizione. Le nuove versioni sono su questa pagina
+86|<td>File .apk</td>
+87|Funziona su Android?
+88|Sì – sui telefoni con Android 11 o successivo e processore ARM a 64 bit, cioè quasi tutti quelli attuali. Scarica il file .apk, aprilo e consenti l’installazione da questa fonte quando il telefono lo chiede. L’app scarica video e MP3, ma non trascrive la voce in testo e non avvisa delle nuove versioni: cercale su questa pagina.

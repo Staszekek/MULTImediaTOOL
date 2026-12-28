@@ -83,3 +83,7 @@
 82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Malý balíček – Python a ffmpeg si instalátor stáhne sám
 83|Funguje na Linuxu?
 84|Ano – Ubuntu, Debian, Mint, Fedora, Arch a openSUSE. Stáhněte balíček pro Linux, rozbalte ho a v terminálu spusťte <code>bash install.sh</code>.
+85|Android 11 nebo novější. Videa a MP3, bez přepisu. Nové verze hledejte na této stránce
+86|<td>Soubor .apk</td>
+87|Funguje to na Androidu?
+88|Ano – na telefonech s Androidem 11 nebo novějším a 64bitovým procesorem ARM, tedy téměř na všech současných. Stáhněte soubor .apk, otevřete ho a povolte instalaci z tohoto zdroje, až se telefon zeptá. Aplikace stahuje videa a MP3, ale nepřevádí řeč na text a neupozorňuje na nové verze – hledejte je na této stránce.

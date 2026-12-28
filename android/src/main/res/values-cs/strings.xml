@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Připravuji aplikaci. První spuštění trvá o něco déle.</string>
+    <string name="start_failed">Aplikaci se nepodařilo spustit</string>
+    <string name="retry">Zkusit znovu</string>
+    <string name="working">Stahování a převod</string>
+    <string name="done">Hotovo</string>
+    <string name="failed">Nepodařilo se</string>
+</resources>

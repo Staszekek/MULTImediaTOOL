@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+// numer ten sam co w programie na komputer: 1.8.8 -> versionCode 10808
+def (all, major, minor, patch) = (file('../web/app.py').getText('UTF-8') =~ /(?m)^VERSION = "(\d+)\.(\d+)\.(\d+)"/)[0]
+def keys = findProperty('klucz')  // folder z kluczem podpisu (README.md); poza repozytorium
+
+android {
+    namespace 'io.github.staszekek.multimediatool'
+    compileSdk 34
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'io.github.staszekek.multimediatool'
+        minSdk 30  // od Androida 11 zapis w Pobranych nie wymaga żadnej zgody
+        targetSdk 34
+        versionName "$major.$minor.$patch"
+        versionCode major.toInteger() * 10000 + minor.toInteger() * 100 + patch.toInteger()
+    }
+    splits.abi { enable true; reset(); include 'arm64-v8a', 'x86_64' }  // telefony i emulator; osobne pliki, bo każdy ma ok. 60 MB
+    packaging.jniLibs { useLegacyPackaging true; keepDebugSymbols += '**/*.so' }  // to programy (python, ffmpeg) i ich ZIP-y, muszą leżeć na dysku
+    if (keys) signingConfigs {
+        release {
+            storeFile file("$keys/klucz.p12")
+            storePassword file("$keys/haslo.txt").text.trim()
+            keyAlias 'mmt'
+            keyPassword storePassword
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.findByName('release') } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('program')
+}
+
+dependencies {
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'  // Python i yt-dlp dla Androida
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+    implementation 'androidx.core:core:1.8.0'  // FileProvider - "Udostępnij" i "Otwórz"
+}
+
+def pip = tasks.register('pip', Exec) {
+    def site = layout.buildDirectory.dir('site')
+    inputs.file 'requirements.txt'
+    outputs.dir site
+    commandLine 'pip3', 'install', '-q', '--no-compile', '--upgrade', '--root-user-action=ignore', '--target', site.get().asFile, '-r', file('requirements.txt')
+}
+
+// program z komputera w jednym pliku app.zip; aplikacja rozpakowuje go przy pierwszym starcie i po aktualizacji
+def program = tasks.register('program', Zip) {
+    from('..') { include 'LICENSE', 'THIRD-PARTY-LICENSES.txt', 'web/app.py', 'web/index.html', 'web/static/**' }
+    from(pip) { into 'site'; exclude '**/*.so', 'bin/**' }  // skompilowane dodatki są dla komputera, który buduje; działa też bez nich
+    from('ytdlp.py') { into 'tools'; rename { 'yt-dlp' } }
+    includeEmptyDirs = false
+    archiveFileName = 'app.zip'
+    destinationDirectory = layout.buildDirectory.dir('program')
+}
+tasks.named('preBuild') { dependsOn program }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Uygulama hazırlanıyor. İlk açılış biraz daha uzun sürer.</string>
+    <string name="start_failed">Uygulama başlatılamadı</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="working">İndirme ve dönüştürme</string>
+    <string name="done">Bitti</string>
+    <string name="failed">Başarısız</string>
+</resources>
