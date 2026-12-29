@@ -82,10 +82,10 @@ EN = [  # zdania z en.html, które tłumaczymy (z otaczającym kodem tam, gdzie 
     'Does it work on Linux?',
     'Yes – Ubuntu, Debian, Mint, Fedora, Arch and openSUSE. Download the Linux package, unpack it and run <code>bash install.sh</code> in a terminal.',
     # Android (85-88)
-    "Android 11 or newer. Videos and MP3s, no transcription. Check this page for new versions",
+    "Android 11 or newer. Videos and MP3s, no transcription",
     "<td>.apk file</td>",
     "Does it work on Android?",
-    "Yes – on phones with Android 11 or newer and a 64-bit ARM processor, so almost every current one. Download the .apk file, open it and allow installing from this source when the phone asks. The app downloads videos and MP3s, but it does not transcribe speech to text and does not tell you about new versions – check this page for them.",
+    "Yes – on phones with Android 11 or newer and a 64-bit ARM processor, so almost every current one. Download the .apk file, open it and allow installing from this source when the phone asks. The app downloads videos and MP3s, but it does not transcribe speech to text. Videos show up in your gallery.",
 ]
 # strona główna (angielska) przenosi na język przeglądarki - tylko póki ktoś sam nie wybrał języka z menu
 REDIRECT = """<script>

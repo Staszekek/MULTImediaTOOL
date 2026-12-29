@@ -34,6 +34,7 @@ Testy wszystkich powyższych są w `web/test_app.py` (`python web/test_app.py` �
 
 ## Historia poprawek
 
+- **1.8.9** – prywatność. **Wyciek adresu**: przy proxy innym niż `http://` (np. SOCKS) ffmpeg łączył się z pominięciem proxy przy pobieraniu fragmentu i niektórych transmisji; teraz jest zatrzymywany, a fragment odrzucany z komunikatem. Lista zadań z linkami żyje tylko w pamięci (stary `history.json` jest usuwany), `log.txt` obejmuje tylko ostatnie uruchomienie, a powiadomienia nie zawierają linków. Z pobranych plików znikają link źródłowy, opis i podpisy serwisu.
 - **1.7.0** – podgląd wyszukiwania: program pyta Deezera o tytuły, które wpiszesz (jak przy pobieraniu), a okładki ściąga tylko z serwerów Deezera (`*.dzcdn.net`), najwyżej 30 tytułów naraz. Czyszczenie starych plików usuwa pojedynczo przez to samo zabezpieczone `/api/delete` i pyta wcześniej. Panel statystyk (`docs/stats.html`) czyta tylko publiczne liczniki pobrań z GitHuba – program nic nie wysyła.
 - **1.6.0** – „Dostęp z telefonu” (Ustawienia): drugi serwer na sieć domową tylko po włączeniu, z kluczem z kodu QR. Poprawka: ukryte wiersze ustawień (np. format muzyki na Macu) nie pokazują się na Windowsie.
 - **1.5.0** – sprawdzanie nowej wersji (jedno zapytanie do `api.github.com` przy otwarciu programu – GitHub widzi wtedy Twój adres IP, nic więcej nie jest wysyłane). Dwa zadania naraz i 3 utwory playlisty naraz; transkrypcja dalej pojedynczo.

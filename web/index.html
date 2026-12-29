@@ -832,7 +832,7 @@ async function refreshJobs() {
   for (const j of jobs) {
     if (!autoJobs.has(j.id) || j.status === 'w trakcie' || j.status === 'w kolejce') continue;
     autoJobs.delete(j.id); saveAuto();
-    if (j.status === 'gotowe' && (j.folder || ANDROID && j.files.length)) toast('Gotowe – zapisano w Pobranych');
+    if (j.status === 'gotowe' && (j.folder || ANDROID && j.files.length)) toast(ANDROID && j.files[0]?.kind === 'video' ? 'Gotowe – film jest w galerii' : 'Gotowe – zapisano w Pobranych');
     else if (j.status === 'gotowe') { const zip = jobZip(j); zip ? saveUrl(zip) : j.files.forEach(f => saveUrl(fileUrl(f.kind, f.name) + '?dl=1')); toast(j.files.length ? 'Gotowe – pobieram na urządzenie' : 'Gotowe'); }
     else if (j.status === 'błąd') toast('Zadanie nie powiodło się', true);
   }

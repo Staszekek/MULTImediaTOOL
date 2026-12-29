@@ -100,7 +100,7 @@ mmt.on_job_done = None
 # tagi, tekst i okładka (MP3 dla Windows, M4A dla Maca) - czytane z powrotem z pliku
 import subprocess, tempfile
 from pathlib import Path
-from mutagen.id3 import ID3
+from mutagen.id3 import COMM, ID3, TDRC, TXXX, WOAF
 from mutagen.mp4 import MP4
 tmpd = Path(tempfile.mkdtemp())
 jpg = tmpd / "c.jpg"
@@ -111,6 +111,19 @@ for ext in ("mp3", "m4a"):
     subprocess.run([mmt.FFMPEG, "-v", "error", "-f", "lavfi", "-i", "sine=d=1", *mmt.CODEC[ext], str(f)], check=True)
     mmt.write_tags(f, {"artist": "Sanah", "title": "Szampan", "album": "Królowa dram", "cover": "http://x/c.jpg",
                        "lyrics": "Linia 1 ąę\nLinia 2"}, 3)
+    # skąd pobrano: link, komentarz i cudze identyfikatory znikają, rok i reszta zostają
+    if ext == "mp3":
+        tags = ID3(f)
+        for x in (COMM(encoding=3, lang="eng", desc="", text="https://zrodlo.test/x"), TXXX(encoding=3, desc="purl", text="https://zrodlo.test/x"),
+                  WOAF(url="https://zrodlo.test/x"), TDRC(encoding=3, text="2005")):
+            tags.add(x)
+        tags.save(f)
+    else:
+        tags = MP4(f)
+        tags["\xa9cmt"] = tags["desc"] = ["https://zrodlo.test/x"]; tags["\xa9day"] = ["2005"]
+        tags.save()
+    mmt.clean_tags(f)
+    assert b"zrodlo.test" not in f.read_bytes() and str((MP4(f)["\xa9day"] if ext == "m4a" else ID3(f)["TDRC"].text)[0]) == "2005"
     if ext == "mp3":
         tags = ID3(f)
         assert tags.version[:2] == (2, 3) and str(tags["TPE1"]) == "Sanah" and str(tags["TRCK"]) == "3", tags
@@ -120,6 +133,16 @@ for ext in ("mp3", "m4a"):
         assert tags["\xa9nam"] == ["Szampan"] and tags["\xa9lyr"][0].startswith("Linia 1") and tags["trkn"] == [(3, 0)] and tags["covr"]
 mmt.fetch = mmt_fetch
 shutil.rmtree(tmpd)
+
+# telefon: gotowy film trafia do galerii; ten sam drugi raz się nie powiela, inny o tej samej nazwie niczego nie nadpisuje
+work, video = Path(tempfile.mkdtemp()), mmt.DIRS["video"]
+mmt.DIRS["video"] = work / "galeria"
+for data, name in ((b"a", "f.mp4"), (b"a", "f.mp4"), (b"bb", "f (2).mp4")):
+    (work / "f.mp4").write_bytes(data)
+    dst = mmt.to_gallery(work / "f.mp4", work)
+    assert dst.name == name and dst.read_bytes() == data
+mmt.DIRS["video"] = video
+shutil.rmtree(work)
 
 # szukanie po tytułach i rozpoznawanie składanek
 assert mmt.search_tracks(["Sanah - Szampan (Official Video)", "Nostalgia"])[1] == [
@@ -170,11 +193,20 @@ try:
     # proxy: zły adres odrzucony; dobry trafia do yt-dlp i programów; SOCKS blokuje bezpośrednie połączenia; puste = bez proxy
     assert c.post("/api/settings", json={"proxy": "--exec calc"}).status_code == 400
     assert c.post("/api/settings", json={"proxy": "socks5h://127.0.0.1:9050"}).json["proxy"] == "socks5h://127.0.0.1:9050"
-    assert mmt.proxy_args() == ["--proxy", "socks5h://127.0.0.1:9050"] and mmt.ENV["HTTPS_PROXY"] == "socks5h://127.0.0.1:9050"
+    assert mmt.proxy_args()[:2] == ["--proxy", "socks5h://127.0.0.1:9050"] and mmt.ENV["HTTPS_PROXY"] == "socks5h://127.0.0.1:9050"
     try:
         mmt.fetch("https://example.com"); assert False, "SOCKS: połączenie poszło bez proxy"
     except mmt.urllib.error.URLError:
         pass
+    # ffmpeg pomija każde proxy oprócz http:// i łączy się wprost: wtedy jest zatrzymany, a fragment odrzucony od razu
+    for p, leaks in (("socks5h://127.0.0.1:9050", True), ("https://127.0.0.1:9", True), ("http://127.0.0.1:9", False)):
+        c.post("/api/settings", json={"proxy": p})
+        assert ("ffmpeg_i:-http_proxy http://127.0.0.1:9" in mmt.proxy_args()) == leaks
+    c.post("/api/settings", json={"proxy": "socks5h://127.0.0.1:9050"})
+    try:
+        mmt.step_download({}, "https://example.com/x", section="0:01-0:02"); assert False, "fragment poszedł bez proxy"
+    except mmt.JobFailed as e:
+        assert "proxy" in str(e)
     assert c.post("/api/settings", json={"proxy": ""}).json["proxy"] == "" and mmt.proxy_args() == []
     assert mmt.ENV.get("HTTPS_PROXY") == mmt.os.environ.get("HTTPS_PROXY")
 finally:
@@ -191,9 +223,8 @@ assert c.get("/api/version", headers=ext).headers["Access-Control-Allow-Origin"]
 assert "Access-Control-Allow-Origin" not in c.get("/api/version", headers={"Origin": "https://zla-strona.pl"}).headers
 assert "Access-Control-Allow-Origin" not in c.get("/api/files", headers=ext).headers
 
-# historia przetrwa restart; numery zadań się nie powtarzają; przerwane trwające są oznaczone
-saved = mmt.load_history()
-assert {j["id"] for j in saved} >= {blockers[0]["id"], j2["id"], j3["id"]}
+# lista zadań (linki, dziennik) nie trafia na dysk; numery zadań się nie powtarzają
+assert not list(mmt.DATA.glob("histor*"))
 j4 = add_job("test 4", lambda job: (gate.wait(0), [])[1])
 assert j4["id"] > j3["id"]
 assert c.post("/api/jobs/clear").status_code == 200
@@ -340,7 +371,10 @@ assert apk.get("/?k=klucz").status_code == 302 and apk.get("/api/files").status_
 assert '<body class="android">' in apk.get("/").data.decode()
 assert apk.post("/api/download", json={"url": yt, "format": "text"}).status_code == 400
 assert apk.post("/api/transcribe", json={}).status_code == 404
-assert apk.get("/api/update").json == {"version": None}
+mmt._latest[:] = ["99.0.0"]
+assert apk.get("/api/update").json == {"version": "99.0.0", "self_update": False}  # tylko powiadamia; paczka z Linuksa nie dla telefonu
+assert apk.post("/api/update/install").status_code == 404
+mmt._latest.clear()
 assert apk.post("/api/settings", json={"video": "wzgledna"}).status_code == 400  # wpuszczone, tylko zła ścieżka
 mmt.KEY, mmt.ANDROID, mmt.FORMATS = old
 assert "<body>" in c.get("/").data.decode()

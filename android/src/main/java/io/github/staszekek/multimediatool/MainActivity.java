@@ -242,7 +242,7 @@ public class MainActivity extends Activity {
 
         /** false = pliku już nie ma (usunięty poza aplikacją), strona odświeży listę. */
         private boolean send(String action, String kind, String name) {
-            File file = new File(ServerService.media, kind + "/" + name);
+            File file = kind.equals("video") ? new File(ServerService.gallery, name) : new File(ServerService.media, kind + "/" + name);
             if (!file.isFile()) return false;
             Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", file);
             String type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substring(name.lastIndexOf('.') + 1).toLowerCase());

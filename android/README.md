@@ -9,7 +9,7 @@ Python, yt-dlp, ffmpeg i QuickJS dostarcza biblioteka [youtubedl-android](https:
 
 - Android 11 lub nowszy. Pobieranie wideo i MP3, wyszukiwanie po tytule, fragmenty, albumy i playlisty, okładki, tagi i teksty.
 - „Udostępnij" w innej aplikacji → MULTImediaTOOL: link trafia prosto do pola.
-- Pliki leżą w `Pobrane/MULTImediaTOOL`. Pobieranie trwa dalej po wyjściu z aplikacji, postęp widać w powiadomieniu.
+- Filmy leżą w `Movies/MULTImediaTOOL` (galeria pokazuje je jako album), muzyka w `Pobrane/MULTImediaTOOL/audio`. Pobieranie trwa dalej po wyjściu z aplikacji, postęp widać w powiadomieniu.
 - Nie ma transkrypcji.
 - Sprawdzone na wirtualnym telefonie z Androidem 14 i na prawdziwym telefonie. Na telefonie ze stronami pamięci 16 KB ffmpeg może nie ruszyć:
   dołączone do niego biblioteki libwebp są wyrównane do 4 KB.

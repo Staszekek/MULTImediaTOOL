@@ -31,7 +31,8 @@ Program na Windows (oraz strona do uruchomienia na serwerze domowym), który:
 - szuka piosenek po samym tytule (bez linku, kilka naraz – każdy w nowej linii) i przed pobraniem pokazuje znalezione okładki,
 - dzieli składanki (pełne albumy, mixy z rozdziałami) na osobne utwory,
 - zachowuje oficjalne napisy PL/EN w pliku MP4,
-- pobiera tylko fragment nagrania, kilka linków naraz; zadania można anulować, historia zostaje po zamknięciu,
+- pobiera tylko fragment nagrania, kilka linków naraz; zadania można anulować,
+- nie zapisuje historii na dysku; w plikach zostaje tytuł, autor, data i okładka, ale nie link, z którego pochodzą,
 - biblioteka z odtwarzaczem, okładkami płyt, wyszukiwaniem, sortowaniem, rozmiarem plików i czyszczeniem starych; foldery zapisu do ustawienia w programie; pliki można przeciągnąć na okno, żeby dodać, zamienić na MP3 albo przepisać na tekst,
 - dwa zadania naraz (transkrypcja zawsze pojedynczo); program sam powie, gdy wyjdzie nowa wersja,
 - zamknięcie okna w trakcie pobierania chowa program przy zegarku – pobieranie trwa dalej,
@@ -55,7 +56,7 @@ Linux: `MULTImediaTOOL-linux.zip` z Releases – rozpakuj i wpisz w terminalu `b
 Paczka jest mała (ok. 100 kB), bo to sam program – Pythona, ffmpeg i biblioteki pobiera instalator na Macu
 (potrzebny internet, kilka minut).
 
-Android: `MULTImediaTOOL-android-<wersja>.apk` z Releases (Android 11 lub nowszy, 64-bitowy ARM). Otwórz plik i zezwól na instalowanie z tego źródła. Bez transkrypcji i bez powiadomień o nowych wersjach.
+Android: `MULTImediaTOOL-android-<wersja>.apk` z Releases (Android 11 lub nowszy, 64-bitowy ARM). Otwórz plik i zezwól na instalowanie z tego źródła. Filmy widać w galerii. Bez transkrypcji.
 
 ## Dla programisty
 ```

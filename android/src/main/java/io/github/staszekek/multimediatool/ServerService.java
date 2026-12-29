@@ -49,7 +49,8 @@ import java.util.zip.ZipInputStream;
  * Działa, dopóki aplikacja jest na ekranie albo trwa zadanie - wtedy z powiadomieniem, żeby Android go nie zamknął.
  */
 public class ServerService extends Service {
-    static volatile File media;       // zwykły folder w Pobranych: pliki widać w galerii, odtwarzaczach i menedżerze plików
+    static volatile File media;       // zwykły folder w Pobranych: muzykę widać w odtwarzaczach i menedżerze plików
+    static volatile File gallery;     // filmy: folder w Movies, galeria pokazuje go jako album
     static volatile String url;       // adres strony, gdy serwer odpowiada
     static volatile String error;     // koniec dziennika, gdy serwer padł
     static volatile boolean visible;  // aplikacja jest na ekranie
@@ -106,6 +107,7 @@ public class ServerService extends Service {
             server = launch(this, prepare(this), port, key, log);
             String home = "http://127.0.0.1:" + port;
             while (server.isAlive() && !answers(home, key)) Thread.sleep(100);
+            scan(gallery);  // filmy przeniesione z Pobranych (move_to_gallery w web/app.py)
             long used = SystemClock.elapsedRealtime();
             boolean busy = false;
             while (server.isAlive()) {
@@ -154,6 +156,16 @@ public class ServerService extends Service {
         stopSelf(lastStart);  // nie zatrzyma usługi, jeśli aplikacja właśnie poprosiła o nowy start
     }
 
+    /** Zgłasza filmy galerii: sama nie zauważa plików zapisanych prosto do folderu. */
+    private void scan(File folder) {
+        File[] inside = folder.listFiles();
+        if (inside == null) return;
+        for (File f : inside) {
+            if (f.isDirectory()) scan(f);
+            else android.media.MediaScannerConnection.scanFile(this, new String[]{f.getPath()}, null, null);
+        }
+    }
+
     private void rest() {
         stopForeground(STOP_FOREGROUND_REMOVE);
         foreground = false;
@@ -182,12 +194,14 @@ public class ServerService extends Service {
                 busy = true;
                 active.add(id);
                 if (status.equals("w trakcie")) progress = Math.max(progress, (int) job.optDouble("progress", -1));
-            } else if (active.remove(id) && !visible && !status.equals("anulowane")) {
+            } else if (active.remove(id)) {
+                scan(gallery);
+                if (visible || status.equals("anulowane")) continue;
                 JSONArray files = job.getJSONArray("files");
                 boolean ok = status.equals("gotowe") && files.length() > 0;
-                File file = new File(ok ? files.getJSONObject(0).getString("name") : job.getString("title"));
+                File file = new File(ok ? files.getJSONObject(0).getString("name") : "");
                 String album = files.length() > 1 ? file.getParent() : null;
-                String text = !ok ? job.getString("title") : album != null ? album : file.getName();
+                String text = !ok ? job.getString("title").split(": ")[0] : album != null ? album : file.getName();
                 notifications.notify(100 + id, note(ok ? R.string.done : R.string.failed).setContentText(text).setAutoCancel(true).build());
             }
         }
@@ -268,13 +282,13 @@ public class ServerService extends Service {
         env.put("TMPDIR", tmp.getPath());
         env.put("XDG_CACHE_HOME", c.getCacheDir().getPath());
         env.put("MMT_ANDROID", media.getPath());
+        env.put("MMT_GALLERY", gallery.getPath());
         env.put("MMT_KEY", key);
         env.put("PORT", String.valueOf(port));
         Process p = b.start();
         new Thread(() -> {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
                 for (String line; (line = r.readLine()) != null; ) {
-                    Log.i(TAG, line);
                     synchronized (log) {
                         log.add(line);
                         if (log.size() > 15) log.remove();  // tyle mieści ekran błędu
@@ -286,7 +300,7 @@ public class ServerService extends Service {
         return p;
     }
 
-    /** Po instalacji i każdej aktualizacji rozpakowuje program na nowo; ustawienia, historia i yt-dlp zostają. */
+    /** Po instalacji i każdej aktualizacji rozpakowuje program na nowo; ustawienia i yt-dlp zostają. */
     private static synchronized File prepare(Context c) throws Exception {
         YoutubeDL.getInstance().init(c);  // rozpakowuje Pythona, FFmpeg.init - biblioteki ffmpeg
         FFmpeg.getInstance().init(c);
@@ -294,12 +308,14 @@ public class ServerService extends Service {
         File tools = new File(app, "tools");
         SharedPreferences prefs = c.getSharedPreferences("app", MODE_PRIVATE);
         File downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        File movies = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES);  // stąd filmy bierze galeria
         if (!prefs.contains("folder")) {  // każda instalacja ma swój: plików z poprzedniej Android nie da ani otworzyć, ani nadpisać
             String name = TAG;
-            for (int n = 2; new File(downloads, name).exists(); n++) name = TAG + " " + n;
+            for (int n = 2; new File(downloads, name).exists() || new File(movies, name).exists(); n++) name = TAG + " " + n;
             prefs.edit().putString("folder", name).commit();
         }
         media = new File(downloads, prefs.getString("folder", TAG));
+        gallery = new File(movies, prefs.getString("folder", TAG));
         long version = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
         if (prefs.getLong("version", 0) != version) {
             delete(new File(app, "web"));

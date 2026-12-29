@@ -83,7 +83,7 @@
 82|Ubuntu, Debian, Mint, Fedora, Arch, openSUSE. Een klein pakket – Python en ffmpeg haalt het installatieprogramma zelf op
 83|Werkt het op Linux?
 84|Ja – Ubuntu, Debian, Mint, Fedora, Arch en openSUSE. Download het Linux-pakket, pak het uit en voer <code>bash install.sh</code> uit in een terminal.
-85|Android 11 of nieuwer. Video’s en MP3’s, zonder transcriptie. Nieuwe versies vind je op deze pagina
+85|Android 11 of nieuwer. Video’s en MP3’s, zonder transcriptie
 86|<td>.apk-bestand</td>
 87|Werkt het op Android?
-88|Ja – op telefoons met Android 11 of nieuwer en een 64-bits ARM-processor, dus op bijna alle huidige. Download het .apk-bestand, open het en sta installeren vanuit deze bron toe wanneer de telefoon daarom vraagt. De app downloadt video’s en MP3’s, maar zet geen spraak om in tekst en meldt geen nieuwe versies – kijk daarvoor op deze pagina.
+88|Ja – op telefoons met Android 11 of nieuwer en een 64-bits ARM-processor, dus op bijna alle huidige. Download het .apk-bestand, open het en sta installeren vanuit deze bron toe wanneer de telefoon daarom vraagt. De app downloadt video’s en MP3’s, maar zet geen spraak om in tekst. De video’s staan in je galerij.

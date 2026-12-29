@@ -49,7 +49,8 @@ DATA = BASE if writable(BASE) else Path.home() / "MULTImediaTOOL"
 ANDROID = os.environ.get("MMT_ANDROID")
 KEY = os.environ.get("MMT_KEY")
 MEDIA = Path(ANDROID or DATA)
-DIRS = {"video": MEDIA / "video", "audio": MEDIA / "audio", "text": DATA / "transcribed"}
+GALLERY = os.environ.get("MMT_GALLERY")  # telefon: folder na filmy, który widzi galeria
+DIRS = {"video": Path(GALLERY) if GALLERY else MEDIA / "video", "audio": MEDIA / "audio", "text": DATA / "transcribed"}
 for d in DIRS.values():
     d.mkdir(parents=True, exist_ok=True)
 
@@ -74,7 +75,7 @@ FORMATS = ("video", "audio") if ANDROID else ("video", "audio", "text")  # na te
 LEN = "s" if os.name == "nt" else "B"  # limit długości nazwy pliku: Windows liczy znaki, reszta bajty (litera japońska to 3)
 
 PASSWORD = os.environ.get("MMT_PASSWORD")
-VERSION = "1.8.8"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
+VERSION = "1.8.9"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
 LOCAL_APP = "--app" in sys.argv  # program na tym komputerze (okno), a nie serwer dla telefonów
 MAC = sys.platform == "darwin"
 
@@ -211,40 +212,35 @@ def audio_ext():
     return "m4a" if MAC and settings.get("audio_format") == "m4a" else "mp3"
 
 
+def move_to_gallery():
+    """Do 1.8.8 filmy na telefonie leżały w Pobranych, gdzie galeria ich nie pokazywała."""
+    old = MEDIA / "video"
+    for f in [p for p in old.rglob("*") if p.suffix.lower() in VIDEO_EXTS]:
+        dst = DIRS["video"] / f.relative_to(old)
+        try:
+            if not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                f.rename(dst)
+        except OSError as e:
+            print("galeria:", e.strerror, flush=True)  # film zostaje tam, gdzie był
+
+
+if GALLERY:
+    move_to_gallery()
+
 app = Flask(__name__)
 
 # ---------------- kolejka zadań (2 naraz; transkrypcja zawsze pojedynczo, żeby nie zarżnąć CPU/GPU) ----------------
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # bez wyskakujących konsol
 ACTIVE = ("w trakcie", "w kolejce")
-HISTORY = data_file("history.json", "historia.json")
-history_lock = threading.Lock()
-
-
-def load_history():
-    """Zadania z poprzedniego uruchomienia; te przerwane zamknięciem programu oznaczamy jako przerwane."""
+jobs = []  # lista zadań (z linkami i dziennikiem) żyje tylko w pamięci - po zamknięciu programu nie zostaje po niej ślad
+for _old in ("history.json", "history.tmp", "historia.json", "historia.tmp"):  # do 1.8.8 historia leżała na dysku
     try:
-        saved = json.loads(HISTORY.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
-    for j in saved:
-        if j["status"] in ACTIVE:
-            j["status"] = "przerwane"
-    return saved
-
-
-def save_history():
-    with history_lock:
-        try:
-            tmp = HISTORY.with_suffix(".tmp")
-            tmp.write_text(json.dumps([{**j, "log": j["log"][-40:]} for j in jobs], ensure_ascii=False), encoding="utf-8")
-            os.replace(tmp, HISTORY)
-        except OSError:
-            pass  # historia to wygoda - brak zapisu nie może zatrzymać pobierania
-
-
-jobs = load_history()
+        (DATA / _old).unlink(missing_ok=True)
+    except OSError:
+        pass
 job_queue = queue.Queue()
-job_ids = itertools.count(max((j["id"] for j in jobs), default=0) + 1)  # nowe numery nie powtarzają starych
+job_ids = itertools.count(int(time.time()))  # po ponownym uruchomieniu numery się nie powtarzają (strona pamięta swoje)
 procs = {}  # id zadania -> trwające procesy (osobno, bo zadanie idzie do JSON-a); kilka, gdy utwory idą równolegle
 dests = {}  # id zadania -> pliki, które yt-dlp właśnie zapisuje (po anulowaniu sprzątamy tylko swoje .part)
 JOB_WORKERS, TRACK_WORKERS = 2, 3  # zadania naraz / utwory playlisty naraz (więcej = YouTube zaczyna blokować)
@@ -268,7 +264,6 @@ def add_job(title, work):
     for j in finished[:max(0, len(jobs) - 30)]:
         jobs.remove(j)
     job_queue.put((job, work))
-    save_history()
     return job
 
 
@@ -385,7 +380,6 @@ def worker():
         if job.get("cancel"):  # anulowane jeszcze w kolejce
             continue
         job["status"], job["started"] = "w trakcie", time.time()
-        save_history()
         try:
             job["files"] = [as_file(p) for p in work(job)]
             job["status"] = "gotowe"
@@ -396,7 +390,6 @@ def worker():
             job["log"].append(str(e))
             job["status"] = "błąd"
         dests.pop(job["id"], None)
-        save_history()
         if on_job_done:
             try:
                 on_job_done(job)
@@ -421,11 +414,40 @@ def loud():
     return settings.get("loudnorm", True)  # wyłącznik w Ustawieniach
 
 
+# W pliku zostaje tytuł, autor, data i okładka. Znika to, co mówi, skąd i kiedy go pobrano: link, opis (pełen linków),
+# kategoria serwisu i jego podpisy w ścieżkach ("ISO Media file produced by ...").
+META_ARGS = ["--embed-metadata", "--no-mtime",
+             "--parse-metadata", ":(?P<meta_purl>)(?P<meta_comment>)(?P<meta_description>)(?P<meta_synopsis>)",
+             "--parse-metadata", "%(genre|)s:(?P<meta_genre>.*)"]
+META_PPA = "Metadata:-metadata creation_time= -metadata:s creation_time= -metadata:s handler_name= -metadata:s vendor_id="
+# Tagi, które zostają w muzyce (ID3 i MP4); reszta - linki, komentarze, identyfikatory z cudzych plików - znika.
+KEEP_TAGS = {"TIT2", "TPE1", "TPE2", "TALB", "TRCK", "TPOS", "TDRC", "TYER", "TCON", "TCOM", "APIC", "USLT", "CHAP", "CTOC",
+             "\xa9nam", "\xa9ART", "aART", "\xa9alb", "trkn", "disk", "\xa9day", "\xa9gen", "\xa9wrt", "covr", "\xa9lyr"}
+
+
+def clean_tags(path):
+    """Zostawia w pliku tylko tagi z KEEP_TAGS. Pliku, którego nie umiemy odczytać, nie ruszamy."""
+    from mutagen import File, MutagenError
+    try:
+        f = File(path)
+        if f is None or not f.tags or path.suffix not in (".mp3", ".m4a", ".mp4"):
+            return
+        for key in [k for k in f.tags if k[:4] not in KEEP_TAGS]:
+            del f.tags[key]
+        if path.suffix == ".mp3":
+            f.tags.update_to_v23()  # inaczej rok ginie przy zapisie w starszej wersji tagów
+            f.save(v2_version=3)
+        else:
+            f.save()
+    except MutagenError as e:
+        print("tagi:", type(e).__name__, flush=True)
+
+
 def audio_args(ext):
     """Najlepsza jakość, równa głośność, tytuł/wykonawca i okładka przycięta do kwadratu (jak w telefonie i w aucie)."""
     return ["-x", "--audio-format", ext, "--audio-quality", "0",
             "--ppa", "ExtractAudio:" + " ".join(CODEC[ext] + (LOUDNORM if loud() else [])),
-            "--embed-metadata", "--embed-thumbnail", "--convert-thumbnails", "jpg",
+            *META_ARGS, "--ppa", META_PPA, "--embed-thumbnail", "--convert-thumbnails", "jpg",
             "--ppa", 'ThumbnailsConvertor:-vf "crop=min(iw\\,ih):min(iw\\,ih)"']
 
 
@@ -501,6 +523,7 @@ def write_tags(path, t, number=None):
         if cover:
             tags["covr"] = [MP4Cover(cover, imageformat=MP4Cover.FORMAT_JPEG)]
         tags.save()
+    clean_tags(path)
 
 
 def song_from_title(text):
@@ -577,7 +600,11 @@ def net_open(req, timeout=30):
 
 
 def proxy_args():
-    return ["--proxy", p] if (p := settings.get("proxy")) else []
+    if not (p := settings.get("proxy")):
+        return []
+    # ffmpeg (fragmenty, transmisje) zna tylko proxy http://, a innego nie zgłasza, tylko łączy się wprost i zdradza adres.
+    # Martwe proxy zatrzymuje go, zanim to zrobi.
+    return ["--proxy", p] + ([] if p.startswith("http://") else ["--downloader-args", "ffmpeg_i:-http_proxy http://127.0.0.1:9"])
 
 
 def fetch(url, raw=False, headers=UA):
@@ -601,35 +628,53 @@ def apple_podcast(url):
     return hit["episodeUrl"], hit["trackName"]
 
 
+def to_gallery(path, root):
+    """Gotowy film -> folder galerii. Ten sam (nazwa i rozmiar) już tam jest = zostaje jeden; inny o tej samej nazwie -> "nazwa (2)"."""
+    first = dst = DIRS["video"] / path.relative_to(root)
+    n = 2
+    while dst.exists():
+        if dst.stat().st_size == path.stat().st_size:
+            return dst
+        dst, n = first.with_name(f"{first.stem} ({n}){first.suffix}"), n + 1
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(path, dst)
+    return dst
+
+
 def step_download(job, url, fmt="video", quality="1080", section="", cookies=False):
     """Pobiera z linku: wideo MP4 (z napisami PL/EN, jeśli są) albo muzykę (najlepsza jakość, równa głośność, tagi)."""
+    if section and (settings.get("proxy") or "http://")[:7] != "http://":
+        raise JobFailed("Fragment przez to proxy pobrałby się z Twojego adresu - wpisz proxy http:// albo pobierz całość")
     name = f"%(title).150{LEN}"
     if APPLE_PODCAST_RE.match(url):
         job["stage"] = "Szukam podcastu"
         url, title = apple_podcast(url)
         if title:  # plik odcinka nie ma tytułu - bierzemy go z Apple
             name = safe_name(title).replace("%", "%%")
-    root = DIRS["video" if fmt == "video" else "audio"]
+    split = tempfile.mkdtemp(prefix="mmt-split-")
+    # do folderu galerii Android wpuszcza tylko gotowe filmy, więc film powstaje obok i przechodzi tam na końcu
+    root = Path(split) / "film" if GALLERY and fmt == "video" else DIRS["video" if fmt == "video" else "audio"]
     if section:  # fragment nie nadpisuje pobranej całości
         name += f" [{section.replace(':', '.')}]"
     # playlista/podcast -> własny folder i numeracja; pojedynczy plik -> prosto do biblioteki (puste pola znikają)
     out = str(root).replace("%", "%%") + "/%(playlist_title)s/%(playlist_index&{:03d} - |)s" + name + ".%(ext)s"
     # --ignore-errors: jeden niedostępny film nie przerywa playlisty; o sukcesie decydują pobrane pliki
     args = [*YTDLP_CMD, "--newline", "--no-playlist", "--ignore-errors", "--output-na-placeholder", "", *YT_ARGS, *proxy_args(), "-o", out]
-    split = tempfile.mkdtemp(prefix="mmt-split-")
     info_file = Path(split) / "info.jsonl"
     if fmt == "video":
         # h264 do 1080p gra wszędzie; "najlepsza" bierze też 4K (VP9/AV1, starsze komputery mogą nie dać rady)
         args += ["-S", ("res," if quality == "best" else f"res:{quality},") + "vcodec:h264,acodec:m4a",
                  "--merge-output-format", "mp4",
-                 "--write-subs", "--sub-langs", "pl,en", "--embed-subs"]  # oficjalne napisy w MP4 (VLC, telefon, TV)
+                 *META_ARGS, "--ppa", META_PPA]
+        if not section:  # oficjalne napisy w MP4 (VLC, telefon, TV); we fragmencie byłyby z całego filmu, od złej sekundy
+            args += ["--write-subs", "--sub-langs", "pl,en", "--embed-subs"]
     else:
         args += audio_args(audio_ext())
         if not section:  # rozdziały tniemy zawsze (szybkie), a zostawiamy tylko dla składanek piosenek
             args += ["--split-chapters", "-o", "chapter:" + split.replace("%", "%%") + f"/%(id)s/%(section_number)03d - %(section_title).120{LEN}.%(ext)s",
                      "--print-to-file", "after_move:%(.{filepath,id,title,categories,chapters,duration})j", str(info_file)]
     if section:
-        args += ["--download-sections", f"*{section}", "--force-keyframes-at-cuts"]
+        args += ["--download-sections", f"*{section}", "--force-keyframes-at-cuts", "--no-embed-chapters"]  # rozdziały też są z całego filmu: telefon brał z nich długość
     if cookies:  # logowanie z Firefoksa (Instagram, Facebook, YouTube 18+); Chrome/Edge szyfrują ciasteczka nie do odczytu
         args += ["--cookies-from-browser", "firefox"]
     if FEED_RE.search(url):
@@ -649,7 +694,8 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
             for p in paths:  # napisy są już w MP4; przy fragmencie yt-dlp zostawia jeszcze pliki .vtt obok
                 for sub in p.parent.glob(glob.escape(p.stem) + ".*.vtt"):
                     sub.unlink(missing_ok=True)
-            return paths
+                clean_tags(p)
+            return [to_gallery(p, root) for p in paths] if GALLERY else paths
         skipped = not_converted(job)
         infos = {}
         if info_file.exists():
@@ -664,6 +710,7 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
             else:
                 if "youtube" in url or "youtu.be" in url:
                     add_lyrics_from_title(p, info.get("duration") or 0)
+                clean_tags(p)
                 files.append(p)
         return files
     finally:
@@ -888,6 +935,7 @@ def step_mp3(job, src, dst=None):
     dst.parent.mkdir(parents=True, exist_ok=True)
     run(job, [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-stats",
               "-i", str(src), "-vn", "-ar", "44100", "-ac", "2", "-q:a", "0", str(dst)], "Konwersja do MP3")
+    clean_tags(dst)  # film z innego źródła może mieć w tagach link
     return dst
 
 
@@ -1118,14 +1166,12 @@ def newer(tag, current=VERSION):
 @app.get("/api/update")
 def update_check():
     """Czy jest nowsza wersja - sprawdza serwer, bo strona może łączyć się tylko z programem (CSP)."""
-    if ANDROID:
-        return jsonify(version=None)  # shortcut: w wydaniach nie ma jeszcze pliku APK; włączyć, gdy będzie
     if not _latest:
         try:
             _latest.append(newer(json.loads(fetch(RELEASES, headers={**UA, "Accept": "application/vnd.github+json"})).get("tag_name")))
         except Exception:
             return jsonify(version=None)  # offline / limit GitHuba - spróbujemy przy następnym otwarciu strony
-    return jsonify(version=_latest[0], self_update=os.name != "nt")
+    return jsonify(version=_latest[0], self_update=os.name != "nt" and not ANDROID)
 
 
 def unpack_update(data, dst):
@@ -1143,8 +1189,8 @@ def unpack_update(data, dst):
 @app.post("/api/update/install")
 def update_install():
     """Mac/Linux (bez instalatora): pobiera paczkę z GitHuba, doinstalowuje biblioteki, podmienia pliki programu i uruchamia go ponownie.
-    Historia, ustawienia, venv i pobrane pliki nie są w paczce, więc zostają."""
-    if os.name == "nt" or not local():
+    Ustawienia, venv i pobrane pliki nie są w paczce, więc zostają."""
+    if os.name == "nt" or ANDROID or not local():
         abort(404)
     if not _latest or not _latest[0]:
         abort(Response("Brak nowszej wersji.", 400))
@@ -1201,7 +1247,6 @@ def cancel(job_id):
         job["cancel"] = True
         if job["status"] == "w kolejce":  # worker go pominie
             job["status"] = "anulowane"
-            save_history()
         for proc in list(procs.get(job_id, ())):
             kill_tree(proc)
     return jsonify(ok=True)
@@ -1209,9 +1254,8 @@ def cancel(job_id):
 
 @app.post("/api/jobs/clear")
 def clear_jobs():
-    """Czyści historię zadań (trwające i czekające zostają); pliki zostają."""
+    """Czyści listę zadań (trwające i czekające zostają); pliki zostają."""
     jobs[:] = [j for j in jobs if j["status"] in ACTIVE]
-    save_history()
     return jsonify(ok=True)
 
 
@@ -1372,7 +1416,7 @@ def upload():
         stem, n = Path(name).stem, 2
         while (DIRS[kind] / name).exists():  # ten sam plik drugi raz: "nazwa (2).mp3" zamiast nadpisania
             name, n = f"{stem} ({n}){ext}", n + 1
-        part = DIRS[kind] / (name + ".upload.part")  # inna końcówka niż yt-dlp - sprzątanie po anulowaniu go nie ruszy
+        part = DIRS["audio" if GALLERY else kind] / (name + ".upload.part")  # inna końcówka niż yt-dlp - sprzątanie po anulowaniu go nie ruszy
         try:
             f.save(part)
             os.replace(part, DIRS[kind] / name)
@@ -1537,14 +1581,12 @@ if __name__ == "__main__":
         for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
             if signal.getsignal(s) != signal.SIG_IGN:  # nohup z install.sh każe przeżyć zamknięcie terminala
                 signal.signal(s, quit_server)
+    # dziennik bez listy zapytań: adresy urządzeń, nazwy plików, klucz z kodu QR
+    import logging
+    logging.getLogger("werkzeug").setLevel(logging.WARNING)
     if "--app" in sys.argv:
         # tryb aplikacji ze skrótu: tylko ten komputer (bez pytania zapory), logi do pliku, samo otwiera okno
-        # dziennik bez listy zapytań (co sekundę /api/jobs, nazwy plików, klucz z kodu QR) i nie większy niż ~1 MB
-        import logging
-        logging.getLogger("werkzeug").setLevel(logging.WARNING)
-        log = DATA / "log.txt"
-        big = log.exists() and log.stat().st_size > 1_000_000
-        sys.stdout = sys.stderr = open(log, "w" if big else "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = open(DATA / "log.txt", "a", encoding="utf-8", buffering=1)
         # stały port (8000, a gdy zajęty przez inny program - następny), bo przeglądarka pamięta ustawienia per port
         for port in range(port, port + 11):
             if our_server(port):  # program już działa (może schowany przy zegarku) - pokazujemy jego okno
@@ -1554,6 +1596,7 @@ if __name__ == "__main__":
                     open_app_window(f"http://localhost:{port}")
                 os._exit(0)
             if not server_running(port):
+                sys.stdout.truncate(0)  # tylko to uruchomienie; dopiero tu, bo wyżej dziennik może należeć do działającego programu
                 threading.Thread(target=app.run, kwargs=dict(host="127.0.0.1", port=port, threaded=True), daemon=True).start()
                 break
         url = f"http://localhost:{port}"
@@ -1615,7 +1658,7 @@ if __name__ == "__main__":
         def job_done(job):  # dymek "Gotowe" tylko, gdy okno jest zminimalizowane albo schowane przy zegarku
             if os.name == "nt" and (minimized.is_set() or window_hidden.is_set()) and job["status"] in ("gotowe", "błąd"):
                 ok = job["status"] == "gotowe"
-                notify(sys_text("done" if ok else "failed"), job["title"])
+                notify(sys_text("done" if ok else "failed"), job["title"].split(": ")[0])  # bez linku: Windows pamięta powiadomienia
         on_job_done = job_done
 
         def title_progress():  # % trwającego zadania w tytule okna - widać go też na pasku zadań
@@ -1640,8 +1683,6 @@ if __name__ == "__main__":
         quit_server()  # zamknięcie okna kończy też serwer
     else:
         if ANDROID:
-            import logging
-            logging.getLogger("werkzeug").setLevel(logging.WARNING)  # bez linii na każde pytanie strony o postęp
             # aplikacja trzyma nasze wejście otwarte; gdy zniknie (zamknięta, ubita przez system), kończymy razem z nią
             threading.Thread(target=lambda: (os.read(0, 1), quit_server()), daemon=True).start()
         print(f"MULTImediaTOOL: http://localhost:{port}   (yt-dlp: {YTDLP or 'BRAK'}, ffmpeg: {FFMPEG or 'BRAK'})")

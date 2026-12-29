@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- tylko stąd aplikacja może przekazać plik innym (ServerService.media) -->
+<!-- tylko stąd aplikacja może przekazać plik innym (ServerService.media i gallery) -->
 <paths>
     <external-path name="pliki" path="Download/" />
+    <external-path name="filmy" path="Movies/" />
 </paths>

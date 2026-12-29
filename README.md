@@ -31,7 +31,8 @@ A desktop app for Windows (plus a web page you can run on a home server) that:
 - finds songs by title alone (no link needed, several at once – one per line) and shows the covers it found before downloading,
 - splits compilations (full albums, mixes with chapters) into separate tracks,
 - keeps official subtitles in MP4 files,
-- downloads just a part of a recording, several links at once; tasks can be cancelled, history survives a restart,
+- downloads just a part of a recording, several links at once; tasks can be cancelled,
+- keeps no history on disk; files carry the title, author, date and cover, but not the link they came from,
 - library with a player, album covers, search, sorting, size stats and cleanup of old files; save folders can be changed in the app; drag files onto the window to add, convert or transcribe them,
 - runs two tasks at a time (transcription always one at a time) and tells you when a new version is out,
 - closing the window during a download hides the app in the system tray – the download keeps going,
@@ -55,7 +56,7 @@ Linux: `MULTImediaTOOL-linux.zip` from Releases – unpack, then run `bash insta
 The package is small (about 100 kB) because it's just the app – the installer fetches Python, ffmpeg and libraries on the Mac
 (needs internet, a few minutes). If something doesn't work, `diagnostics.sh` collects everything into one file.
 
-Android: `MULTImediaTOOL-android-<version>.apk` from Releases (Android 11 or newer, 64-bit ARM). Open it and allow installing from this source. No transcription, and no notice about new versions.
+Android: `MULTImediaTOOL-android-<version>.apk` from Releases (Android 11 or newer, 64-bit ARM). Open it and allow installing from this source. Videos show up in the gallery. No transcription.
 
 ## For developers
 ```

@@ -1,4 +1,4 @@
-// Przycisk "Pobierz MP4" w rogu filmu, gdy najedziesz na niego myszą.
+// Przycisk "Pobierz MP4" w rogu filmu, gdy najedziesz na niego myszą; znika po 4 s bez ruchu.
 (() => {
   if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return;  // nie w samym programie
   const api = globalThis.browser ?? chrome;
@@ -49,9 +49,12 @@
     btn.style.top = Math.min(Math.max(top, 4), innerHeight - btn.offsetHeight - 4) + 'px';
   }
 
-  let frame = 0;
+  let frame = 0, idle = 0;
   document.addEventListener('mousemove', e => {
     if (!e.isTrusted) return;  // ruch udawany przez skrypt strony
+    if (!e.movementX && !e.movementY) return;  // mysz stoi – przeglądarka wysyła takie zdarzenie, gdy coś pod nią zniknie
+    clearTimeout(idle);
+    idle = setTimeout(() => { if (!busy) btn.style.display = 'none'; }, 4000);
     if (frame) return;
     frame = requestAnimationFrame(() => { frame = 0; place(e.clientX, e.clientY); });
   }, {passive: true});
