@@ -75,7 +75,7 @@ FORMATS = ("video", "audio") if ANDROID else ("video", "audio", "text")  # na te
 LEN = "s" if os.name == "nt" else "B"  # limit długości nazwy pliku: Windows liczy znaki, reszta bajty (litera japońska to 3)
 
 PASSWORD = os.environ.get("MMT_PASSWORD")
-VERSION = "1.8.9"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
+VERSION = "1.8.10"  # jedyne miejsce z numerem wersji - bierze go stąd też instalator i stopka strony
 LOCAL_APP = "--app" in sys.argv  # program na tym komputerze (okno), a nie serwer dla telefonów
 MAC = sys.platform == "darwin"
 
