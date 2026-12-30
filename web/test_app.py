@@ -144,6 +144,20 @@ for data, name in ((b"a", "f.mp4"), (b"a", "f.mp4"), (b"bb", "f (2).mp4")):
 mmt.DIRS["video"] = video
 shutil.rmtree(work)
 
+# wycinek nie niesie napisów ani rozdziałów całego nagrania (telefon pokazywał przez nie złą długość)
+calls = []
+mmt_run, mmt.run, mmt_upd, mmt.update_ytdlp = mmt.run, lambda job, cmd, *a, **k: calls.append(cmd), mmt.update_ytdlp, lambda job: None
+for fmt, section in (("video", "0:10-0:14"), ("video", ""), ("audio", "0:10-0:14"), ("audio", "")):
+    try:
+        mmt.step_download({"log": []}, "https://example.com/x", fmt, section=section); assert False, "brak plików powinien być błędem"
+    except mmt.JobFailed:
+        pass
+mmt.run, mmt.update_ytdlp = mmt_run, mmt_upd
+clip, film, clip_mp3, music = calls
+assert "--no-embed-chapters" in clip and "--no-embed-chapters" in clip_mp3 and "--write-subs" not in clip and "--split-chapters" not in clip_mp3
+assert "--write-subs" in film and "--no-embed-chapters" not in film
+assert "--split-chapters" in music and "SplitChapters:-map_chapters -1" in music
+
 # szukanie po tytułach i rozpoznawanie składanek
 assert mmt.search_tracks(["Sanah - Szampan (Official Video)", "Nostalgia"])[1] == [
     {"artist": "Sanah", "title": "Szampan", "seconds": 0, "album": "", "cover": ""},
