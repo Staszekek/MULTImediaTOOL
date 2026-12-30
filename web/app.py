@@ -1153,7 +1153,7 @@ def version():
 
 
 RELEASES = "https://api.github.com/repos/Staszekek/MULTImediaTOOL/releases/latest"
-_latest = []  # raz na uruchomienie programu: numer najnowszej wersji z GitHuba albo None (offline)
+_latest = []  # [numer nowszej wersji z GitHuba albo None, kiedy sprawdzono]
 
 
 def newer(tag, current=VERSION):
@@ -1167,11 +1167,12 @@ def newer(tag, current=VERSION):
 @app.get("/api/update")
 def update_check():
     """Czy jest nowsza wersja - sprawdza serwer, bo strona może łączyć się tylko z programem (CSP)."""
-    if not _latest:
+    if not _latest or time.time() - _latest[1] > 6 * 3600:  # na telefonie program działa w tle całymi dniami
         try:
-            _latest.append(newer(json.loads(fetch(RELEASES, headers={**UA, "Accept": "application/vnd.github+json"})).get("tag_name")))
+            _latest[:] = [newer(json.loads(fetch(RELEASES, headers={**UA, "Accept": "application/vnd.github+json"})).get("tag_name")), time.time()]
         except Exception:
-            return jsonify(version=None)  # offline / limit GitHuba - spróbujemy przy następnym otwarciu strony
+            if not _latest:
+                return jsonify(version=None)  # offline / limit GitHuba - spróbujemy przy następnym otwarciu strony
     return jsonify(version=_latest[0], self_update=os.name != "nt" and not ANDROID)
 
 

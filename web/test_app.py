@@ -385,9 +385,20 @@ assert apk.get("/?k=klucz").status_code == 302 and apk.get("/api/files").status_
 assert '<body class="android">' in apk.get("/").data.decode()
 assert apk.post("/api/download", json={"url": yt, "format": "text"}).status_code == 400
 assert apk.post("/api/transcribe", json={}).status_code == 404
-mmt._latest[:] = ["99.0.0"]
+mmt._latest[:] = ["99.0.0", mmt.time.time()]
 assert apk.get("/api/update").json == {"version": "99.0.0", "self_update": False}  # tylko powiadamia; paczka z Linuksa nie dla telefonu
 assert apk.post("/api/update/install").status_code == 404
+# po 6 godzinach pyta znowu (na telefonie program działa w tle całymi dniami); bez internetu zostaje to, co wiedział
+mmt_fetch = mmt.fetch
+mmt._latest[:] = [None, mmt.time.time()]
+mmt.fetch = lambda *a, **k: '{"tag_name": "v99.0.1"}'
+assert apk.get("/api/update").json["version"] is None
+mmt._latest[1] -= 7 * 3600
+assert apk.get("/api/update").json["version"] == "99.0.1"
+mmt._latest[1] -= 7 * 3600
+mmt.fetch = lambda *a, **k: 1 / 0
+assert apk.get("/api/update").json["version"] == "99.0.1"
+mmt.fetch = mmt_fetch
 mmt._latest.clear()
 assert apk.post("/api/settings", json={"video": "wzgledna"}).status_code == 400  # wpuszczone, tylko zła ścieżka
 mmt.KEY, mmt.ANDROID, mmt.FORMATS = old

@@ -892,10 +892,11 @@ $('#s-names').onchange = e => saveSetting({name_order: e.target.value});
 $('#s-proxy').onchange = e => saveSetting({proxy: e.target.value.trim()});
 $('#afmt').onchange = async () => { await api('/api/settings', {audio_format: $('#afmt').value}); loadSettings(); };
 loadSettings();
-// nowa wersja: pytamy program (on pyta GitHuba); "przypomnij" chowa pasek aż do kolejnej wersji
-fetch('/api/update').then(r => r.json()).then(({version: v, self_update}) => {
+// nowa wersja: pytamy program (on pyta GitHuba, najwyżej co 6 godzin); "przypomnij" chowa pasek aż do kolejnej wersji
+const checkUpdate = () => fetch('/api/update').then(r => r.json()).then(({version: v, self_update}) => {
   if (!v || store.get('updHidden') === v) return;
   $('#upd-v').textContent = v; $('#upd-card').hidden = false;
+  if (ANDROID) $('#upd-dl').href = `https://github.com/Staszekek/MULTImediaTOOL/releases/download/v${v}/MULTImediaTOOL-android-${v}.apk`;
   if (self_update && LOCAL) {  // Mac/Linux: bez instalatora - program aktualizuje się sam
     $('#upd-txt').hidden = $('#upd-dl').hidden = true; $('#upd-txt-self').hidden = $('#upd-go').hidden = false;
     $('#upd-go').onclick = async () => {
@@ -909,6 +910,8 @@ fetch('/api/update').then(r => r.json()).then(({version: v, self_update}) => {
   }
   $('#upd-hide').onclick = () => { store.set('updHidden', v); $('#upd-card').hidden = true; };
 }).catch(() => {});
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#upd-card').hidden) checkUpdate(); });  // powrót do okna otwartego od dawna
 $('#theme').value = store.get('theme', 'auto');
 $('#uilang').value = store.get('uilang', 'auto');
 $('#uilang').onchange = () => { store.set('uilang', $('#uilang').value); location.reload(); };
