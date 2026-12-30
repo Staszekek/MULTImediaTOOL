@@ -671,7 +671,8 @@ def step_download(job, url, fmt="video", quality="1080", section="", cookies=Fal
     else:
         args += audio_args(audio_ext())
         if not section:  # rozdziały tniemy zawsze (szybkie), a zostawiamy tylko dla składanek piosenek
-            args += ["--split-chapters", "-o", "chapter:" + split.replace("%", "%%") + f"/%(id)s/%(section_number)03d - %(section_title).120{LEN}.%(ext)s",
+            args += ["--split-chapters", "--ppa", "SplitChapters:-map_chapters -1",  # inaczej utwór niesie rozdziały całej składanki
+                     "-o", "chapter:" + split.replace("%", "%%") + f"/%(id)s/%(section_number)03d - %(section_title).120{LEN}.%(ext)s",
                      "--print-to-file", "after_move:%(.{filepath,id,title,categories,chapters,duration})j", str(info_file)]
     if section:
         args += ["--download-sections", f"*{section}", "--force-keyframes-at-cuts", "--no-embed-chapters"]  # rozdziały też są z całego filmu: telefon brał z nich długość
